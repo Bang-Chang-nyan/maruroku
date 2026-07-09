@@ -1,0 +1,3863 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>QC検定4級 学習アプリ</title>
+<style>
+  :root {
+    --navy: #0d2b5e;
+    --blue: #1a4f9e;
+    --mid-blue: #2a70cc;
+    --light-blue: #5fa3e0;
+    --pale-blue: #d6eaf8;
+    --teal: #1a7a6e;
+    --green: #2e9e6a;
+    --light-green: #a8d8c0;
+    --pale-green: #e8f5ee;
+    --white: #ffffff;
+    --light-gray: #f0f4f8;
+    --text-dark: #0d1f3c;
+    --text-mid: #2c4a7c;
+    --text-light: #5a7fae;
+    --correct: #1e8449;
+    --wrong: #1a5276;
+    --correct-bg: #d5f5e3;
+    --wrong-bg: #d6eaf8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+    background: linear-gradient(135deg, #0d2b5e 0%, #1a4f9e 40%, #1a7a6e 100%);
+    min-height: 100vh;
+    color: var(--text-dark);
+  }
+
+  /* ===== COVER SCREEN ===== */
+  #cover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .cover-card {
+    position: relative;
+    background: rgba(255,255,255,0.97);
+    border-radius: 20px;
+    padding: 40px 36px 36px;
+    max-width: 720px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+
+  .cover-notice {
+    width: 100%;
+    text-align: left;
+    font-size: clamp(6.5px, 2.3vw, 10px);
+    line-height: 1.6;
+    color: var(--text-light);
+    margin-bottom: 10px;
+  }
+
+  .cover-notice div {
+    white-space: nowrap;
+  }
+
+  .cover-badge {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: white;
+    display: inline-block;
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .cover-title {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .cover-sub {
+    font-size: 15px;
+    color: var(--text-light);
+    margin-bottom: 28px;
+  }
+
+  .cover-top-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .cover-top-left {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .cover-top-row .cover-sub {
+    margin-bottom: 0;
+  }
+
+  .mock-exam-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 128px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #d4ac0d, #e67e22);
+    color: white;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(212,172,13,0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    flex-shrink: 0;
+  }
+
+  .mock-exam-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(212,172,13,0.45);
+  }
+
+  .mock-exam-cta-icon {
+    font-size: 26px;
+    line-height: 1;
+  }
+
+  .mock-exam-cta-title {
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  .mock-exam-cta-meta {
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0.95;
+    white-space: nowrap;
+  }
+
+  .cover-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 4px 0 18px;
+  }
+
+  .cover-links-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-mid);
+    margin-right: 4px;
+  }
+
+  .cover-links-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .cover-link-btn {
+    display: inline-block;
+    background: var(--pale-blue);
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--light-blue);
+    white-space: nowrap;
+    transition: background 0.15s ease;
+  }
+
+  .cover-link-btn:hover {
+    background: var(--light-blue);
+    color: var(--white);
+  }
+
+  @media (max-width: 600px) {
+    .cover-links {
+      justify-content: flex-start;
+    }
+  }
+
+  .unit-list {
+    display: grid;
+    gap: 8px;
+  }
+
+  .chapter-label {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--text-light);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 10px 0 4px;
+    border-bottom: 2px solid var(--pale-blue);
+    margin-top: 8px;
+  }
+
+  .unit-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid var(--pale-blue);
+    border-radius: 10px;
+    background: var(--light-gray);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    font-size: 14px;
+  }
+
+  .unit-btn:hover {
+    background: var(--pale-blue);
+    border-color: var(--mid-blue);
+    transform: translateX(3px);
+  }
+
+  .unit-btn.completed {
+    border-color: var(--green);
+    background: var(--pale-green);
+  }
+
+  .unit-icon {
+    width: 54px;
+    height: 36px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    flex-shrink: 0;
+    text-align: center;
+    padding: 2px 4px;
+    line-height: 1.3;
+  }
+
+  .unit-icon.done {
+    background: linear-gradient(135deg, var(--green), var(--teal));
+  }
+
+  .unit-info { flex: 1; }
+
+  .unit-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+
+  .unit-meta {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+
+  .unit-arrow {
+    color: var(--light-blue);
+    font-size: 16px;
+  }
+
+  /* ===== APP SCREEN ===== */
+  #app {
+    display: none;
+    min-height: 100vh;
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .app-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .back-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s;
+  }
+
+  .back-btn:hover { background: rgba(255,255,255,0.35); }
+
+  .header-title {
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .step-indicator {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .step-dot {
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.25);
+    transition: background 0.3s;
+  }
+
+  .step-dot.active { background: white; }
+  .step-dot.done { background: var(--light-green); }
+
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 28px 24px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    margin-bottom: 16px;
+  }
+
+  .step-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    color: white;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 14px;
+  }
+
+  .card-title {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  .content-body {
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--text-dark);
+  }
+
+  .content-body h3 {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--blue);
+    margin: 18px 0 8px;
+    padding-left: 10px;
+    border-left: 4px solid var(--mid-blue);
+  }
+
+  .content-body p { margin-bottom: 10px; }
+
+  .keyword {
+    background: var(--pale-blue);
+    color: var(--navy);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+  }
+
+  .info-box {
+    background: var(--pale-blue);
+    border-left: 4px solid var(--mid-blue);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+  }
+
+  .info-box.green {
+    background: var(--pale-green);
+    border-color: var(--green);
+  }
+
+  .table-box {
+    overflow-x: auto;
+    margin: 12px 0;
+  }
+
+  .tbl {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13px;
+  }
+
+  .tbl th {
+    background: var(--blue);
+    color: white;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: bold;
+  }
+
+  .tbl td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--pale-blue);
+    vertical-align: top;
+  }
+
+  .tbl tr:nth-child(even) td { background: var(--light-gray); }
+
+  /* SVG illustrations */
+  .illustration {
+    display: flex;
+    justify-content: center;
+    margin: 16px 0;
+  }
+
+  /* ===== QUIZ COUNT MODAL ===== */
+  .quiz-count-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,25,60,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+  }
+
+  .quiz-count-modal {
+    background: white;
+    border-radius: 20px;
+    padding: 32px 28px 28px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    text-align: center;
+  }
+
+  .quiz-count-title {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .quiz-count-sub {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-bottom: 24px;
+  }
+
+  .quiz-count-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .quiz-count-btn {
+    padding: 16px 10px;
+    border: 2px solid var(--pale-blue);
+    border-radius: 12px;
+    background: var(--light-gray);
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    transition: all 0.18s;
+    line-height: 1.3;
+  }
+
+  .quiz-count-btn:hover {
+    background: var(--pale-blue);
+    border-color: var(--mid-blue);
+    transform: translateY(-2px);
+  }
+
+  .quiz-count-btn.selected {
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    border-color: var(--blue);
+    color: white;
+  }
+
+  .quiz-count-btn .count-num {
+    font-size: 28px;
+    font-weight: 900;
+    display: block;
+  }
+
+  .quiz-count-btn .count-label {
+    font-size: 11px;
+    opacity: 0.8;
+  }
+
+  .quiz-count-start {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .quiz-count-start:hover { opacity: 0.88; }
+
+  .quiz-count-cancel {
+    margin-top: 10px;
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 13px;
+    cursor: pointer;
+    padding: 6px;
+  }
+
+  /* ===== QUIZ ===== */
+  .quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: white;
+  }
+
+  .quiz-bar-wrap {
+    flex: 1;
+    height: 6px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 3px;
+    margin: 0 12px;
+  }
+
+  .quiz-bar {
+    height: 100%;
+    background: var(--light-green);
+    border-radius: 3px;
+    transition: width 0.3s;
+  }
+
+  .question-text {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+
+  .opt-btn {
+    padding: 14px 18px;
+    border: 2px solid var(--pale-blue);
+    border-radius: 10px;
+    background: var(--light-gray);
+    cursor: pointer;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.5;
+    transition: all 0.2s;
+    color: var(--text-dark);
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    background: var(--pale-blue);
+    border-color: var(--mid-blue);
+  }
+
+  .opt-btn.correct {
+    background: var(--correct-bg);
+    border-color: var(--correct);
+    color: var(--correct);
+    font-weight: bold;
+  }
+
+  .opt-btn.wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong);
+    color: var(--wrong);
+  }
+
+  .opt-btn:disabled { cursor: default; }
+
+  .feedback-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+    display: none;
+  }
+
+  .feedback-box.show { display: block; }
+  .feedback-box.ok { background: var(--correct-bg); border: 1.5px solid var(--correct); }
+  .feedback-box.ng { background: var(--wrong-bg); border: 1.5px solid var(--wrong); }
+
+  .next-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 14px;
+    transition: opacity 0.2s;
+  }
+
+  .next-btn:hover { opacity: 0.9; }
+
+  /* ===== RESULT ===== */
+  .result-score {
+    text-align: center;
+    padding: 20px;
+  }
+
+  .score-num {
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--blue);
+    line-height: 1;
+  }
+
+  .score-denom {
+    font-size: 24px;
+    color: var(--text-light);
+  }
+
+  .result-msg {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 12px 0;
+    color: var(--navy);
+  }
+
+  .wrong-list { margin-top: 16px; }
+  .wrong-item {
+    background: var(--wrong-bg);
+    border: 1.5px solid var(--wrong);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .wrong-item .q { font-weight: bold; color: var(--navy); margin-bottom: 6px; }
+  .wrong-item .your-ans { color: var(--wrong); }
+  .wrong-item .correct-ans { color: var(--correct); font-weight: bold; }
+  .wrong-item .expl { color: var(--text-mid); margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(0,0,0,0.1); }
+
+  .action-btns {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .action-btns button {
+    flex: 1;
+    padding: 13px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: opacity 0.2s;
+  }
+
+  .btn-retry {
+    background: var(--pale-blue);
+    color: var(--navy);
+    border: 2px solid var(--mid-blue) !important;
+  }
+
+  .btn-home {
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    color: white;
+  }
+
+  /* ===== step nav ===== */
+  .step-nav {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .step-nav button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: opacity 0.2s;
+  }
+
+  .btn-prev {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: 1.5px solid rgba(255,255,255,0.4) !important;
+  }
+
+  .btn-next-step {
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    color: white;
+  }
+
+  /* tags */
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-right: 4px;
+  }
+
+  .tag-blue { background: var(--pale-blue); color: var(--navy); }
+  .tag-green { background: var(--pale-green); color: var(--teal); }
+
+  /* list */
+  .check-list { list-style: none; padding: 0; }
+  .check-list li {
+    padding: 5px 0 5px 22px;
+    position: relative;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .check-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-weight: bold;
+  }
+
+  .num-list { padding-left: 20px; }
+  .num-list li { padding: 4px 0; font-size: 14px; line-height: 1.6; }
+
+  /* pdca box */
+  .pdca-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .pdca-cell {
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .pdca-p { background: #d6eaf8; border-left: 4px solid #2a70cc; }
+  .pdca-d { background: #d5f5e3; border-left: 4px solid #1e8449; }
+  .pdca-c { background: #fdf2e9; border-left: 4px solid #e67e22; }
+  .pdca-a { background: #e8daef; border-left: 4px solid #7d3c98; }
+
+  .pdca-letter { font-size: 20px; font-weight: 900; margin-bottom: 4px; }
+
+  /* ===== MOBILE PORTRAIT OPTIMIZED ===== */
+  /* Base: mobile-first (〜480px) */
+  body {
+    font-size: 15px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  #cover {
+    padding: 12px;
+    justify-content: flex-start;
+    padding-top: 24px;
+  }
+
+  .cover-card {
+    padding: 20px 16px 24px;
+    border-radius: 16px;
+    max-width: 100%;
+  }
+
+  .cover-badge {
+    font-size: 12px;
+    padding: 5px 14px;
+    margin-bottom: 10px;
+  }
+
+  .cover-title {
+    font-size: 24px;
+    margin-bottom: 6px;
+  }
+
+  .cover-sub {
+    font-size: 12px;
+    margin-bottom: 18px;
+    line-height: 1.6;
+  }
+
+  .cover-top-row {
+    gap: 12px;
+  }
+
+  .cover-top-row .cover-sub {
+    margin-bottom: 0;
+  }
+
+  .mock-exam-cta {
+    min-width: 108px;
+    padding: 10px 12px;
+    border-radius: 12px;
+  }
+
+  .mock-exam-cta-icon { font-size: 22px; }
+  .mock-exam-cta-title { font-size: 12.5px; }
+  .mock-exam-cta-meta { font-size: 10px; }
+
+  .unit-btn {
+    padding: 11px 12px;
+    gap: 10px;
+    min-height: 52px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .unit-btn:hover {
+    transform: none; /* disable transform on mobile */
+  }
+
+  .unit-btn:active {
+    background: var(--pale-blue);
+    border-color: var(--mid-blue);
+  }
+
+  .unit-icon {
+    width: 46px;
+    height: 32px;
+    font-size: 9px;
+    flex-shrink: 0;
+  }
+
+  .unit-name { font-size: 13px; }
+  .unit-meta { font-size: 10px; }
+  .chapter-label { font-size: 11px; padding: 8px 0 3px; }
+
+  /* App screen */
+  #app {
+    padding: 12px 12px 24px;
+  }
+
+  .app-header {
+    margin-bottom: 14px;
+    gap: 8px;
+  }
+
+  .back-btn {
+    padding: 10px 14px;
+    font-size: 13px;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 44px;
+  }
+
+  .header-title {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .step-indicator {
+    margin-bottom: 14px;
+    gap: 6px;
+  }
+
+  .step-dot { height: 5px; }
+
+  .card {
+    padding: 18px 14px 16px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+
+  .step-label {
+    font-size: 11px;
+    padding: 3px 10px;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    font-size: 17px;
+    margin-bottom: 12px;
+  }
+
+  .content-body {
+    font-size: 13.5px;
+    line-height: 1.8;
+  }
+
+  .content-body h3 {
+    font-size: 14px;
+    margin: 14px 0 6px;
+  }
+
+  .info-box {
+    font-size: 12.5px;
+    padding: 10px 12px;
+    margin: 10px 0;
+  }
+
+  .tbl { font-size: 12px; }
+  .tbl th, .tbl td { padding: 7px 8px; }
+
+  /* Quiz */
+  .quiz-progress { font-size: 12px; }
+
+  .question-text {
+    font-size: 14.5px;
+    margin-bottom: 16px;
+    line-height: 1.65;
+  }
+
+  .opt-btn {
+    padding: 13px 14px;
+    font-size: 13.5px;
+    min-height: 50px;
+    -webkit-tap-highlight-color: transparent;
+    border-radius: 10px;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    background: var(--light-gray); /* disable hover on mobile */
+    border-color: var(--pale-blue);
+  }
+
+  .opt-btn:active:not(:disabled) {
+    background: var(--pale-blue);
+    border-color: var(--mid-blue);
+  }
+
+  .feedback-box {
+    font-size: 13px;
+    padding: 12px 14px;
+    margin-top: 12px;
+  }
+
+  .next-btn {
+    padding: 15px;
+    font-size: 15px;
+    margin-top: 12px;
+    min-height: 52px;
+    border-radius: 12px;
+  }
+
+  /* Result */
+  .score-num { font-size: 56px; }
+  .score-denom { font-size: 20px; }
+  .result-msg { font-size: 15px; }
+
+  .wrong-item {
+    font-size: 12.5px;
+    padding: 12px 12px;
+  }
+
+  .action-btns { gap: 8px; margin-top: 16px; }
+  .action-btns button {
+    padding: 14px 10px;
+    font-size: 13px;
+    min-height: 50px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Step nav */
+  .step-nav { gap: 8px; margin-top: 10px; }
+  .step-nav button {
+    padding: 14px 10px;
+    font-size: 13px;
+    min-height: 50px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Practice screen */
+  .practice-header { padding: 0; margin-bottom: 14px; gap: 8px; }
+  .practice-title-bar { font-size: 13px; }
+
+  .pdca-grid { grid-template-columns: 1fr; gap: 6px; }
+  .pdca-cell { font-size: 12.5px; padding: 10px; }
+  .pdca-letter { font-size: 18px; }
+
+  .check-list li { font-size: 13.5px; }
+  .num-list li { font-size: 13.5px; }
+
+  /* Practice section buttons */
+  .practice-section-btn {
+    padding: 11px 12px;
+    min-height: 52px;
+  }
+
+  /* Larger screens keep desktop-ish layout */
+  @media (min-width: 600px) {
+    #cover { padding: 20px; justify-content: center; }
+    .cover-card { padding: 32px 28px 28px; max-width: 520px; }
+    .cover-title { font-size: 28px; }
+    .cover-sub { font-size: 14px; }
+    .card { padding: 24px 22px 20px; }
+    .card-title { font-size: 19px; }
+    .question-text { font-size: 15px; }
+    .opt-btn { font-size: 14px; }
+    .pdca-grid { grid-template-columns: 1fr 1fr; }
+    #app { padding: 16px 16px 32px; }
+  }
+
+
+  /* ===== PRACTICE SCREEN ===== */
+  #practiceScreen {
+    display: none;
+    min-height: 100vh;
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .practice-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .practice-title-bar {
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .practice-chapter-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .p-tab {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 2px solid rgba(255,255,255,0.4);
+    background: rgba(255,255,255,0.15);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .p-tab.active {
+    background: white;
+    color: var(--navy);
+    border-color: white;
+  }
+
+  .p-tab:hover:not(.active) {
+    background: rgba(255,255,255,0.25);
+  }
+
+  .practice-passage-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px 24px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    margin-bottom: 16px;
+  }
+
+  .passage-section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    color: white;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 12px;
+  }
+
+  .passage-text {
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--text-dark);
+  }
+
+  .passage-text .ul-part {
+    background: #fff3cd;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-weight: bold;
+    color: #7d4e00;
+  }
+
+  .passage-text .speaker {
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .p-question-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px 24px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    margin-bottom: 12px;
+  }
+
+  .p-q-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-light);
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .p-q-text {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+
+  .p-opts { display: flex; flex-direction: column; gap: 8px; }
+
+  .p-opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 14px;
+    border: 1.5px solid var(--pale-blue);
+    border-radius: 10px;
+    background: var(--light-gray);
+    cursor: pointer;
+    text-align: left;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--text-dark);
+    transition: all 0.18s;
+  }
+
+  .p-opt-btn:hover:not(:disabled) {
+    background: var(--pale-blue);
+    border-color: var(--mid-blue);
+  }
+
+  .p-opt-label {
+    min-width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid #aac4e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-light);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .p-opt-btn.correct {
+    background: var(--correct-bg);
+    border-color: var(--correct);
+  }
+  .p-opt-btn.correct .p-opt-label {
+    background: var(--correct);
+    border-color: var(--correct);
+    color: white;
+  }
+  .p-opt-btn.wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong);
+  }
+  .p-opt-btn.wrong .p-opt-label {
+    background: var(--wrong);
+    border-color: var(--wrong);
+    color: white;
+  }
+  .p-opt-btn.dim { opacity: 0.45; }
+  .p-opt-btn:disabled { cursor: default; }
+
+  .p-feedback {
+    font-size: 13px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-top: 10px;
+    line-height: 1.65;
+    display: none;
+  }
+  .p-feedback.show { display: block; }
+  .p-feedback.ok { background: var(--correct-bg); border: 1.5px solid var(--correct); color: #1a5c30; }
+  .p-feedback.ng { background: var(--wrong-bg); border: 1.5px solid var(--wrong); color: #1a3d6e; }
+
+  .p-progress-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    color: white;
+    font-size: 13px;
+  }
+  .p-bar-wrap { flex: 1; height: 6px; background: rgba(255,255,255,0.25); border-radius: 3px; }
+  .p-bar { height: 100%; background: var(--light-green); border-radius: 3px; transition: width 0.3s; }
+
+  .p-next-btn {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 14px;
+    display: none;
+  }
+  .p-next-btn:hover { opacity: 0.9; }
+
+  .p-result-card {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 24px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .p-score-big { font-size: 60px; font-weight: 900; color: var(--blue); line-height: 1; }
+  .p-score-denom { font-size: 22px; color: var(--text-light); }
+  .p-result-msg { font-size: 17px; font-weight: bold; margin: 12px 0; color: var(--navy); }
+
+  .p-wrong-list { margin-top: 16px; text-align: left; }
+  .p-wrong-item {
+    background: var(--wrong-bg);
+    border: 1.5px solid var(--wrong);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .p-wrong-item .pq { font-weight: bold; color: var(--navy); margin-bottom: 5px; }
+  .p-wrong-item .pya { color: var(--wrong); }
+  .p-wrong-item .pca { color: var(--correct); font-weight: bold; }
+  .p-wrong-item .pex { color: var(--text-mid); margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(0,0,0,0.1); }
+
+  .p-action-btns { display: flex; gap: 10px; margin-top: 16px; }
+  .p-action-btns button {
+    flex: 1; padding: 12px; border-radius: 10px; border: none;
+    cursor: pointer; font-size: 14px; font-weight: bold;
+  }
+  .p-btn-retry { background: var(--pale-blue); color: var(--navy); border: 2px solid var(--mid-blue) !important; }
+  .p-btn-home { background: linear-gradient(135deg, var(--blue), var(--teal)); color: white; }
+
+  /* cover の実践問題ボタン */
+  .practice-section-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 2px solid #e0a800;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #fff8e1, #fff3cd);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    font-size: 14px;
+    margin-top: 4px;
+  }
+  .practice-section-btn:hover {
+    background: linear-gradient(135deg, #fff3cd, #ffe082);
+    transform: translateX(3px);
+  }
+  .practice-section-icon {
+    width: 54px; height: 36px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #e67e22, #d4ac0d);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 10px; font-weight: bold;
+    flex-shrink: 0; text-align: center; padding: 2px 4px; line-height: 1.3;
+  }
+  .practice-section-name {
+    font-size: 13px; font-weight: 700; color: #7d4e00; line-height: 1.3;
+  }
+  .practice-section-meta {
+    font-size: 11px; color: #a04000; margin-top: 2px;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ===== COVER ===== -->
+<div id="cover">
+  <div class="cover-card">
+    <div class="cover-notice">
+      <div>無断転載禁止</div>
+      <div>このアプリは個人の学習をサポートするものであり、合格を保証するものではありません</div>
+    </div>
+    <div class="cover-links">
+      <div class="cover-links-title">関連リンク</div>
+      <div class="cover-links-list">
+        <a class="cover-link-btn" href="https://webdesk.jsa.or.jp/pdf/qc/md_4841.pdf" target="_blank" rel="noopener">JSA 4級用テキスト</a>
+        <a class="cover-link-btn" href="https://webdesk.jsa.or.jp/common/W10K0500/index/qc/qc_next_cbt/" target="_blank" rel="noopener">JSA CBT受験方式</a>
+        <a class="cover-link-btn" href="https://webdesk.jsa.or.jp/pdf/qc/md_4925.pdf" target="_blank" rel="noopener">JSA CBT問題例</a>
+      </div>
+    </div>
+    <div style="font-size:13px;color:var(--text-light);font-weight:600;margin-bottom:8px;">東陽理化学研究所</div>
+    <div class="cover-top-row">
+      <div class="cover-top-left">
+        <div class="cover-badge">QC検定 4級</div>
+        <div class="cover-title">品質管理 学習アプリ</div>
+        <div class="cover-sub">Step形式 ｜ 演習問題 各20問</div>
+      </div>
+      <a class="mock-exam-cta" href="②QC検定4級_CBT模擬試験.html" target="_blank" rel="noopener">
+        <div class="mock-exam-cta-icon">📝</div>
+        <div class="mock-exam-cta-title">模擬試験</div>
+        <div class="mock-exam-cta-meta">100問・90分</div>
+      </a>
+    </div>
+
+    <div class="unit-list" id="unitList"></div>
+  </div>
+</div>
+
+<!-- ===== APP ===== -->
+<div id="app">
+  <div class="app-header">
+    <button class="back-btn" onclick="goHome()">← 一覧へ</button>
+    <div class="header-title" id="headerTitle"></div>
+  </div>
+
+  <div class="step-indicator" id="stepIndicator">
+    <div class="step-dot" data-step="0"></div>
+    <div class="step-dot" data-step="1"></div>
+    <div class="step-dot" data-step="2"></div>
+    <div class="step-dot" data-step="3"></div>
+  </div>
+
+  <div id="stepContent"></div>
+</div>
+
+
+<!-- ===== PRACTICE SCREEN ===== -->
+<div id="practiceScreen">
+  <div class="practice-header">
+    <button class="back-btn" onclick="goHome()">← 一覧へ</button>
+    <div class="practice-title-bar" id="practiceTitle">CBT実践問題</div>
+  </div>
+  <div id="practiceContent"></div>
+</div>
+
+<script>
+// ===================================================
+// DATA DEFINITIONS
+// ===================================================
+
+const UNITS = [
+  // ---- CHAPTER 1 ----
+  {
+    id: 'u1_1_1', chapter: '第1章 品質管理とは', num: '1.1(1)',
+    name: '品質の定義', time: '5〜7分',
+    content: {
+      knowledge: `
+<div class="content-body">
+<h3>品質（Quality）とは</h3>
+<p><span class="keyword">品質</span>とは、「製品やサービスが使用目的を満たしている程度（<span class="keyword">使用目的への適合性</span>）」と定義されます。</p>
+<p>さらに広い意味では、<span class="keyword">お客様に満足いただけた程度</span>ととらえ、<span class="keyword">お客様満足（CS：Customer Satisfaction）</span>と呼ぶ場合もあります。</p>
+
+<h3>お客様の要求・期待とは</h3>
+<div class="info-box">
+品質を考えるとき、まず「<strong>お客様は誰か</strong>」が出発点です。<br>
+そのお客様が求める要求・期待が、製品・サービスによって達成されたかどうかを確認します。
+</div>
+<p>要求・期待は製品本体だけでなく、<strong>サービス</strong>（設置、保証、アフターサービスなど）も含みます。</p>
+
+<h3>正式な品質の定義</h3>
+<div class="info-box">
+「製品・サービス、プロセス、システム、経営、組織風土など、関心の対象となるものが明示された又は暗黙のニーズを満たす程度。」
+</div>
+<ul class="check-list">
+  <li>明示されたニーズ：カタログや仕様書に書かれた要求</li>
+  <li>暗黙のニーズ：当然確保されると期待されること（安全性など）</li>
+  <li>品質の同義語として「質」（仕事の質、医療の質）を使う場合もある</li>
+</ul>
+
+<h3>品質の要素</h3>
+<div class="table-box">
+<table class="tbl">
+  <tr><th>要素</th><th>説明</th></tr>
+  <tr><td>機能・性能</td><td>製品が正しく動作するか</td></tr>
+  <tr><td>信頼性</td><td>長期間にわたり機能を維持できるか</td></tr>
+  <tr><td>安全性</td><td>使用者や周囲に危険がないか</td></tr>
+  <tr><td>経済性</td><td>適正なコストで提供されているか</td></tr>
+  <tr><td>環境保全性</td><td>環境への悪影響が少ないか</td></tr>
+</table>
+</div>
+
+<div class="info-box green">
+<strong>📌 重要ポイント</strong><br>
+品質とは「売り手が良いと思う」ものではなく、<strong>お客様が評価する</strong>ものです。お客様の期待を満たせなければ、それは良い品質とは言えません。
+</div>
+</div>`,
+      example: `
+<div class="content-body">
+<h3>🏭 製造業の実例：自動車部品メーカーの場合</h3>
+<p>A社はエンジン部品を製造しています。技術者が「寸法精度は±0.01mmで作れた。完璧だ」と思っていても、自動車メーカー（お客様）は「組み付け時の騒音が増えた」「燃費が改善されない」と感じれば、<span class="keyword">お客様にとっての品質は低い</span>と評価されます。</p>
+
+<div class="info-box">
+<strong>例：部品の品質要求（お客様の声）</strong><br>
+✔ 図面の寸法通りに作れているか（明示されたニーズ）<br>
+✔ 錆びたり割れたりしないか（暗黙のニーズ：信頼性）<br>
+✔ 環境規制物質を含まないか（社会的ニーズ）<br>
+✔ 納期通りに届くか（サービスの品質）
+</div>
+
+<h3>スーパーマーケットの例</h3>
+<p>同じ商品でも、陳列が汚い・レジが遅い・店員の態度が悪いとお客様の満足度は下がります。<strong>製品だけでなくサービスの品質</strong>も評価の対象です。</p>
+
+<div class="info-box green">
+<strong>まとめ：品質 = お客様が満足した程度</strong><br>
+製品を作る側の「良い」の基準と、使う側の「良い」の基準を一致させることが品質管理の出発点です。
+</div>
+</div>`
+    },
+    quiz: [
+      { q: '品質の定義として最も適切なものはどれか？', opts: ['製品の見た目が美しいこと','製品やサービスが使用目的を満たしている程度','製造コストが低いこと','生産数量が多いこと'], ans: 1, exp: '品質の基本定義は「使用目的への適合性（fitness for use）」です。お客様満足と同義で使われることもあります。' },
+      { q: 'CS（カスタマーサティスファクション）とは何か？', opts: ['原価管理','お客様満足','品質検査','改善活動'], ans: 1, exp: 'CSは Customer Satisfaction の略で、お客様満足のことです。品質の広い意味での定義と結びついています。' },
+      { q: '品質を考える際の出発点として正しいのはどれか？', opts: ['製造技術の高さ','生産コスト','お客様は誰かを明確にすること','競合他社との比較'], ans: 2, exp: '品質を考えるときは「まずお客様は誰か」が出発点です。お客様の要求・期待を把握することが基本です。' },
+      { q: '暗黙のニーズとして適切なものはどれか？', opts: ['カタログに記載された機能','仕様書に書かれた寸法','当然確保されると期待される安全性','お客様が明示的に要求した色'], ans: 2, exp: '暗黙のニーズとは、明示されていなくても当然確保されると期待されるもの（安全性など）です。' },
+      { q: '品質は「売り手が良いと思う」ものではなく誰が評価するものか？', opts: ['製造部門','品質保証部門','お客様','経営者'], ans: 2, exp: '品質とは提供された製品・サービスに対してお客様が下した評価です。売り手側の判断だけでは品質の良し悪しは決まりません。' },
+      { q: 'JIS規格に基づく品質の定義で「ニーズ」に含まれないものはどれか？', opts: ['明示されたニーズ','暗黙のニーズ','製造者のニーズ','社会のニーズ'], ans: 2, exp: '品質の定義におけるニーズは「お客様・社会のニーズ」です。製造者のニーズは含まれません。' },
+      { q: '品質の要素として「信頼性」が意味するものはどれか？', opts: ['製品の価格が安いこと','長期間にわたり機能を維持できること','デザインが美しいこと','製造が速いこと'], ans: 1, exp: '信頼性とは、製品が長期間にわたって正常に機能を維持できる能力のことです。' },
+      { q: '製品の品質だけでなく（　　）の品質も評価の対象となる。空欄に入る語句はどれか？', opts: ['工場','サービス','機械','原材料'], ans: 1, exp: 'お客様満足を考えるとき、製品本体の品質だけでなく、設置・保証・アフターサービスなどのサービス品質も評価対象になります。' },
+      { q: '品質の同義語として使われることがある言葉はどれか？', opts: ['量','費','質','納'], ans: 2, exp: '品質管理では「品質」の同義語として「質」（仕事の質、医療の質、サービスの質）を使うことがあります。' },
+      { q: 'お客様が要求・期待する品質と実際に提供された品質の間に差がある場合、お客様はどう感じるか？', opts: ['満足する','さらに多くの購入をする','不満を感じる','品質が高いと評価する'], ans: 2, exp: 'お客様が期待する品質が達成されなければ、いくら製造者が「良い品質」と主張しても、お客様は不満を感じます。' }
+    ,
+
+      { q: '品質管理において「品質」を考えるときの出発点として正しいものはどれか？', opts: ['製造コストの最小化','競合他社との比較','お客様は誰かを明確にすること','工場の生産能力'], ans: 2, exp: '品質を考えるときは「まずお客様は誰か」が出発点です。お客様の要求・期待を把握することが品質管理の基本です。' },
+      { q: '品質の要素として「安全性」が意味するものはどれか？', opts: ['製品の価格が安いこと','使用者や周囲に危険がないこと','製造が速いこと','デザインが美しいこと'], ans: 1, exp: '安全性は品質の重要な要素の一つで、使用者や周囲に危険がないことを意味します。' },
+      { q: '「明示されたニーズ」の例として最も適切なものはどれか？', opts: ['当然確保されると期待される安全性','カタログや仕様書に書かれた機能・性能要求','暗黙に期待される品質','社会全体のニーズ'], ans: 1, exp: '明示されたニーズとはカタログや仕様説明書などで明示されている機能・性能要求のことです。' },
+      { q: '品質の定義における「使用目的への適合性」を英語で表すと何か？', opts: ['Customer Satisfaction','Voice of Customer','fitness for use','Quality Control'], ans: 2, exp: '使用目的への適合性は英語で「fitness for use」といいます。品質の基本的な定義の一つです。' },
+      { q: '製品の品質要素のうち「信頼性」に最も近いものはどれか？', opts: ['価格が競合より安い','長期間にわたって正常に機能を維持できる','デザインが美しい','製造コストが低い'], ans: 1, exp: '信頼性とは長期間にわたって製品が正常に機能を維持できる能力です。品質の重要な要素の一つです。' },
+      { q: '品質を「お客様満足」としてとらえる場合の説明として正しいものはどれか？', opts: ['製造者が品質を決める','お客様が満足した程度が品質の評価となる','価格が安いほど品質が高い','生産数量が多いほど品質が高い'], ans: 1, exp: '品質をより広い意味でとらえると「お客様に満足いただけた程度」となり、これをCS（お客様満足）と呼びます。' },
+      { q: 'サービスも品質の対象となる理由として正しいものはどれか？', opts: ['サービスは無形なので品質は測定できない','サービスも製品の一種とみなすことができるから','サービスは品質管理の対象外だから','サービスは常に高品質だから'], ans: 1, exp: 'サービスも製品の一種とみなすことができます。製品に関することはサービスにも通用することが多いです。' },
+      { q: '品質の要素「環境保全性」が意味するものはどれか？', opts: ['工場の生産環境が良いこと','製品が環境への悪影響が少ないこと','従業員の職場環境が良いこと','製品の保管環境が良いこと'], ans: 1, exp: '環境保全性とは製品の製造・使用・廃棄において環境への悪影響が少ないことです。近年重要視される品質要素の一つです。' },
+      { q: '品質管理が「教育に始まり教育に終わる」と言われる理由として正しいものはどれか？', opts: ['品質管理は学校で学ぶものだから','品質を上げるには組織全員への教育の継続が不可欠だから','品質管理は理論だけでよいから','品質管理は管理職のみが学べばよいから'], ans: 1, exp: '「品質管理は教育に始まり教育に終わる」といわれ、品質を上げるためには組織全員への品質管理教育の徹底と継続が不可欠です。' },
+      { q: 'お客様が期待する品質が達成されなかった場合の結果として正しいものはどれか？', opts: ['お客様がさらに購入する','お客様が満足する','お客様は不満を感じる','製品の品質が自動的に向上する'], ans: 2, exp: 'お客様の要求や期待が達成されなければ、売り手側が「良い品質」と主張してもお客様は不満を感じます。品質の評価はお客様が行います。' }
+    ]
+  },
+
+  {
+    id: 'u1_1_2', chapter: '第1章 品質管理とは', num: '1.1(2)',
+    name: 'ねらいの品質', time: '5〜7分',
+    content: {
+      knowledge: `
+<div class="content-body">
+<h3>ねらいの品質とは</h3>
+<p><span class="keyword">ねらいの品質</span>とは、お客様の立場に立って製品・サービスの<strong>あるべき姿・ありたい姿</strong>を明確に設定することです。</p>
+
+<h3>お客様の声（VOC）</h3>
+<div class="info-box">
+<strong>VOC（Voice of Customer）</strong>：お客様の声<br>
+品質面を含む製品・サービスに対する顧客の多岐にわたるニーズを把握するために収集した、お客様の生の声（「使いやすい」「きれい」など）
+</div>
+
+<h3>ねらいの品質を設定するプロセス</h3>
+<ol class="num-list">
+  <li>お客様の話をよく聞く（VOCを収集する）</li>
+  <li>現状の製品・サービスに対するお客様の受け取り方・満足度を詳細に調べる</li>
+  <li>お客様の困り事・お客様を取り巻く環境などを分析する</li>
+  <li>お客様の立場に立ってあるべき姿・ありたい姿を明確に設定する</li>
+</ol>
+
+<h3>要求品質への変換</h3>
+<p>VOCを分析して「<span class="keyword">要求品質</span>」に変換し、製品・サービスが実現すべき品質を明らかにします。</p>
+
+<div class="info-box">
+VOCの例 → 要求品質への変換例：<br>
+「使いやすい」→ 操作性・携帯性の向上<br>
+「きれいに映る」→ 画質・解像度の向上<br>
+「長持ちする」→ 耐久性・信頼性の向上
+</div>
+
+<div class="info-box green">
+<strong>📌 まとめ</strong><br>
+ねらいの品質 ＝ お客様のニーズ・期待を分析し、製品・サービスとして実現すべき品質目標を具体的に設定すること
+</div>
+</div>`,
+      example: `
+<div class="content-body">
+<h3>🏭 製造業の実例：食品メーカーの場合</h3>
+<p>弁当メーカーB社がアンケートを実施したところ、以下のVOCが集まりました。</p>
+
+<div class="info-box">
+<strong>収集したVOC（お客様の声）</strong><br>
+「ご飯が冷めてもべちゃべちゃにならない」<br>
+「揚げ物がしなしなにならない」<br>
+「野菜が新鮮に見える色を保ってほしい」<br>
+「添加物が少ない方がいい」
+</div>
+
+<div class="info-box green">
+<strong>変換した要求品質（ねらいの品質）</strong><br>
+✔ 米の品種・炊き方の最適化（冷めてもおいしさ維持）<br>
+✔ 揚げ物コーティング技術の改善（食感維持）<br>
+✔ 野菜の保色処理の見直し<br>
+✔ 天然由来原材料の比率向上
+</div>
+
+<p>このように、VOCをそのままではなく「実現可能な品質目標」に変換することが重要です。</p>
+
+<h3>自動車メーカーの例</h3>
+<p>お客様の「もっと静かな車に乗りたい」というVOCを収集→「室内騒音35dB以下」というねらいの品質に変換→設計・製造の目標として設定します。</p>
+</div>`
+    },
+    quiz: [
+      { q: 'ねらいの品質とは何か？', opts: ['製造コストを最小化した品質','お客様の立場に立って設定した製品・サービスのあるべき姿','工場の生産効率を最大化した品質','競合他社を超える品質'], ans: 1, exp: 'ねらいの品質とは、VOCやお客様の困り事・環境分析を通じて、お客様の立場に立って設定する製品・サービスのあるべき姿・ありたい姿です。' },
+      { q: 'VOC（Voice of Customer）とは何か？', opts: ['品質検査の基準値','お客様の生の声を収集したもの','製品の販売数量','工場内の作業標準'], ans: 1, exp: 'VOCはVoice of Customerの略で、製品・サービスに対するお客様の多岐にわたるニーズを把握するために収集した生の声です。' },
+      { q: 'ねらいの品質を設定するための第一ステップとして正しいものはどれか？', opts: ['製造コストを計算する','競合製品を分析する','お客様の話をよく聞く（VOCを収集する）','工場設備を整備する'], ans: 2, exp: 'ねらいの品質設定の第一歩は「お客様の声（VOC）を聞くこと」です。お客様の要求・期待を正確に把握することが基本です。' },
+      { q: '"VOCの例「使いやすい」" を要求品質に変換した場合、最も適切なものはどれか？', opts: ['価格を下げる','操作性・携帯性の向上','製造スピードを上げる','デザインを変更する'], ans: 1, exp: '「使いやすい」というVOCは「操作性・携帯性の向上」という具体的な要求品質に変換します。VOCをそのままではなく実現可能な品質目標に変換することが大切です。' },
+      { q: 'ねらいの品質の設定に活用するものとして最も適切なものはどれか？', opts: ['生産設備の稼働率データ','VOCやお客様の困り事の分析','競合他社の株価','製造部門の残業時間'], ans: 1, exp: 'ねらいの品質はVOC・お客様の困り事・お客様を取り巻く環境の分析を通じて設定します。' },
+      { q: 'VОCを分析した後に行うことは何か？', opts: ['そのまま製造部門に伝える','要求品質に変換して品質目標を明確にする','廃棄する','競合他社に公開する'], ans: 1, exp: 'VOCは「要求品質」に変換することで、製品・サービスが実現すべき具体的な品質目標になります。生の声のままでは設計・製造に活かせません。' },
+      { q: 'お客様の声「もっと静かな車に乗りたい」を要求品質に変換した場合、最も適切なものはどれか？', opts: ['車の色を変える','室内騒音○○dB以下という目標値を設定する','販売価格を下げる','車のサイズを小さくする'], ans: 1, exp: 'VOC「静かな車に乗りたい」→ 要求品質「室内騒音35dB以下」のように、測定可能な品質目標に変換することが重要です。' },
+      { q: 'ねらいの品質を設定する際の視点として正しいものはどれか？', opts: ['製造者の都合を優先する','お客様の立場に立つ','経営者の判断のみによる','競合他社の製品を模倣する'], ans: 1, exp: 'ねらいの品質はお客様の立場に立って設定することが基本です。製造者側の都合を優先してはいけません。' },
+      { q: 'VOCを製品品質に反映させることで得られる効果として正しいものはどれか？', opts: ['コストが必ず下がる','お客様のニーズを満たす製品を実現しやすくなる','生産数量が増加する','競合他社が廃業する'], ans: 1, exp: 'VOCを要求品質に変換して製品設計に反映することで、お客様のニーズを満たす製品・サービスを実現しやすくなります。' },
+      { q: 'ねらいの品質の説明として誤っているものはどれか？', opts: ['VOCを分析して設定する','お客様の困り事を参考にする','製造者が独断で決める品質水準のこと','あるべき姿・ありたい姿を明確にすること'], ans: 2, exp: 'ねらいの品質はお客様の立場に立って設定するものであり、製造者が独断で決めるものではありません。' }
+    ,
+
+      { q: 'VOCの略語として正しいものはどれか？', opts: ['Value of Cost','Voice of Customer','Volume of Control','Variety of Content'], ans: 1, exp: 'VOCはVoice of Customer（お客様の声）の略です。製品・サービスに対するお客様のニーズを収集したものです。' },
+      { q: 'ねらいの品質を設定する際に分析するものとして適切でないものはどれか？', opts: ['お客様の声（VOC）','お客様の困り事','お客様を取り巻く環境','製造設備の稼働率'], ans: 3, exp: 'ねらいの品質の設定にはVOC・お客様の困り事・お客様を取り巻く環境の分析が重要です。製造設備の稼働率は直接の分析対象ではありません。' },
+      { q: 'VOCを「要求品質」に変換する目的として正しいものはどれか？', opts: ['コストを削減するため','製品・サービスが実現すべき具体的な品質目標を明確にするため','競合他社に勝つため','生産数量を増やすため'], ans: 1, exp: 'VOCを要求品質に変換することで、製品・サービスが実現すべき品質を明確にし、設計・製造・サービスの具体的な目標に活かします。' },
+      { q: 'ねらいの品質の「あるべき姿・ありたい姿」を設定する視点として正しいものはどれか？', opts: ['製造者の技術的制約から','競合他社の製品仕様から','お客様の立場に立って','生産コストの観点から'], ans: 2, exp: 'ねらいの品質は「お客様の立場に立って」製品・サービスのあるべき姿・ありたい姿を明確に設定することが重要です。' },
+      { q: 'VOCの例として「きれいに映る」というお客様の声を要求品質に変換した場合、最も適切なものはどれか？', opts: ['価格を下げる','画質・解像度の向上','製造コストの削減','梱包を改善する'], ans: 1, exp: '「きれいに映る」というVOCは「画質・解像度の向上」という具体的な要求品質に変換します。生の声を測定・実現可能な品質目標にすることが重要です。' },
+      { q: 'VOCを「原始情報」「原始データ」ということがある理由として正しいものはどれか？', opts: ['古いデータだから','お客様の生の声・言語情報として収集されたものだから','製造工程で収集されるから','数値データのことだから'], ans: 1, exp: 'VOCはお客様の生の声として収集される情報であり、「原始情報」「原始データ」「言語情報」ともいいます。' },
+      { q: 'ねらいの品質が重要な理由として正しいものはどれか？', opts: ['製造コストを下げるため','お客様のニーズに合った製品・サービスを実現するための目標を明確にするため','競合他社より多くの製品を作るため','従業員の満足度を高めるため'], ans: 1, exp: 'ねらいの品質はお客様のニーズに合った製品・サービスを実現するための品質目標を明確にするために重要です。これなくして品質管理は始まりません。' },
+      { q: 'VOC収集の方法として適切でないものはどれか？', opts: ['お客様アンケート','顧客インタビュー','競合他社の財務諸表の分析','お客様の苦情・クレームの分析'], ans: 2, exp: 'VOC収集にはアンケート・インタビュー・苦情分析・観察などが用いられます。競合他社の財務諸表はVOC収集の方法ではありません。' },
+      { q: '「長持ちする製品が欲しい」というVOCを要求品質に変換した場合、最も適切なものはどれか？', opts: ['価格を下げる','生産スピードを上げる','耐久性・信頼性の向上','デザインを変更する'], ans: 2, exp: '「長持ちする」というVOCは「耐久性・信頼性の向上」という具体的な要求品質に変換します。' },
+      { q: 'ねらいの品質の設定プロセスで最後に行うことはどれか？', opts: ['VOCを収集する','お客様の満足度を調べる','お客様の立場に立ってあるべき姿・ありたい姿を明確に設定する','競合製品を分析する'], ans: 2, exp: 'ねらいの品質設定の最終ステップは「お客様の立場に立って製品・サービスのあるべき姿・ありたい姿を明確に設定すること」です。' }
+    ]
+  },
+
+  {
+    id: 'u1_2_1', chapter: '第1章 品質管理とは', num: '1.2(1)(2)',
+    name: '品質管理とは：問題・課題と活動の基本', time: '7〜10分',
+    content: {
+      knowledge: `
+<div class="content-body">
+<h3>品質管理（QC：Quality Control）とは</h3>
+<div class="info-box">
+「顧客・社会のニーズを満たす、製品・サービスの品質を効果的かつ効率的に達成する活動」
+</div>
+
+<h3>問題と課題の違い</h3>
+<div class="table-box">
+<table class="tbl">
+  <tr><th>用語</th><th>定義</th><th>具体例</th></tr>
+  <tr><td><strong>問題</strong></td><td>設定してある目標と現実との克服すべきギャップ</td><td>不良品率が目標の1%を超えて3%になっている</td></tr>
+  <tr><td><strong>課題</strong></td><td>設定しようとする目標と現実との対処すべきギャップ</td><td>次世代製品で不良品率0.1%を達成したい</td></tr>
+</table>
+</div>
+
+<ul class="check-list">
+  <li><strong>問題解決</strong>：問題に対し、原因を特定し、対策し、確認する一連の活動</li>
+  <li><strong>課題達成</strong>：新たな目標を設定し、プロセスを構築し、目標を達成する活動</li>
+</ul>
+
+<h3>品質管理活動の基本</h3>
+<p>お客様に提供する製品・サービスの品質を<span class="keyword">ほどよく、一定に</span>保つための取り組みから始まりました。</p>
+
+<div class="info-box">
+<strong>なぜばらつきをなくすのか？</strong><br>
+品質のばらついた製品・サービスが同じ値段で提供されると、お客様に<strong>不公平さ</strong>が生じ、どのお客様にも等しく満足いただくという目的が達成できなくなるからです。
+</div>
+
+<h3>ものづくり現場でよく起こる問題</h3>
+<ul class="check-list">
+  <li>顧客からの苦情が絶えない</li>
+  <li>量産に入っても不適合が発生する</li>
+  <li>作業者が同じミスを何回も繰り返す</li>
+  <li>新しい作業でやり方がはっきりしていない</li>
+</ul>
+
+<div class="info-box green">
+<strong>📌 品質管理の進化</strong><br>
+品質管理は「悪いものを取り除く（検査）」から、「最初から良いものを作る（工程管理）」へと進化しました。さらに最近では、お客様の期待を超える魅力的な製品・サービスを目指す<strong>課題達成活動</strong>も重視されています。
+</div>
+</div>`,
+      example: `
+<div class="content-body">
+<h3>🏭 製造業の実例：電子部品メーカーの問題vs課題</h3>
+
+<div class="info-box">
+<strong>問題の例</strong><br>
+基板の半田付け不良率が目標の0.5%を超えて2%になっている。<br>
+→ 原因（半田温度の不安定）を特定し、温度管理を改善する。
+</div>
+
+<div class="info-box green">
+<strong>課題の例</strong><br>
+来年新発売の製品では、競合他社に勝つために不良率0.1%を達成したい。<br>
+→ 新しい製造プロセス・設備の導入を検討・計画する。
+</div>
+
+<h3>ハンバーガーチェーンの例</h3>
+<p>品質管理の教科書的な例として、同じ大きさのバンズ・同じ量のパティ・同じ量のソースで「いつでもどこでも同じハンバーガー」を提供することが品質管理の基本です。これを実現するには：</p>
+<ol class="num-list">
+  <li>材料の仕入れ段階で品質を管理する</li>
+  <li>調理工程（プロセス）を標準化する</li>
+  <li>最終提供前に確認する（検査）</li>
+</ol>
+</div>`
+    },
+    quiz: [
+      { q: '品質管理（QC）の目的として最も適切なものはどれか？', opts: ['製造コストを最小化すること','顧客・社会のニーズを満たす品質を効果的・効率的に達成すること','競合他社を市場から排除すること','従業員の賃金を上げること'], ans: 1, exp: '品質管理の目的は「顧客・社会のニーズを満たす、製品・サービスの品質を効果的かつ効率的に達成する活動」です。' },
+      { q: '「問題」の定義として正しいものはどれか？', opts: ['設定しようとする目標と現実とのギャップ','設定してある目標と現実との克服すべきギャップ','競合他社との品質の差','製造コストの超過'], ans: 1, exp: '問題は「設定してある目標と現実との、対策して克服する必要のあるギャップ」です。すでに目標が設定されている点が課題との違いです。' },
+      { q: '「課題」の定義として正しいものはどれか？', opts: ['現在の目標を達成できていない状態','設定しようとする新しい目標と現実とのギャップ','品質検査で発見された不良品','顧客からのクレーム内容'], ans: 1, exp: '課題は「設定しようとする目標と現実との、対処を必要とするギャップ」です。将来の目標（ありたい姿）と現状の差が課題です。' },
+      { q: '品質のばらつきをなくす主な理由はどれか？', opts: ['製造スピードを上げるため','お客様に不公平さが生じないようにするため','製造コストを下げるため','競合他社に勝つため'], ans: 1, exp: '品質のばらついた製品が同じ値段で提供されると、お客様に不公平さが生じます。均一な品質を保つことでどのお客様にも等しく満足いただけます。' },
+      { q: '問題解決の一連の活動として正しい順番はどれか？', opts: ['対策→原因特定→確認','原因特定→対策→確認','確認→原因特定→対策','対策→確認→原因特定'], ans: 1, exp: '問題解決は「原因を特定し、対策し、確認する」という順番で進めます。' },
+      { q: 'ものづくり現場でよく起こる品質問題に含まれないものはどれか？', opts: ['顧客からの苦情が絶えない','作業者が同じミスを繰り返す','全ての製品が規格内に収まっている','量産に入っても不適合が発生する'], ans: 2, exp: '「全ての製品が規格内に収まっている」のは問題ではなく、良好な状態です。他の3つは典型的な品質問題です。' },
+      { q: '品質管理が「悪いものを取り除く」から進化した方向として正しいものはどれか？', opts: ['さらに厳しい最終検査を実施する','最初から良いものを作る（工程管理）','製造を外注する','不良品の値段を下げて販売する'], ans: 1, exp: '品質管理は「検査で不良品を取り除く」から「工程（プロセス）でしっかり管理して最初から良いものを作る」という考え方に進化しました。' },
+      { q: '苦情（クレームとの違いも含む）の説明として正しいものはどれか？', opts: ['お客様が製品を購入すること','供給者に対してお客様が不満を表明すること','製品の品質検査結果','従業員の意見・提案'], ans: 1, exp: '苦情とは「供給者や第三者へ不満を表明する行為」です。補償を求めるものはクレーム、単なる不満表明はコンプレイン（不平）と呼び区別する場合があります。' },
+      { q: '課題達成型の活動の説明として正しいものはどれか？', opts: ['現在発生している問題の原因を除去する','将来のありたい姿を実現するためのプロセスを構築する','不良品を廃棄する','コストを削減する'], ans: 1, exp: '課題達成とは「新たな目標を設定し、その目標を達成するためのプロセスやシステムを構築し、目標を達成する一連の活動」です。' },
+      { q: '同一価格で品質がばらついた製品を提供することで生じる問題として正しいものはどれか？', opts: ['製造コストが下がる','お客様に不公平さが生じる','生産数量が増える','従業員のやる気が高まる'], ans: 1, exp: '品質のばらついた製品が同じ値段で提供されると、購入したお客様に不公平さが生じ、等しく満足いただくという品質管理の目的が達成できなくなります。' }
+    ,
+
+      { q: '問題解決の手順として正しいものはどれか？', opts: ['目標設定→原因特定→対策→確認','原因特定→対策→確認→目標設定','事実把握→原因特定→対策→確認','対策→事実把握→原因特定→確認'], ans: 2, exp: '問題解決は「事実に基づいて問題の特徴を把握し（現状把握）→原因・因果関係を解明し→原因に手を打つ（対策）→確認する」の流れが基本です。' },
+      { q: '品質管理において「ばらつきをなくす」ことが重要な理由として正しいものはどれか？', opts: ['製造スピードを上げるため','同一価格でばらつきのある品質を提供するとお客様に不公平が生じるため','コストを下げるため','競合他社に勝つため'], ans: 1, exp: '品質のばらついた製品が同じ値段で提供されると、購入したお客様に不公平さが生じ、どのお客様にも等しく満足いただくことができなくなります。' },
+      { q: '課題達成型の活動で行うこととして正しいものはどれか？', opts: ['現在発生している不良品の原因を除去する','ありたい姿を実現するアイデアを列挙し有効な方策を絞り込む','クレームに対応する','標準通りに作業する'], ans: 1, exp: '課題達成では「ありたい姿を実現し得るアイデアをさまざまな角度から列挙し、目的にかなうより有効なアイデアを方策として絞り込み実行する」活動を行います。' },
+      { q: '品質管理活動の歴史的な発展として正しいものはどれか？', opts: ['最初から工程管理が中心だった','悪いものを取り除く検査から最初から良いものを作る工程管理へと進化した','品質管理は最近になって始まった活動だ','品質管理は日本独自の活動だ'], ans: 1, exp: '品質管理は「お客様に提供する前に良いものと悪いものを選り分ける（検査）」から「最初から良いものが作られるよう工程を管理する」へと進化しました。' },
+      { q: '「苦情」と「クレーム」の違いとして正しいものはどれか？', opts: ['同じ意味である','クレームは補償・代償も求めているが苦情は不満の表明のみ','苦情は補償を求めるが、クレームは不満の表明のみ','クレームは内部向け、苦情は外部向けである'], ans: 1, exp: '供給者への苦情のうち「補償や代償も求めているもの」をクレーム、「単なる不満だけを表明しているもの」をコンプレイン（不平）と呼び区別する場合があります。' },
+      { q: '「現状の姿」の把握が品質管理で重要な理由はどれか？', opts: ['過去のデータだけで判断するため','ねらいの品質との差（ギャップ）を確認するため','競合他社と比較するため','製造コストを計算するため'], ans: 1, exp: 'ねらいの品質を実現するには実際に提供されている製品・サービスの状況（現状の姿）を把握し、ねらいの品質との間に差があるか確認することが重要です。' },
+      { q: 'ものづくり現場の品質問題の例として適切でないものはどれか？', opts: ['顧客からの苦情が絶えない','量産に入っても不適合が発生する','全ての製品が規格内に収まっている','作業者が同じミスを何回も繰り返す'], ans: 2, exp: '全製品が規格内に収まっているのは良い状態です。苦情・不適合の継続発生・ミスの繰り返しは典型的な品質問題です。' },
+      { q: '品質管理活動の効率的な進め方として正しいものはどれか？', opts: ['従業員一人ひとりが個別に活動する','職場内外で協力し合って問題を解決する','品質保証部門だけが管理する','外部コンサルタントに全て任せる'], ans: 1, exp: '品質管理活動を効果的・効率的に進めるには「単に従業員一人ひとりが個別に活動するのではなく、職場内や職場間で協力し合って問題を解決する」ことが必要です。' },
+      { q: '「問題」と「課題」の主な違いはどれか？', opts: ['問題は将来の目標に関し、課題は現在の状態に関する','問題は現在の目標との差、課題は将来設定しようとする目標との差','問題は品質に関し、課題はコストに関する','両者は全く同じ意味である'], ans: 1, exp: '問題は「設定してある目標と現実とのギャップ」、課題は「設定しようとする（将来の）目標と現実とのギャップ」です。時制と目標の性質が異なります。' },
+      { q: '最近の品質管理で課題達成活動も重視される理由として正しいものはどれか？', opts: ['問題が解決できなくなったから','お客様の要求・期待を超える魅力的な製品・サービスの提供を目指すため','コストを削減するため','生産数量を増やすため'], ans: 1, exp: '最近では「お客様の要求や期待を超える魅力的で感動的な製品やサービスの提供を目指して必要な課題を設定し確実に達成する課題達成活動」も重視されています。' }
+    ]
+  },
+
+  {
+    id: 'u1_2_3', chapter: '第1章 品質管理とは', num: '1.2(3)〜(5)',
+    name: 'PDCAサイクル・QCD+PSME・3ム', time: '7〜10分',
+    content: {
+      knowledge: `
+<div class="content-body">
+<h3>職場で行うPDCAサイクル</h3>
+<div class="pdca-grid">
+  <div class="pdca-cell pdca-p"><div class="pdca-letter" style="color:#2a70cc">P</div><strong>Plan（計画）</strong><br>目標を立て、仕事の進め方を計画する</div>
+  <div class="pdca-cell pdca-d"><div class="pdca-letter" style="color:#1e8449">D</div><strong>Do（実施）</strong><br>計画を確実に実行する</div>
+  <div class="pdca-cell pdca-c"><div class="pdca-letter" style="color:#e67e22">C</div><strong>Check（確認）</strong><br>実施状況・結果を調査・確認し問題と原因を究明</div>
+  <div class="pdca-cell pdca-a"><div class="pdca-letter" style="color:#7d3c98">A</div><strong>Act（処置）</strong><br>原因をもとに改善すべき事項に取り組む</div>
+</div>
+<p>これを<span class="keyword">PDCAを回す</span>（管理のサイクル）といいます。</p>
+
+<h3>総合的な品質 QCD+PSME</h3>
+<div class="table-box">
+<table class="tbl">
+  <tr><th>記号</th><th>意味</th></tr>
+  <tr><td><strong>Q</strong></td><td>Quality（品質）</td></tr>
+  <tr><td><strong>C</strong></td><td>Cost（コスト・原価・費用）</td></tr>
+  <tr><td><strong>D</strong></td><td>Delivery（量・納期）</td></tr>
+  <tr><td><strong>P</strong></td><td>Productivity（生産性）</td></tr>
+  <tr><td><strong>S</strong></td><td>Safety（安全）</td></tr>
+  <tr><td><strong>M</strong></td><td>Morale（士気）・Moral（倫理・道徳）</td></tr>
+  <tr><td><strong>E</strong></td><td>Environment（地球環境保全）</td></tr>
+</table>
+</div>
+
+<div class="info-box">
+QCD（品質・コスト・量納期）を<span class="keyword">総合的な品質</span>と呼ぶ場合があります。特に<strong>安全（S）</strong>は人命に関わるため全てに優先されます。
+</div>
+
+<h3>改善の着眼点：3ム（さんむ）</h3>
+<div class="table-box">
+<table class="tbl">
+  <tr><th>3ム</th><th>内容</th><th>問題</th></tr>
+  <tr><td><strong>ムリ（無理）</strong></td><td>仕事の進め方・日程に無理がある</td><td>品質問題の発生、疲労による事故</td></tr>
+  <tr><td><strong>ムラ</strong></td><td>仕事のやり方がそろっていない</td><td>品質のばらつきが生まれる</td></tr>
+  <tr><td><strong>ムダ（無駄）</strong></td><td>不必要な作業・手直し・廃棄がある</td><td>コストが高くなる</td></tr>
+</table>
+</div>
+
+<div class="info-box green">
+<strong>📌 重要</strong><br>
+改善活動では「ムリ・ムラ・ムダ」を見つけ、なくしていくことを追求します。
+</div>
+</div>`,
+      example: `
+<div class="content-body">
+<h3>🏭 製造業の実例：印刷工場のPDCA活用</h3>
+
+<div class="pdca-grid">
+  <div class="pdca-cell pdca-p"><div class="pdca-letter" style="color:#2a70cc">P</div>不良率を1%以下にする目標を設定。月次点検計画を立てる</div>
+  <div class="pdca-cell pdca-d"><div class="pdca-letter" style="color:#1e8449">D</div>計画通りに作業標準書を改訂し、全員に教育を実施する</div>
+  <div class="pdca-cell pdca-c"><div class="pdca-letter" style="color:#e67e22">C</div>週次で不良率をグラフ化して確認。目標3%を超えていると判明</div>
+  <div class="pdca-cell pdca-a"><div class="pdca-letter" style="color:#7d3c98">A</div>インク温度の管理基準を見直し、温度計を追加設置して再発防止</div>
+</div>
+
+<h3>3ムの具体例（食品工場）</h3>
+<div class="info-box">
+<strong>ムリ</strong>：1時間で300個製造という無理な計画 → 作業者が急いでミスを多発<br>
+<strong>ムラ</strong>：作業者によって食品の重量がバラバラ → 品質のばらつき<br>
+<strong>ムダ</strong>：規格外製品の手直し・廃棄 → コストアップ
+</div>
+
+<h3>QCD+PSMEの優先順位</h3>
+<p>「<span class="keyword">安全第一（Safety）</span>」は全てに優先されます。安全を確保した上で、品質（Quality）を優先し、その結果としてコスト（Cost）や納期（Delivery）も改善されます。</p>
+</div>`
+    },
+    quiz: [
+      { q: 'PDCAサイクルのCが表すものはどれか？', opts: ['計画（Plan）','実施（Do）','確認・点検（Check）','処置（Act）'], ans: 2, exp: 'PはPlan（計画）、DはDo（実施）、CはCheck（確認・点検）、AはAct（処置）です。' },
+      { q: 'QCDの「D」が表すものはどれか？', opts: ['品質（Quality）','設計（Design）','量・納期（Delivery）','データ（Data）'], ans: 2, exp: 'QCDはQuality（品質）、Cost（コスト）、Delivery（量・納期）の頭文字です。' },
+      { q: 'QCD+PSMEの「S」が意味するものはどれか？', opts: ['標準化（Standardization）','安全（Safety）','統計（Statistics）','スピード（Speed）'], ans: 1, exp: 'SはSafety（安全）です。安全は人命に関わるため全てに優先されます。「安全第一」という考え方と結びついています。' },
+      { q: '3ム（ムダ・ムリ・ムラ）のうち「ムラ」が引き起こす主な問題はどれか？', opts: ['コストの増加','品質のばらつき','生産スピードの低下','安全事故の増加'], ans: 1, exp: 'ムラのある仕事は品質のばらつきを生み出します。ムダはコストアップ、ムリは品質問題や疲労を引き起こします。' },
+      { q: 'PDCAサイクルを繰り返すことの主な目的はどれか？', opts: ['従業員の給与を上げること','仕事の仕方を継続的にレベルアップすること','競合他社の製品を分析すること','設備投資を減らすこと'], ans: 1, exp: 'PDCAサイクルを継続的に回すことで、仕事の仕方をレベルアップさせていくことが管理活動の真のねらいです。' },
+      { q: 'Act（アクト）で実施する内容として正しいものはどれか？', opts: ['目標を設定する','計画を実行する','結果を確認する','原因の影響を除去する対策を打つ'], ans: 3, exp: 'Aは差異の原因やその影響に対策すること（処置する）です。処置した結果は必ず確認し、次のPlanに反映させます。' },
+      { q: '総合的な品質（QCD+PSME）のうち特に全てに優先されるものはどれか？', opts: ['品質（Q）','コスト（C）','安全（S）','環境（E）'], ans: 2, exp: '安全（S：Safety）は人命に関わるため全てに優先されます。「安全第一」という表現が使われます。' },
+      { q: '3ムの「ムダ」が引き起こす主な問題はどれか？', opts: ['品質のばらつき','コストの増加','安全事故','納期の遅れ'], ans: 1, exp: 'ムダ（無駄）の多い仕事や品質の悪い製品の手直し・廃棄などはコストを高くする原因となります。' },
+      { q: 'PDCAのPlan段階で定める事項として適切でないものはどれか？', opts: ['目的の明確化','目標値・達成期日の設定','実施結果の確認','実施方法・手順の検討'], ans: 2, exp: '実施結果の確認はCheck（C）の段階で行います。Plan段階では「目的の明確化」「目標・期日の設定」「実施方法の検討」などを行います。' },
+      { q: 'QCD+PSMEの「M」に含まれるものとして正しいものはどれか？', opts: ['測定（Measurement）と機械（Machine）','士気（Morale）と倫理（Moral）','管理（Management）と保全（Maintenance）','材料（Material）と方法（Method）'], ans: 1, exp: 'MはMorale（士気・やる気）とMoral（倫理・道徳）です。働く人々の士気と倫理を大切にすることを意味します。' }
+    ,
+
+      { q: 'PDCAサイクルのPlan段階で「5W1H」を用いる理由はどれか？', opts: ['データを集めるため','何を・誰が・どこで・いつ・なぜ・どのようにを明確にして計画するため','問題の原因を分析するため','結果を評価するため'], ans: 1, exp: 'Plan段階では5W1H（What・Who・Where・When・Why・How）を用いて実施方法・実施項目・手続き・進め方などを具体的に定めます。' },
+      { q: 'QCD+PSMEの「P（Productivity）」が意味するものはどれか？', opts: ['計画（Plan）','製品（Product）','生産性（Productivity）','プロセス（Process）'], ans: 2, exp: 'PはProductivity（生産性）です。QCD+PSMEはQuality・Cost・Delivery・Productivity・Safety・Morale/Moral・Environmentの頭文字です。' },
+      { q: '3ムの「ムリ（無理）」が引き起こす主な問題はどれか？', opts: ['品質のばらつき','コストの増加','働く人の疲れから品質問題が発生','納期の短縮'], ans: 2, exp: '仕事の進め方や日程にムリ（無理）があると、働く人の疲れが出たりして品質に関して問題を起こします。' },
+      { q: 'PDCAのDo（実施）段階で実施期間が長い場合に必要なことはどれか？', opts: ['Do段階では何もしない','Do段階の中で小さなPDCAを何回か回す','Do段階をスキップする','すぐにCheck段階に移る'], ans: 1, exp: 'Doの実施期間が長い場合や実施事項が複数ある場合は、Do段階の中で小さなPDCAを何回か回すことも必要となります。' },
+      { q: 'Check段階で「管理項目（ものさし）」を用意しておく理由はどれか？', opts: ['コストを計算するため','実施した結果や進め方の良し悪しを客観的に評価するため','競合他社と比較するため','従業員を評価するため'], ans: 1, exp: 'Check段階では「実施した結果や進め方の良し悪しを客観的に評価できるよう数値化した尺度（ものさし）を用意しておくと有効」です。これが管理項目です。' },
+      { q: 'QCD+PSMEの「E（Environment）」の活動が重視される理由はどれか？', opts: ['法律で義務付けられているから','地球環境保全の活動が近年重視されているから','コスト削減につながるから','生産性が向上するから'], ans: 1, exp: '近年では地球環境保全（E：Environment）の活動も重視されるようになってきており、QCD+PSMEに含まれています。' },
+      { q: '総合的な品質（QCD）の正しい説明はどれか？', opts: ['品質だけを管理すること','Quality（品質）・Cost（コスト）・Delivery（量・納期）の三つを総合的に考えること','品質検査の方法','コスト削減の手法'], ans: 1, exp: 'QCDはQuality（品質）・Cost（コスト・原価・費用）・Delivery（量・納期）の三つを総合的な品質として考える概念です。' },
+      { q: 'Act（処置）段階で差異がなかった場合の対応として正しいものはどれか？', opts: ['活動を終了する','次のPlanにつなげてそのまま仕事を継続する','再度Doから始める','問題がないため何もしない'], ans: 1, exp: '計画と実績の差異がなかった場合は「仕事の進め方は適切であったと判断し、次のPlanにつなげ、そのまま仕事を継続する」ことになります。' },
+      { q: '「労働安全衛生」が対象とする活動として適切でないものはどれか？', opts: ['職場での心身の安全','通勤時の交通安全','健康診断','競合他社製品の分析'], ans: 3, exp: '労働安全衛生は「職場での心身の安全・通勤時の交通安全・健康診断など、全ての問題を対象」にしています。競合他社の分析は含まれません。' },
+      { q: '製品安全（PS）の説明として正しいものはどれか？', opts: ['製品の価格を安くすること','製品のライフサイクルにわたって使用者を含む全ての関係者の安全を保証する活動','製品の生産効率を上げること','製品の品質検査のこと'], ans: 1, exp: '製品安全（PS：Product Safety）とは「製品のライフサイクル（購入から使用・廃棄まで）にわたって使用者を含む全ての関係者の安全を保証する活動」です。' }
+    ]
+  },
+
+  {
+    id: 'u1_3', chapter: '第1章 品質管理とは', num: '1.3',
+    name: '品質優先の考え方（マーケットイン）', time: '5〜7分',
+    content: {
+      knowledge: `
+<div class="content-body">
+<h3>品質優先とは</h3>
+<p><span class="keyword">品質優先</span>とは、短期的な利益追求や売上げ拡大よりも、<strong>良い品質の製品・サービスを提供することを優先する</strong>考え方です。</p>
+
+<ul class="check-list">
+  <li>品質優先の考え方を<strong>品質第一</strong>・<strong>品質至上</strong>ともいう</li>
+  <li>品質優先の価値観を組織全体で共有するため<span class="keyword">品質方針</span>を定める</li>
+  <li>品質が悪く不適合品が多くなれば、コストアップ・納期遅延にもつながる</li>
+</ul>
+
+<h3>マーケットイン vs プロダクトアウト</h3>
+<div class="table-box">
+<table class="tbl">
+  <tr><th>考え方</th><th>内容</th></tr>
+  <tr><td><span class="keyword">マーケットイン</span></td><td>顧客・社会のニーズを把握し、これらを満たす製品・サービスを提供していくことを優先する考え方（お客様本位）</td></tr>
+  <tr><td><span class="keyword">プロダクトアウト</span></td><td>作ったものを売りさばく考え方（売り手本位・作り手本位）</td></tr>
+</table>
+</div>
+
+<h3>マーケットインの視点でのQCD+PSME</h3>
+<div class="info-box">
+<strong>全てをお客様本位でとらえる</strong><br>
+Q：お客様が求める品質<br>
+C：お客様が支払うコスト<br>
+D：お客様が求める量・納期<br>
+S・M：お客様を含む関係者全員の安全と働く人々の士気・倫理<br>
+E：地球環境の保全
+</div>
+
+<div class="info-box green">
+<strong>📌 品質方針</strong><br>
+品質方針とは、品質に関する組織の全体的な意図と方向付けをトップ自らが正式に表明したものです。品質優先の価値観を組織全体で共有するために定めます。
+</div>
+</div>`,
+      example: `
+<div class="content-body">
+<h3>🏭 製造業の実例：マーケットインとプロダクトアウトの違い</h3>
+
+<div class="info-box">
+<strong>プロダクトアウトの例（旧来型）</strong><br>
+「うちは100年の技術で作った高品質のAM/FMラジオを作った。絶対売れる！」<br>
+→ しかしスマートフォンでラジオを聞くお客様が増え、売れなかった。
+</div>
+
+<div class="info-box green">
+<strong>マーケットインの例（現代型）</strong><br>
+お客様調査で「スマートフォンと連携できる音楽プレーヤーが欲しい」というニーズを把握<br>
+→ Bluetooth対応スピーカーを開発・発売 → 大ヒット
+</div>
+
+<h3>品質優先が結果的にコスト・納期も改善する</h3>
+<p>品質を最優先すると、不適合品が減り、手直しコストが削減され、作り直しによる納期遅延も防げます。</p>
+
+<div class="info-box">
+品質第一 → 不適合品ゼロ → コストダウン → 納期厳守<br>
+（品質優先が結果的にC・Dも改善させる）
+</div>
+</div>`
+    },
+    quiz: [
+      { q: '品質優先の考え方の説明として正しいものはどれか？', opts: ['短期的な利益を最大化すること','良い品質の製品・サービスを提供することを優先すること','競合他社より安い価格をつけること','生産数量を増やすこと'], ans: 1, exp: '品質優先とは、短期的な利益追求や売上げ拡大よりも、良い品質の製品・サービスを提供することを優先する考え方です。' },
+      { q: '品質優先の価値観を組織全体で共有するために定めるものはどれか？', opts: ['就業規則','品質方針','生産計画','作業標準'], ans: 1, exp: '品質方針とは、品質に関する組織の全体的な意図と方向付けをトップが正式に表明したものです。品質優先の価値観を共有するために定めます。' },
+      { q: 'マーケットインの説明として正しいものはどれか？', opts: ['作ったものを売りさばく考え方','顧客・社会のニーズを把握してそれを満たす製品を提供する考え方','市場に投入する製品数を増やす考え方','市場シェアを最大化する考え方'], ans: 1, exp: 'マーケットインは「顧客・社会のニーズを把握し、これらを満たす製品・サービスを提供することを優先する考え方」（お客様本位）です。' },
+      { q: 'プロダクトアウトの説明として正しいものはどれか？', opts: ['お客様のニーズを調査して製品を作る','顧客満足を最優先する','作ったものを売りさばく（売り手本位）考え方','品質第一で製品を設計する'], ans: 2, exp: 'プロダクトアウトは「作ったものを売りさばく考え方」で、製造者（売り手）本位・作り手本位の考え方です。マーケットインと対になる言葉です。' },
+      { q: '品質優先の考え方が結果的にもたらす効果として正しいものはどれか？', opts: ['生産設備が増える','不適合品が減りコストダウン・納期遵守につながる','競合他社が廃業する','従業員数が増える'], ans: 1, exp: '品質優先により不適合品が減少し、手直しコストの削減・作り直しによる納期遅延の防止にもつながります。品質優先がコスト・納期も改善します。' },
+      { q: '品質優先と同じ意味で使われる表現として正しいものはどれか？', opts: ['コスト第一','利益至上','品質第一・品質至上','安全至上'], ans: 2, exp: '品質優先の考え方を明確に表現するため、「品質第一」または「品質至上」という言い方をする場合があります。' },
+      { q: 'マーケットインの視点で「D（Delivery）」をとらえると何を意味するか？', opts: ['工場の製造能力','お客様が求める量・納期','競合他社の納期','社内の生産計画'], ans: 1, exp: 'マーケットインでは全てをお客様本位でとらえます。DはDeliveryで「お客様が求める量・納期」を意味します。' },
+      { q: '品質が悪く不適合品が多くなった場合に起こる問題として正しいものはどれか？', opts: ['売上げが増加する','コストアップや作り直しによる納期遅延が発生する','従業員の満足度が向上する','競合他社のシェアが減る'], ans: 1, exp: '品質が悪く不適合品が多くなると、手直しコストの増加（コストアップ）や作り直しによる納期遅延が発生します。これが「品質優先がCDも改善する」根拠です。' },
+      { q: '品質方針を定める主体として正しいものはどれか？', opts: ['品質保証部門の担当者','製造現場の作業者','経営トップ（組織の上層部）','顧客'], ans: 2, exp: '品質方針は、品質に関する組織の全体的な意図と方向付けを「トップ自らが正式に表明したもの」です。' },
+      { q: '「市場の要望に適合する製品を、生産者が企画・設計・製造・販売する活動の考え方」はどれか？', opts: ['プロダクトアウト','マーケットイン','品質至上','QCD優先'], ans: 1, exp: 'これはマーケットインの定義です（JIS Z 8141より）。市場・お客様の要望に合わせて製品を企画・開発・提供する考え方です。' }
+    ,
+
+      { q: '品質方針の説明として正しいものはどれか？', opts: ['製品の品質目標値','品質に関する組織の全体的な意図と方向付けをトップが正式に表明したもの','品質検査の基準','生産計画書'], ans: 1, exp: '品質方針とは「品質に関する組織の全体的な意図と方向付けを、トップ自らが正式に表明したもの」です。品質優先の価値観を組織全体で共有するために定めます。' },
+      { q: 'マーケットインの視点で「Q（Quality）」をとらえると何を意味するか？', opts: ['工場の品質管理能力','お客様が求める製品・サービスの品質','製造部門が定めた品質基準','経営者が決めた品質目標'], ans: 1, exp: 'マーケットインでは全てをお客様本位でとらえます。QはQuality（品質）で「お客様が求める製品・サービスの品質」を意味します。' },
+      { q: 'プロダクトアウトの問題点として正しいものはどれか？', opts: ['お客様のニーズを重視しすぎる','製造者側の論理を優先し、お客様のニーズを無視したひとりよがりになる','コストが高くなる','品質が下がる'], ans: 1, exp: 'プロダクトアウトは「組織の一方的な立場から製品・サービスを提供する行動」のため、「相手の立場を考えないひとりよがりの考え方」になる問題点があります。' },
+      { q: '品質優先の考え方が組織で共有されていない場合に起こりうる問題はどれか？', opts: ['品質が向上する','短期的な利益追求が優先され品質が低下するリスクがある','従業員の満足度が向上する','コストが下がる'], ans: 1, exp: '品質優先の価値観が共有されていないと、短期的な利益追求や売上げ拡大が優先され、品質が低下するリスクがあります。だからこそ品質方針で明確化します。' },
+      { q: 'マーケットインの視点で「S・M（Safety・Morale/Moral）」をとらえると何を意味するか？', opts: ['工場の安全基準と作業者の士気','お客様を含む関係者全員の安全と働く人々の士気・倫理','製品の安全性基準','従業員の給与と福利厚生'], ans: 1, exp: 'マーケットインでのS・Mは「お客様を含む関係者全員の安全と働く人々の士気・倫理」を意味します。全てをお客様本位でとらえます。' },
+      { q: '「安全第一」と「品質第一」の関係として正しいものはどれか？', opts: ['安全と品質は全く別の概念','安全は人命に関わるため全てに優先され、品質については品質優先という表現も使われる','品質第一が安全第一より重要','コスト第一が最も重要'], ans: 1, exp: '安全は人命に関わるため全てに優先され「安全第一」といいます。品質については「品質優先・品質第一・品質至上」という言い方をします。' },
+      { q: '品質優先の考え方を組織で実践する際の基本的な取り組みはどれか？', opts: ['品質方針を定め組織全体で共有する','品質部門だけが品質を管理する','最終検査を強化する','生産数量を増やす'], ans: 0, exp: '品質優先の価値観を組織全体として共有するため、「品質方針」と呼ばれる組織としての行動の方向付けを定めることが基本的な取り組みです。' },
+      { q: 'マーケットインの考え方を実践している組織の特徴として正しいものはどれか？', opts: ['作った製品をいかに売るかを考える','お客様のニーズを把握してからどんな製品を作るか考える','コスト削減を最優先する','生産能力の最大化を優先する'], ans: 1, exp: 'マーケットインを実践する組織は「顧客・社会のニーズを把握し、これらを満たす製品・サービスを提供していくことを優先」します。まずお客様ありきです。' },
+      { q: '品質が悪いことがコスト増加につながる具体的な例はどれか？', opts: ['品質が良いと生産コストが上がる','不適合品の手直し・廃棄コストや作り直しによる残業コストが増加する','品質管理部門の人件費が増える','設備投資が必要になる'], ans: 1, exp: '品質が悪く不適合品が多いと、手直しコスト・廃棄コスト・作り直しによる残業コストなどが増加します。これが「品質優先がコスト低減にもつながる」根拠です。' },
+      { q: '「市場の要望に適合する製品を生産者が企画・設計・製造・販売する活動の考え方」はどれか？', opts: ['プロダクトアウト','QCD優先','マーケットイン','品質第一'], ans: 2, exp: 'これはJIS Z 8141に基づくマーケットインの定義です。市場・お客様の要望（ニーズ）に合わせて製品を企画・開発・提供する考え方です。' }
+    ]
+  },
+
+  {
+    id: 'u1_4_5', chapter: '第1章 品質管理とは', num: '1.4〜1.5',
+    name: '管理活動・PDCA・SDCAサイクル', time: '7〜10分',
+    content: {
+      knowledge: `
+<div class="content-body">
+<h3>管理活動とは</h3>
+<div class="table-box">
+<table class="tbl">
+  <tr><th>活動</th><th>内容</th><th>サイクル</th></tr>
+  <tr><td><strong>維持活動</strong></td><td>標準に従って作業し、良い状態を安定・継続して生み出す</td><td>SDCA</td></tr>
+  <tr><td><strong>改善活動</strong></td><td>現在の品質をより良くし、仕事のやり方を改善する</td><td>PDCA</td></tr>
+</table>
+</div>
+<p>この2つを合わせて<span class="keyword">管理活動</span>と呼びます。</p>
+
+<h3>PDCAサイクルの詳細</h3>
+<div class="pdca-grid">
+  <div class="pdca-cell pdca-p"><div class="pdca-letter" style="color:#2a70cc">P</div><strong>Plan（計画）</strong><br>目的の明確化→目標設定→実施方法の検討（5W1H）</div>
+  <div class="pdca-cell pdca-d"><div class="pdca-letter" style="color:#1e8449">D</div><strong>Do（実施）</strong><br>計画を確実に実行。長期の場合はDoの中で小さなPDCAも回す</div>
+  <div class="pdca-cell pdca-c"><div class="pdca-letter" style="color:#e67e22">C</div><strong>Check（確認）</strong><br>計画と実績の差異を確認→原因を事実に基づいて解析<br>※管理項目（ものさし）を用意しておくと有効</div>
+  <div class="pdca-cell pdca-a"><div class="pdca-letter" style="color:#7d3c98">A</div><strong>Act（処置）</strong><br>差異の原因に対策→結果を確認→次のPlanに反映</div>
+</div>
+
+<h3>SDCAサイクル</h3>
+<div class="info-box">
+過去の経験や確立された技術がある場合、Planの代わりに<span class="keyword">標準化（Standardize）</span>を行い、「S→D→C→A」として管理サイクルを回します。
+</div>
+<ul class="check-list">
+  <li>S（Standardize）：標準化する。良い方法を標準として定める</li>
+  <li>D（Do）：標準通りに実施する</li>
+  <li>C（Check）：標準通りに行われているか確認する</li>
+  <li>A（Act）：標準と異なる場合は標準を改定するなど処置する</li>
+</ul>
+
+<h3>管理項目とは</h3>
+<div class="info-box">
+<span class="keyword">管理項目</span>：目標の達成を管理するために評価尺度として選定した項目（ものさし）<br>
+・結果系の管理項目（管理点）：結果をチェックする<br>
+・要因系の管理項目（点検項目・点検点）：原因をチェックする
+</div>
+
+<div class="info-box green">
+<strong>📌 まとめ</strong><br>
+PDCA・SDCAを継続的に回すことで、仕事の仕方をレベルアップさせていきます。<br>
+（維持しながら改善を続ける → 継続的改善）
+</div>
+</div>`,
+      example: `
+<div class="content-body">
+<h3>🏭 製造業の実例：金属加工工場</h3>
+
+<div class="info-box">
+<strong>維持活動（SDCA）の例</strong><br>
+S：切削加工の作業標準書を作成（回転数・送り速度・冷却液の条件を規定）<br>
+D：全作業者が標準書通りに作業する<br>
+C：日次で不良品発生数を確認（管理項目）<br>
+A：標準から外れた原因を特定→標準を見直しまたは教育を実施
+</div>
+
+<div class="info-box green">
+<strong>改善活動（PDCA）の例</strong><br>
+P：不良率を現在の3%→1%以下にする目標設定<br>
+D：新しい切削条件で試験加工を実施<br>
+C：不良率・表面粗さを測定・グラフ化<br>
+A：効果が確認されたら作業標準書に反映（次のSDCAへ）
+</div>
+
+<h3>管理項目の例</h3>
+<div class="table-box">
+<table class="tbl">
+  <tr><th>種類</th><th>具体例</th></tr>
+  <tr><td>結果系（管理点）</td><td>不良品率、顧客クレーム件数、納期達成率</td></tr>
+  <tr><td>要因系（点検項目）</td><td>切削温度、材料硬度、作業者の技能レベル</td></tr>
+</table>
+</div>
+</div>`
+    },
+    quiz: [
+      { q: '維持活動と改善活動を合わせて何と呼ぶか？', opts: ['標準化活動','管理活動','検査活動','教育活動'], ans: 1, exp: '維持活動と改善活動の両方を合わせて「管理活動」と呼びます。どちらか一方だけでは不十分です。' },
+      { q: 'SDCAのSが意味するものはどれか？', opts: ['Safety（安全）','Standardize（標準化）','Statistics（統計）','Supply（供給）'], ans: 1, exp: 'SDCAのSはStandardize（標準化）です。確立された良い方法を標準化して、その標準に基づいて管理するサイクルです。' },
+      { q: 'PDCAのCheck段階で特に重要なこととして正しいものはどれか？', opts: ['新しい設備を購入する','計画と実績の差異を確認し、原因を事実に基づいて解析する','目標を達成したと宣言する','競合他社を調査する'], ans: 1, exp: 'Checkでは計画と実績の差異を確認し、うまくいかなかった場合はなぜそうなったのかを事実に基づいて解析します。' },
+      { q: '維持活動で主に使うサイクルはどれか？', opts: ['PDCA','SDCA','QCDA','APSD'], ans: 1, exp: '維持活動ではSDCA（Standardize→Do→Check→Act）を主に使います。すでに確立された良い方法を標準化して管理します。' },
+      { q: '管理項目の説明として正しいものはどれか？', opts: ['製品の販売価格','目標の達成を管理するために評価尺度として選定した項目（ものさし）','生産する機械の種類','作業者の人数'], ans: 1, exp: '管理項目とは「目標の達成を管理するために評価尺度として選定した項目（ものさし）」です。結果系と要因系の2種類があります。' },
+      { q: 'Act（処置）段階で行うこととして正しいものはどれか？', opts: ['目標を設定する','計画を実行する','差異の原因に対策し、次のPlanに反映させる','データを収集する'], ans: 2, exp: 'ActはActionで、差異の原因に対策（処置）することです。処置結果を確認し、必ず次のPlan（計画）に反映させることが重要です。' },
+      { q: '目標設定をする際の目標の3つの構成要素として正しいものはどれか？', opts: ['品質・コスト・納期','目標項目・目標値・達成期日','Who・What・When','Plan・Do・Check'], ans: 1, exp: '目標は「目標項目・目標値・達成期日」の3つによって構成されます。これにより具体的かつ明確な目標設定ができます。' },
+      { q: '要因系の管理項目（点検項目）の例として適切なものはどれか？', opts: ['顧客クレーム件数','月間売上高','切削加工の温度・材料硬度','納期達成率'], ans: 2, exp: '点検項目（要因系管理項目）とは原因をチェックする項目です。切削温度・材料硬度などが該当します。顧客クレーム件数・売上高・納期達成率は結果系の管理項目です。' },
+      { q: 'PDCAサイクルを「回す」ことで達成できることとして正しいものはどれか？', opts: ['従業員数を増やす','設備を新しくする','仕事の仕方を継続的にレベルアップする','競合他社を分析する'], ans: 2, exp: 'PDCAサイクルを継続的に回すことで、仕事の仕方をレベルアップさせていくことが管理活動の真のねらいです。' },
+      { q: 'SDCAサイクルが適している場面はどれか？', opts: ['全く新しい技術の開発','問題の原因が不明な場合','過去の経験が十分にあり技術が確立されている場合','競合他社の分析'], ans: 2, exp: 'SDCAは「過去の経験が十分にあったり、技術が確立されたりしている場合」に、計画（P）の代わりに標準化（S）を行って管理サイクルを回します。' }
+    ,
+
+      { q: '維持活動が必要な理由として正しいものはどれか？', opts: ['改善活動では不十分なため','取り巻く環境が常に変化するため良い状態を安定・継続して生み出す必要があるから','新製品を開発するため','コストを下げるため'], ans: 1, exp: '取り巻く環境は常に変化するため、同じ標準で同じ仕事を漫然と繰り返すだけでは維持しているとはいえません。SDCAを回し続けることが必要です。' },
+      { q: '改善活動が目指すものとして正しいものはどれか？', opts: ['現在の品質を維持すること','現在の品質をより良くしたり原価を下げたりすること','作業を標準通りに行うこと','問題が発生した時だけ対応すること'], ans: 1, exp: '改善活動とは「現在の品質をより良くしたり、原価を下げたりするために、仕事の間違いを減らしたり、仕事のやり方を変えたりすること」です。' },
+      { q: '管理活動（維持活動＋改善活動）を継続することで達成できることはどれか？', opts: ['製品の価格が自動的に下がる','仕事の質が高まりQCDも向上し経営目的を効率的・持続的に達成できる体質になる','競合他社が廃業する','設備が自動的に更新される'], ans: 1, exp: '管理活動を全員が継続実践することで「働く人の知識や力量が高まり仕事の質が向上し、QCDも向上し、経営目的も効率的・持続的に達成できる良い体質の組織」になります。' },
+      { q: 'SDCAサイクルで問題が発生する原因として適切なものはどれか？', opts: ['常に標準通りの作業をしているため','標準と異なるやり方・標準自体の不備・環境変化などにより問題が起きることがある','標準がないため','機械が古いため'], ans: 1, exp: 'SDCAでも「標準と異なるやり方・標準自体に適切でない部分・取り巻く環境や条件の変化」により問題が発生することがあります。その場合は標準を改定する必要があります。' },
+      { q: 'Plan段階で「目的の明確化」が重要な理由はどれか？', opts: ['費用を計算するため','何のためにこの仕事があるか・良い仕事とはどういう状態かを明確にするため','競合分析のため','人員配置のため'], ans: 1, exp: 'Plan段階では「何のためにこの仕事があるのか・良い仕事とはどういうことが実現している状態か」をしっかり考え明確にすることが「目的の明確化」です。' },
+      { q: 'PDCA・SDCAの違いとして正しいものはどれか？', opts: ['全く同じもの','PDCAは計画から始まり改善向き、SDCAは標準化から始まり維持向き','SDCAはPDCAの略称','PDCAは品質管理のみで使用する'], ans: 1, exp: 'PDCAは「計画（P）から始まる改善サイクル」、SDCAは「標準化（S）から始まる維持サイクル」です。両者を合わせて管理活動とします。' },
+      { q: '点検項目（要因系管理項目）の役割として正しいものはどれか？', opts: ['最終的な品質結果を評価する','原因（要因）をチェックして問題の早期発見と対策を行う','製品の販売数を管理する','従業員の勤怠を管理する'], ans: 1, exp: '点検項目（要因系管理項目）とは「原因をチェックする項目」です。下位職者が主に使い、問題の早期発見と未然防止に役立てます。' },
+      { q: 'PDCA・SDCAを継続的に回すことで達成される状態はどれか？', opts: ['現状維持が続く','仕事の仕方のレベルが段階的に向上する','コストが増加する','従業員数が増える'], ans: 1, exp: 'PDCAとSDCAを継続的に回すことにより「仕事の仕方をレベルアップさせていく」ことが管理活動の真のねらいです。維持しながら改善を続けます。' },
+      { q: '目標の3つの構成要素のうち「達成期日」が必要な理由はどれか？', opts: ['費用を計算するため','いつまでに達成するかを明確にして計画・実施を具体化するため','競合他社と比較するため','作業者を評価するため'], ans: 1, exp: '目標は「目標項目・目標値・達成期日」の3つで構成されます。達成期日を明確にすることで計画・実施・確認のサイクルを具体的に回すことができます。' },
+      { q: '「plan-do-see」からPDCAへ発展した際の主な変更点はどれか？', opts: ['Planの内容が変わった','seeをcheckとactに分け、問題の是正と再発防止を明確にした','Doの実施方法が変わった','PDCAはplan-do-seeと全く同じ'], ans: 1, exp: 'plan-do-seeでは「see（見る）」が「ただ眺めているだけ」と誤解されないよう、問題の是正・再発防止を確実に行うことを強調するためにseeをcheckとactに分解しました。' }
+    ]
+  },
+
+  {
+    id: 'u1_6', chapter: '第1章 品質管理とは', num: '1.6',
+    name: '改善とQCストーリー・小集団改善活動', time: '7〜10分',
+    content: {
+      knowledge: `
+<div class="content-body">
+<h3>改善とは</h3>
+<p><span class="keyword">改善</span>とは「現状の作業における問題（あるべき姿と現状とのギャップ）を発見し、その原因を除去して、より良い作業の状態を生み出す活動」です。</p>
+<p>日本の<strong>KAIZEN</strong>として海外でも通じる言葉です。</p>
+
+<h3>QCストーリー（問題解決型）</h3>
+<div class="info-box">
+「改善活動をデータに基づいて論理的・科学的に進め、効果的かつ効率的に行うための基本的な手順」
+</div>
+
+<div class="table-box">
+<table class="tbl">
+  <tr><th>ステップ</th><th>内容</th></tr>
+  <tr><td>①</td><td>テーマ・目標の選定とその背景</td></tr>
+  <tr><td>②</td><td>現状把握（悪さ加減の把握）</td></tr>
+  <tr><td>③</td><td>要因解析（因果関係の把握）</td></tr>
+  <tr><td>④</td><td>対策の検討・立案</td></tr>
+  <tr><td>⑤</td><td>対策の実施・フォロー</td></tr>
+  <tr><td>⑥</td><td>効果の確認</td></tr>
+  <tr><td>⑦</td><td>標準化と管理の定着（歯止め）</td></tr>
+  <tr><td>⑧</td><td>反省と今後の対応</td></tr>
+</table>
+</div>
+
+<ul class="check-list">
+  <li>効果が不十分な場合は適切な段階に戻って繰り返す</li>
+  <li>問題解決型QCストーリーの他に「課題達成型QCストーリー」もある</li>
+</ul>
+
+<h3>継続的改善</h3>
+<p>改善活動を<span class="keyword">継続的</span>に繰り返し実施することが大切です。</p>
+
+<h3>小集団改善活動（QCサークル活動）</h3>
+<div class="info-box">
+<strong>QCサークル</strong>：第一線の職場で働く人々が、自分たちの業務の品質維持向上・改善・革新を継続的に行うための小グループ
+</div>
+<ul class="check-list">
+  <li>活動の運営を<strong>自主的に</strong>進めることを基本</li>
+  <li>職場の改善・能力の向上・職場の活性化・仕事のやりがいを目指す</li>
+  <li>現在は<strong>80か国以上</strong>の国・地域で活動が行われている</li>
+</ul>
+</div>`,
+      example: `
+<div class="content-body">
+<h3>🏭 製造業の実例：金型製造会社のQCサークル</h3>
+
+<div class="info-box">
+<strong>QCサークル活動の例</strong><br>
+テーマ：「金型の磨き工程の不良率を3%→0.5%に下げる」<br><br>
+① テーマ選定：不良コスト削減のため本テーマを選択<br>
+② 現状把握：不良の種類・発生箇所をチェックシートで記録<br>
+③ 要因解析：特性要因図で原因を洗い出し→「磨き圧力がばらついている」<br>
+④ 対策検討：圧力管理治具の導入を検討<br>
+⑤ 対策実施：治具を試作・試験使用<br>
+⑥ 効果確認：不良率0.3%を達成（目標達成）<br>
+⑦ 標準化：作業標準書に治具使用方法を追記<br>
+⑧ 反省：次のテーマ（研磨剤の最適化）につなげる
+</div>
+
+<h3>改善の「継続性」の重要性</h3>
+<p>一度改善して終わりではなく、<span class="keyword">継続的改善</span>が重要です。改善→標準化→維持（SDCA）→次の改善（PDCA）という流れを繰り返すことで、仕事の質が継続的に向上します。</p>
+</div>`
+    },
+    quiz: [
+      { q: '改善の説明として正しいものはどれか？', opts: ['標準通りに作業すること','現状の問題の原因を除去してより良い作業の状態を生み出す活動','機械設備を新しく購入すること','従業員の給与を上げること'], ans: 1, exp: '改善とは「現状の作業における問題（あるべき姿と現状のギャップ）を発見し、原因を除去して、より良い状態を生み出す活動」です。' },
+      { q: 'QCストーリーの第2ステップとして正しいものはどれか？', opts: ['テーマ・目標の選定','現状把握（悪さ加減の把握）','対策の実施','効果の確認'], ans: 1, exp: 'QCストーリーの順番は①テーマ選定→②現状把握→③要因解析→④対策検討→⑤対策実施→⑥効果確認→⑦標準化→⑧反省です。' },
+      { q: 'QCストーリーの「歯止め」ステップに該当するものはどれか？', opts: ['要因解析','テーマ選定','標準化と管理の定着','効果の確認'], ans: 2, exp: '「歯止め」とは⑦標準化と管理の定着のことです。効果のあった改善内容を標準に組み込んで元に戻らないようにすることです。' },
+      { q: 'QCサークル活動の運営の基本原則はどれか？', opts: ['上司の指示に従って活動する','自主的に運営する','外部コンサルタントが主導する','品質部門が全て管理する'], ans: 1, exp: 'QCサークル活動の基本は「活動の運営を自主的に進めていくこと」です。職場の仲間が自ら問題を発見し改善する活動です。' },
+      { q: 'QCストーリーで効果が不十分だった場合の対応として正しいものはどれか？', opts: ['そのまま次のステップに進む','活動を終了する','適切な段階に戻って繰り返す','上司に全て任せる'], ans: 2, exp: 'QCストーリーは「効果の確認」で目標未達の場合、以前の適切な段階（要因解析や対策検討など）に戻って活動を繰り返します。粘り強く続けることが大切です。' },
+      { q: 'QCサークル活動が現在行われている国・地域の数として正しいものはどれか？', opts: ['10か国以上','30か国以上','50か国以上','80か国以上'], ans: 3, exp: 'QCサークル活動は海外でも注目され、現在80か国以上の国や地域で活動が行われています。' },
+      { q: '問題解決型QCストーリーと区別して存在する別のQCストーリーはどれか？', opts: ['維持型QCストーリー','課題達成型QCストーリー','検査型QCストーリー','標準化型QCストーリー'], ans: 1, exp: '問題解決型QCストーリーの他に、ありたい姿とのギャップを解消していく「課題達成型QCストーリー」があります。' },
+      { q: '継続的改善の説明として正しいものはどれか？', opts: ['一度大きな改善をすれば良い','改善活動を繰り返し持続的に行うこと','標準を作れば改善は完了','問題が発生した時だけ改善する'], ans: 1, exp: '継続的改善とは「組織は品質・工程・仕事などの改善活動を繰り返し持続的に行うこと」が重要です。一度の改善で終わりではありません。' },
+      { q: 'KAIZENが海外でも通用する言葉である理由はどれか？', opts: ['英語として正式に登録されているから','日本の品質管理で進化・発展した重要な活動として世界的に認知されているから','国際標準規格に記載されているから','英語の発音に似ているから'], ans: 1, exp: '改善（KAIZEN）は日本の品質管理で進化・発展した重要な活動として、海外でも通じるほど世界的に認知されています。' },
+      { q: 'QCサークル活動の目的として適切でないものはどれか？', opts: ['働く人の能力向上・自己実現','職場の活性化・やりがいの向上','競合他社の情報を盗む','品質・プロセスの継続的な改善'], ans: 2, exp: 'QCサークル活動の目的は「能力向上・自己実現」「明るい職場づくり」「お客様満足の向上」「社会への貢献」です。競合他社の情報収集は含まれません。' }
+    ,
+
+      { q: 'QCストーリーが「ストーリー」と呼ばれる由来はどれか？', opts: ['物語形式で書かれているから','QCサークルなどの発表の場で改善事例を他の人にわかりやすく説明するために工夫されたステップだから','映画のようにドラマチックだから','英語のstoryから来ているから'], ans: 1, exp: 'QCストーリーは「元々QCサークルなどの発表の場において、改善事例を他の人々にわかりやすく説明するために工夫されたステップ」であり、その起源から「ストーリー」と名付けられました。' },
+      { q: '問題解決型QCストーリーのステップ③「要因解析」で行うことはどれか？', opts: ['テーマを選ぶ','因果関係を把握し問題の原因を解析する','対策を実施する','効果を確認する'], ans: 1, exp: '③要因解析では「因果関係の把握」を行います。なぜその問題が発生しているのかの原因と結果の関係を明らかにするステップです。' },
+      { q: 'QCストーリーで「標準化と管理の定着（歯止め）」が必要な理由はどれか？', opts: ['コストを削減するため','改善した良い状態が元に戻らないようにするため','新しいテーマを探すため','報告書を作成するため'], ans: 1, exp: '「歯止め」は改善効果を永続させるため、有効だった対策内容を標準に組み込み「元に戻らないようにする」ステップです。歯止めなしでは改善効果が消えてしまいます。' },
+      { q: 'QCサークル活動の基本理念として適切でないものはどれか？', opts: ['人間の能力を発揮し無限の可能性を引き出す','人間性を尊重し生きがいのある明るい職場をつくる','企業の体質改善・発展に寄与する','競合他社の情報を収集する'], ans: 3, exp: 'QCサークル活動の基本理念は「人間の能力発揮・人間性の尊重・企業の体質改善と発展」です。競合他社の情報収集は基本理念に含まれません。' },
+      { q: '小集団改善活動に含まれるものとして正しいものはどれか？', opts: ['QCサークル活動のみ','QCサークル・自主管理活動・ZD運動・プロジェクトチームなど様々な形態がある','品質検査のみ','標準化活動のみ'], ans: 1, exp: '小集団改善活動にはQCサークル・自主管理（JK）活動・KAIZEN活動・ZD運動・CFT・プロジェクトチームなど活動の目的・運営方法が様々な形態があります。' },
+      { q: 'ZD運動の説明として正しいものはどれか？', opts: ['ゼロコストを目指す運動','仕事の欠点をゼロにすることを目標に一人ひとりの従業員が注意と工夫をする活動','ゼロ残業を目指す運動','製品をゼロから設計する活動'], ans: 1, exp: 'ZD運動（zero defects program）とは「仕事の欠点をゼロにすることを目標に、一人ひとりの従業員が注意と工夫をする活動」です。' },
+      { q: 'QCストーリーの手順は固定されたものかどうか？', opts: ['必ず決まった一つの型に従わなければならない','改善の対象・範囲などによってステップの修正や新しい改善手順が工夫されており固定ではない','全世界で同一の手順である','法律で定められた手順である'], ans: 1, exp: 'QCストーリーの手順は「必ずしも一つの型に固定されたものではない」とされており、改善の対象・範囲などによってステップの修正や新しい手順が工夫されています。' },
+      { q: 'QCストーリーの⑧「反省と今後の対応」ステップの目的として正しいものはどれか？', opts: ['活動を終了すること','今回の活動を振り返り次の改善テーマに活かすこと','失敗を責めること','予算を削減すること'], ans: 1, exp: '「反省と今後の対応」は活動全体を振り返り、良かった点・悪かった点を明確にして次の改善活動に活かすステップです。継続的改善につながります。' },
+      { q: 'QCサークル活動が「自主的」に運営されることの意義はどれか？', opts: ['上司の管理が不要になる','職場の仲間が自ら問題を発見・解決することで能力向上・職場活性化・やりがいが生まれる','会社のコストが下がる','品質部門の仕事が減る'], ans: 1, exp: 'QCサークルを自主的に運営することで「メンバーの能力向上・自己実現・明るい職場づくり・やりがいの創出」が実現します。上から指示された活動では得られない効果です。' },
+      { q: '改善活動の「継続性」が重要な理由はどれか？', opts: ['一度の改善で永久に効果が続くから','環境は常に変化するため一度の改善では不十分で継続的な改善が品質向上に不可欠だから','法律で義務付けられているから','コストが安いから'], ans: 1, exp: '環境は常に変化するため「一度の改善で終わり」ではなく、継続的に改善活動を繰り返すことが重要です。PDCAとSDCAを繰り返す中で仕事の質が継続的に向上します。' }
+    ]
+  },
+
+  {
+    id: 'u1_7_8_9', chapter: '第1章 品質管理とは', num: '1.7〜1.9',
+    name: '重点指向・標準化・検査', time: '7〜10分',
+    content: {
+      knowledge: `
+<div class="content-body">
+<h3>重点指向の考え方</h3>
+<p>より重要なものに焦点を絞って活動していく考え方を<span class="keyword">重点指向</span>と呼びます。</p>
+
+<div class="info-box">
+<strong>パレートの法則</strong>：少数の項目が大方の結果を支配するという経験的法則<br>
+→ <span class="keyword">パレート分析</span>：件数・影響度をパレート図に描いて少数の重点項目を見つけ、そこに集中して取り組む
+</div>
+
+<h3>標準化とは</h3>
+<div class="info-box">
+「効果的・効率的な組織運営を目的として、共通に、かつ繰り返して使用するための取決めを定めて活用する活動」
+</div>
+
+<ul class="check-list">
+  <li>その時点で最も合理的な方法（ルール）に統一し、全員が守る</li>
+  <li>標準化により期待できること：品質の安定、作業ミスの防止、能率の向上、作業の安定化</li>
+  <li>標準を作るだけでなく、SDCAのサイクルを回すことが重要</li>
+</ul>
+
+<h3>規格の種類</h3>
+<div class="table-box">
+<table class="tbl">
+  <tr><th>規格</th><th>内容</th></tr>
+  <tr><td>JIS（日本産業規格）</td><td>日本の国家規格。産業標準化法に基づく</td></tr>
+  <tr><td>ISO</td><td>電気・電子以外の国際規格（国際標準化機構）</td></tr>
+  <tr><td>IEC</td><td>電気・電子技術分野の国際規格</td></tr>
+</table>
+</div>
+
+<h3>検査とは</h3>
+<div class="info-box">
+「製品・サービスの特性値に対して、測定・試験を行い、規定要求事項に適合しているかどうかを判定する行為」<br>
+※ 計測・試験はデータをとるだけ。検査は<strong>判定</strong>という機能をもつ点が異なる
+</div>
+
+<div class="table-box">
+<table class="tbl">
+  <tr><th>検査の種類</th><th>内容</th></tr>
+  <tr><td>受入検査・購入検査</td><td>原材料等を受け入れる時</td></tr>
+  <tr><td>工程内検査・中間検査</td><td>一連の工程の中で実施</td></tr>
+  <tr><td>最終検査・出荷検査</td><td>完成品について実施</td></tr>
+  <tr><td>全数検査</td><td>対象全てを検査</td></tr>
+  <tr><td>抜取検査</td><td>ロットからサンプルを抜き取って合否判定</td></tr>
+  <tr><td>官能検査</td><td>人間の五感で判定</td></tr>
+  <tr><td>破壊検査</td><td>検査すると対象物の機能が失われる</td></tr>
+</table>
+</div>
+
+<ul class="check-list">
+  <li>規格を満たすもの：<strong>適合品</strong>、満たさないもの：<strong>不適合品</strong></li>
+  <li>ロット単位の場合：基準を満たすもの：<strong>合格</strong>、満たさないもの：<strong>不合格</strong></li>
+</ul>
+</div>`,
+      example: `
+<div class="content-body">
+<h3>🏭 製造業の実例：重点指向の活用</h3>
+
+<div class="info-box">
+<strong>プレス工場の例</strong><br>
+不良の種類をパレート図で分析したところ：<br>
+・バリ（かえり）：50個（全体の55%）<br>
+・寸法ズレ：20個（22%）<br>
+・傷：10個（11%）<br>
+・その他：12個（12%）<br>
+→「バリ」と「寸法ズレ」の2項目で全体の77%！<br>
+→ まずこの2項目に重点的に取り組む（重点指向）
+</div>
+
+<h3>検査の実例</h3>
+<div class="info-box green">
+<strong>食品工場の検査</strong><br>
+・受入検査：原材料の農薬残留量を確認<br>
+・工程内検査：加熱温度・重量を工程中に確認<br>
+・最終検査（出荷検査）：賞味期限印字・シール状態を全数確認<br>
+・官能検査：色・匂い・味を担当者が確認（五感を使用）
+</div>
+
+<h3>標準化の例</h3>
+<p>ファストフード店の「作業標準書」：材料の分量・調理時間・温度・盛り付け方を全て標準化することで、どの店舗でも同じ品質の製品を提供できます。</p>
+</div>`
+    },
+    quiz: [
+      { q: '重点指向の説明として正しいものはどれか？', opts: ['全ての問題を同時に解決する','より重要なものに焦点を絞って活動する考え方','できることから始める考え方','問題を無視する考え方'], ans: 1, exp: '重点指向とは「より重要なものに焦点を絞って活動する考え方」です。組織の限られた資源（人・金・時間）を最大限活用するために重要です。' },
+      { q: 'パレートの法則の説明として正しいものはどれか？', opts: ['全ての項目が均等に結果に影響する','少数の項目が大方の結果を支配する','多数の項目が少数の結果に影響する','ランダムな項目が結果を決める'], ans: 1, exp: 'パレートの法則とは「少数の項目が大方の結果を支配する」という経験的な法則です。これを活用して重点項目を見つけます。' },
+      { q: '標準化によって期待できる効果として誤っているものはどれか？', opts: ['品質の安定','作業ミスの防止','能率の向上','製品価格の自動的な低下'], ans: 3, exp: '標準化によって期待できるのは「品質の安定・作業ミスの防止・能率の向上・作業の安定化」です。製品価格の低下は標準化の直接的な効果ではありません。' },
+      { q: '検査と計測・試験の大きな違いはどれか？', opts: ['使用する機器の違い','判定という機能をもつかどうか','実施する場所の違い','費用の違い'], ans: 1, exp: '計測・試験はデータをとるだけですが、検査は「計測・試験に加えて判定という機能をもつ」点が大きく異なります。' },
+      { q: '受入検査・購入検査が実施されるタイミングはどれか？', opts: ['完成品を出荷する前','一連の工程の途中','原材料等を受け入れる時','製品を販売する時'], ans: 2, exp: '受入検査・購入検査は「原材料や一部加工品などを受け入れる時」に行います。工程の最初の段階での品質確認です。' },
+      { q: '規格を満たしていない品物を指す用語はどれか？', opts: ['適合品','不合格品','不適合品','不良品'], ans: 2, exp: '規格などの要求事項を満たしていないものを「不適合品」といいます。ロット単位での評価では「不合格」を使います。以前は「不良品」と呼んでいましたが現在は不適合品を使用します。' },
+      { q: 'ロットからサンプルを抜き取り、ロット全体の合否を判定する検査方法はどれか？', opts: ['全数検査','抜取検査','官能検査','破壊検査'], ans: 1, exp: '抜取検査とは「ロットからサンプルを抜き取ってロット全体の合否を判定する」検査方法です。全数検査と比べてコストを抑えられます。' },
+      { q: '日本の国家規格はどれか？', opts: ['ISO','IEC','JIS','ASTM'], ans: 2, exp: 'JIS（日本産業規格：Japanese Industrial Standard）は、産業標準化法に基づいて制定された日本の国家規格です。' },
+      { q: '人間の五感によって計測し判定する検査の種類はどれか？', opts: ['全数検査','抜取検査','官能検査','破壊検査'], ans: 2, exp: '官能検査とは「手触り、味覚、音、視覚など人間の五感によって計測し判定する検査」です。食品の味・香り、繊維の触感などで使われます。' },
+      { q: '標準化は標準を作るだけでなく何が重要か？', opts: ['標準の数を増やすこと','SDCAのサイクルを確実に回すこと','外部認証を取得すること','標準書を英語で作成すること'], ans: 1, exp: '標準化は「標準を作ることだけが標準化ではなく、標準の教育・訓練、遵守、評価、処置というSDCAのサイクルを確実に回していく活動全体」が重要です。' }
+    ,
+
+      { q: 'パレート分析とはどのような分析か？', opts: ['全ての項目を均等に分析する','件数・影響度をパレート図に描いて少数の重点項目を見つけ集中して取り組む','時系列で変化を分析する','2変数の相関を分析する'], ans: 1, exp: 'パレート分析とは「件数や影響度合いをパレート図に描くことで大方の結果を支配する少数の項目を見つけ、それをターゲットとして取り組む」分析方法です。' },
+      { q: '標準化の目的として正しいものはどれか？', opts: ['作業の複雑化を促進する','無秩序な複雑化を防ぎ合理的な単純化・統一化を図ること','競合他社を分析すること','製品価格を設定すること'], ans: 1, exp: '標準化の目的は「無秩序な複雑化を防ぎ、合理的な単純化または統一化を図ること」です。これにより品質安定・作業ミス防止・能率向上・相互理解促進などが実現します。' },
+      { q: '全数検査を行うべき場面として最も適切なものはどれか？', opts: ['数量が非常に多く全て検査する時間がない','不適合品が1個でも流出すると重大な問題になる製品','品質が安定している製品','価格が安い製品'], ans: 1, exp: '全数検査は「対象全てを検査する方法」で、不適合品が1個でも流出すると重大な安全問題になる製品（例：航空機部品・医療機器）に適しています。' },
+      { q: '抜取検査でロットが「不合格」になった場合の意味はどれか？', opts: ['全品が不適合品だということ','そのロット全体が基準を満たしていないと判定されたこと','抜き取ったサンプルだけが不合格ということ','品質が少し低いこと'], ans: 1, exp: '抜取検査では「あらかじめ定めた基準を満たしているロットは合格、満たしていないロットは不合格」と判定します。ロット全体への処置が必要です。' },
+      { q: '破壊検査とはどのような検査か？', opts: ['製品を破壊してから検査する','計測することによって対象物の機能が失われてしまう検査','危険な化学物質を使う検査','設備を壊して検査する'], ans: 1, exp: '破壊検査とは「計測することによって対象物の機能が失われてしまう検査」です。例えば、引張強度試験・衝撃試験などで試験後に使用できなくなります。' },
+      { q: 'SDCAサイクルにおいて「標準化（S）」の次に行うことはどれか？', opts: ['Act（処置）','Check（確認）','Do（実施）','Plan（計画）'], ans: 2, exp: 'SDCAはStandardize（標準化）→Do（実施）→Check（確認）→Act（処置）の順に回します。まず標準を定め、次に標準通りに実施します。' },
+      { q: '規格の説明として正しいものはどれか？', opts: ['会社独自のルールのみを指す','関係する人々の間で利益・利便が公正に得られるよう統一・単純化を図る目的で定めた取決め','製品の価格設定','作業者の評価基準'], ans: 1, exp: '規格とは「関係する人々の間で利益または利便が公正に得られるように統一・単純化を図る目的で定めた取決め」です。標準の一種です。' },
+      { q: '検査で得た品質情報を前工程にフィードバックする理由はどれか？', opts: ['コストを削減するため','プロセスの良し悪しを判定し改善につなげるため','生産スピードを上げるため','従業員を評価するため'], ans: 1, exp: '検査で得られた品質情報を前工程にフィードバックすることで「プロセスの良し悪しを判定し改善につなげていく」ことができます。検査の重要な役割の一つです。' },
+      { q: 'ISO（国際標準化機構）が担当する分野として正しいものはどれか？', opts: ['電気・電子技術分野のみ','電気・電子技術分野以外の国際規格','日本国内の規格のみ','食品・農林分野のみ'], ans: 1, exp: 'ISOは「電気・電子技術分野以外の国際規格」を、IECは「電気・電子技術分野全般の国際規格」を非政府間機構として発行しています。' },
+      { q: '重点指向の実践で「組織に与える影響がより大きい問題」から取り組む理由はどれか？', opts: ['簡単な問題から始めた方が効率的だから','組織の限られた人数・資金・時間を最も効果的に活用するため','全ての問題が同様に重要だから','指示された順番に取り組むべきだから'], ans: 1, exp: '重点指向は「組織の限られた人数や資金・時間を考えると、影響が大きい問題や重要な要因に高い優先順位を与え重点的に取り組む方が効果的かつ効率的」という考え方です。' }
+    ]
+  },
+
+  // ---- CHAPTER 2 ----
+  {
+    id: 'u2_1', chapter: '第2章 品質管理活動に関連する基本知識', num: '2.1',
+    name: '工程とプロセス', time: '5〜7分',
+    content: {
+      knowledge: `
+<div class="content-body">
+<h3>プロセス（工程）とは</h3>
+<div class="info-box">
+「インプットをアウトプットに変換する、相互に関連する又は相互に作用する一連の活動」
+</div>
+<p>インプットに価値を加えてアウトプットを作る活動です。</p>
+
+<h3>プロセスの考え方</h3>
+<ul class="check-list">
+  <li><strong>前工程</strong>：あるプロセスの前にあるプロセス</li>
+  <li><strong>後工程</strong>：あるプロセスの後ろにあるプロセス</li>
+  <li><strong>「品質は工程で作り込め」</strong>：検査で発見するより、プロセスで不適合が出ないようにする</li>
+  <li><strong>「後工程はお客様」</strong>：後工程で働く人に喜んでもらえるように活動する</li>
+</ul>
+
+<h3>4M（生産の4M）</h3>
+<div class="table-box">
+<table class="tbl">
+  <tr><th>M</th><th>意味</th><th>例</th></tr>
+  <tr><td><strong>Man</strong></td><td>人</td><td>作業者・技能・経験</td></tr>
+  <tr><td><strong>Machine</strong></td><td>機械・設備</td><td>工作機械・検査装置</td></tr>
+  <tr><td><strong>Material</strong></td><td>原材料</td><td>原料・部品・半製品</td></tr>
+  <tr><td><strong>Method</strong></td><td>方法</td><td>作業手順・標準書</td></tr>
+</table>
+</div>
+<p>4MにMeasurement（計測）を加えると<span class="keyword">5M</span>になります。</p>
+
+<div class="info-box green">
+<strong>📌 まとめ</strong><br>
+良い仕事をするには「4M（人・機械・材料・方法）をしっかり管理する」ことが基本です。
+</div>
+</div>`,
+      example: `
+<div class="content-body">
+<h3>🏭 製造業の実例：パン工場のプロセス</h3>
+
+<div class="info-box">
+<strong>インプット→プロセス→アウトプット</strong><br>
+小麦粉・砂糖・バター（インプット）<br>
+→ 計量→混合→発酵→成形→焼成（プロセス）<br>
+→ 食パン（アウトプット）
+</div>
+
+<h3>4Mの管理例（パン工場）</h3>
+<div class="table-box">
+<table class="tbl">
+  <tr><th>M</th><th>管理内容</th></tr>
+  <tr><td>Man（人）</td><td>作業者の技能訓練・資格認定</td></tr>
+  <tr><td>Machine（機械）</td><td>オーブンの温度校正・定期点検</td></tr>
+  <tr><td>Material（材料）</td><td>小麦粉の受入検査・保管管理</td></tr>
+  <tr><td>Method（方法）</td><td>レシピ・作業標準書の整備</td></tr>
+</table>
+</div>
+
+<h3>「後工程はお客様」の実例</h3>
+<p>焼成工程（前工程）が成形工程（後工程）に渡すパン生地の品質が悪いと、成形担当者（お客様）は困ります。前工程は後工程に喜んでもらえる品質のものを渡すことが大切です。</p>
+</div>`
+    },
+    quiz: [
+      { q: 'プロセス（工程）の定義として正しいものはどれか？', opts: ['製品を保管する場所','インプットをアウトプットに変換する相互に関連する一連の活動','品質を検査する行為','作業者が使用する設備'], ans: 1, exp: 'プロセスとは「インプットをアウトプットに変換する、相互に関連する又は相互に作用する一連の活動」です。' },
+      { q: '生産の4Mに含まれないものはどれか？', opts: ['Man（人）','Machine（機械・設備）','Money（お金）','Method（方法）'], ans: 2, exp: '4MはMan（人）・Machine（機械・設備）・Material（原材料）・Method（方法）です。Money（お金）は4Mには含まれません。' },
+      { q: '「品質は工程で作り込め」の意味として正しいものはどれか？', opts: ['最終検査を徹底する','検査の段階より工程でしっかり管理して不適合が出ないようにする','製品の価格を品質に応じて設定する','品質部門が全て管理する'], ans: 1, exp: '「品質は工程で作り込め」とは、検査で発見するより、プロセス（工程）でしっかり仕事を行って不適合が出ないようにする方が大切という教えです。' },
+      { q: '「後工程はお客様」の意味として正しいものはどれか？', opts: ['後工程には製品を売る','後工程で働く人に喜んでもらえるように心がけて活動する','後工程の仕事を優先する','後工程に全ての品質責任を渡す'], ans: 1, exp: '「後工程はお客様」とは、後工程で働く人に喜んでもらえるように心がけて活動するという考え方です。後工程を社内のお客様として扱います。' },
+      { q: '4MにMeasurement（計測）を加えたものを何というか？', opts: ['4M','5M','6M','QCD'], ans: 1, exp: '4M（Man・Machine・Material・Method）にMeasurement（計測）を加えると5Mといいます。' },
+      { q: 'プロセスのインプットとアウトプットの例（加工工程の場合）として正しいものはどれか？', opts: ['インプット：完成品、アウトプット：設計図','インプット：原材料、アウトプット：加工後の製品','インプット：顧客クレーム、アウトプット：対策書','インプット：利益、アウトプット：コスト'], ans: 1, exp: '加工工程では、原材料がインプット（入力）になり、加工後の製品がアウトプット（出力）になります。' },
+      { q: 'あるプロセスの前にあるプロセスを何というか？', opts: ['後工程','前工程','下工程','側工程'], ans: 1, exp: 'あるプロセス（工程）の前にあるプロセスを「前工程（まえこうてい）」、後ろにあるプロセスを「後工程（あとこうてい）」と呼びます。' },
+      { q: '4MのMaterialが意味するものはどれか？', opts: ['機械・設備','原材料（材料）','方法（作業手順）','人（作業者）'], ans: 1, exp: 'MaterialはMaterials（原材料）です。原料・部品・半製品などがこれにあたります。4MはMan・Machine・Material・Methodです。' },
+      { q: 'プロセスに含まれる活動として適切でないものはどれか？', opts: ['製品の企画・設計','製造工程','競合他社の工場見学','検査・改善'], ans: 2, exp: 'プロセスには「製品の企画、設計、原材料確保、製造、検査、改善など」が含まれます。競合他社の工場見学はプロセスには含まれません。' },
+      { q: '4Mの「Method（方法）」に該当するものはどれか？', opts: ['旋盤・プレス機械','鋼板・樹脂材料','熟練技術者','作業手順書・作業標準'], ans: 3, exp: 'Method（方法）は「作業手順・作業標準書・製造条件など」です。機械・設備はMachine、材料はMaterial、技術者はManに該当します。' }
+    ,
+
+      { q: '「品質は工程で作り込め」という考え方が示すこととして正しいものはどれか？', opts: ['最終検査を強化すること','プロセスでしっかり管理して不適合が出ないようにすることが検査より重要','品質部門が全て管理すること','設備投資を増やすこと'], ans: 1, exp: '「品質は工程で作り込め」とは、検査の段階で不適合を発見するより、プロセス（工程）でしっかりと仕事を行って不適合が出ないようにする方がはるかに大切という教えです。' },
+      { q: '4Mの「Machine（機械・設備）」の管理として適切なものはどれか？', opts: ['作業者の技能訓練','設備の定期点検・校正・保全','原材料の品質検査','作業手順の標準化'], ans: 1, exp: 'Machine（機械・設備）の管理には「定期点検・校正・保全・清掃」などが含まれます。機械の精度・状態を維持することで品質の安定につながります。' },
+      { q: 'プロセスのつながり（インタフェース）が重要な理由はどれか？', opts: ['工程数を減らすため','各プロセスが次々と引き継がれてお客様に至るため、つながりが品質に影響するから','コストを削減するため','生産スピードを上げるため'], ans: 1, exp: '仕事や製品は一つのプロセスで完成しません。組織の多くの部署がそれぞれの仕事を実施し次々と引き継がれてお客様に至るため、プロセスのつながりとインタフェースが重要です。' },
+      { q: '「後工程はお客様」の精神で仕事をすることで生まれる効果はどれか？', opts: ['後工程の仕事が増える','前工程が品質に責任を持ち全体の品質が向上する','後工程が楽になる','生産スピードが上がる'], ans: 1, exp: '「後工程はお客様」の精神で各前工程が品質に責任を持って仕事をすることで、工程全体の品質が向上し、お客様（最終消費者）の満足につながります。' },
+      { q: '5Mの「Measurement（計測）」が4Mに追加される理由はどれか？', opts: ['計測は品質に関係ないから','正確な計測・測定がなければ品質の良し悪しを客観的に判断できないから','計測は簡単だから','計測装置は安いから'], ans: 1, exp: '正確な計測・測定（Measurement）がなければ品質の良し悪しを客観的に判断できません。そのため4MにMeasurementを加えて5Mとすることがあります。' },
+      { q: 'プロセスのインプットとアウトプットの例（スタッフ業務）として正しいものはどれか？', opts: ['インプット：製品、アウトプット：原材料','インプット：業務に必要な特定情報、アウトプット：作成した資料・分析情報','インプット：お金、アウトプット：製品','インプット：時間、アウトプット：報告書'], ans: 1, exp: 'スタッフ業務のプロセスでは「業務に必要なある特定の情報などがインプットになり、作成した資料や分析した情報などがアウトプット」になります。' },
+      { q: 'プロセス管理で4Mをしっかり管理することで達成できることはどれか？', opts: ['売上げが自動的に増加する','良い仕事（良い品質のアウトプット）を安定的に生み出せる','競合他社が廃業する','従業員数が増える'], ans: 1, exp: '「良い仕事をするには、この4M（人・機械・材料・方法）をしっかり管理すればよい」とされています。4M管理が工程品質の基本です。' },
+      { q: '前工程・後工程の関係において「前工程の責任」として正しいものはどれか？', opts: ['後工程の仕事まで実施する','後工程（お客様）が困らないように良い品質のものを渡す','後工程の問題を無視する','後工程に全ての責任を転嫁する'], ans: 1, exp: '前工程の責任は「後工程で働く人（お客様）に喜んでもらえるような品質のものを渡すこと」です。「後工程はお客様」の考え方に基づきます。' },
+      { q: 'プロセスに含まれる活動の範囲として正しいものはどれか？', opts: ['製造工程のみ','企画・設計・製造・検査・改善など製品・サービスに関わる全ての活動','出荷・販売のみ','品質検査のみ'], ans: 1, exp: 'プロセスには「製品・サービスの企画・設計・原材料確保・製造・標準化・サービス提供・検査・改善など」様々な活動が含まれます。製造工程だけではありません。' },
+      { q: '4Mの「Method（方法）」に関する管理として適切なものはどれか？', opts: ['機械の定期点検','原材料の受入検査','作業手順書・作業標準の整備と遵守','作業者の健康管理'], ans: 2, exp: 'Method（方法）の管理とは「作業手順書・作業標準・製造条件などを整備し、全員が守ること」です。これにより品質のばらつきを抑制できます。' }
+    ]
+  },
+
+  {
+    id: 'u2_2', chapter: '第2章 品質管理活動に関連する基本知識', num: '2.2',
+    name: '事実とデータに基づく判断', time: '7〜10分',
+    content: {
+      knowledge: `
+<div class="content-body">
+<h3>事実に基づく判断の重要性</h3>
+<p>品質管理では、<span class="keyword">過去の技術・経験・勘だけに頼らず</span>、事実を観測値・測定値のデータとして正しく把握して客観的な判断を下すことが大切です。</p>
+
+<h3>母集団とサンプル</h3>
+<div class="table-box">
+<table class="tbl">
+  <tr><th>用語</th><th>定義</th><th>例</th></tr>
+  <tr><td><strong>母集団</strong></td><td>考察の対象となる特性をもつ全てのものの集団</td><td>A高校の全生徒</td></tr>
+  <tr><td><strong>サンプル（試料・標本）</strong></td><td>母集団から取られた一つ以上のサンプリング単位</td><td>ランダムに選んだ30人</td></tr>
+  <tr><td><strong>サンプリング</strong></td><td>母集団からサンプルを取ること</td><td>30人を抽出する行為</td></tr>
+  <tr><td><strong>サンプルサイズ（n）</strong></td><td>一つのサンプルの中のサンプリング単位の数</td><td>n=30</td></tr>
+</table>
+</div>
+
+<h3>データの種類</h3>
+<div class="table-box">
+<table class="tbl">
+  <tr><th>種類</th><th>特徴</th><th>例</th></tr>
+  <tr><td><strong>計量値</strong></td><td>連続量として測られる（単位あり）</td><td>重さ(kg)、長さ(mm)、温度(℃)、時間(分)</td></tr>
+  <tr><td><strong>計数値</strong></td><td>個数で数えられる（整数値）</td><td>不適合品数(個)、故障回数(回)、不適合品率(%)</td></tr>
+</table>
+</div>
+
+<h3>サンプルのとり方</h3>
+<p><span class="keyword">ランダムサンプリング</span>：母集団を構成する要素が、いずれも等しい確率でサンプルに含まれるようなサンプリング方法</p>
+
+<h3>データのまとめ方</h3>
+<div class="info-box">
+<strong>中心的傾向の尺度</strong><br>
+・<span class="keyword">平均（x̄）</span>：データの合計 ÷ データ数<br>
+・<span class="keyword">メディアン（中央値：x̃）</span>：データを大小の順に並べた時の中央値<br><br>
+<strong>ばらつきの尺度</strong><br>
+・<span class="keyword">範囲（R）</span>：最大値 - 最小値<br>
+・標準偏差(s)、分散(V)なども使用
+</div>
+
+<div class="info-box green">
+<strong>📌 例題</strong><br>
+データ：15、13、16、20、17<br>
+平均 x̄ = (15+13+16+20+17) ÷ 5 = 81 ÷ 5 = 16.2<br>
+メディアン x̃ = 13、15、<strong>16</strong>、17、20 → 16<br>
+範囲 R = 20 - 13 = 7
+</div>
+</div>`,
+      example: `
+<div class="content-body">
+<h3>🏭 製造業の実例：ネジ製造の品質管理</h3>
+
+<div class="info-box">
+<strong>母集団とサンプルの例</strong><br>
+1日に製造したネジ10,000個（母集団）の中から、50個をランダムに抽出（サンプリング）してネジの直径を計測します（n=50）。<br>
+→ 50個の測定結果から10,000個全体の品質を推測・判定します。
+</div>
+
+<h3>データの種類の例</h3>
+<div class="table-box">
+<table class="tbl">
+  <tr><th>種類</th><th>例</th></tr>
+  <tr><td>計量値</td><td>ネジの直径（mm）、引張強度（N/mm²）、ボルトの長さ（mm）</td></tr>
+  <tr><td>計数値</td><td>不適合品の数（個）、キズの箇所数（箇所）、故障件数（件）</td></tr>
+</table>
+</div>
+
+<h3>平均・範囲の計算例</h3>
+<div class="info-box green">
+サンプル5個の重量：101g、98g、103g、99g、104g<br>
+平均 x̄ = (101+98+103+99+104)÷5 = 505÷5 = <strong>101g</strong><br>
+範囲 R = 104 - 98 = <strong>6g</strong><br>
+→「このバッチの平均重量は101g、最大6gのばらつきがある」と判断
+</div>
+
+<h3>偏ったサンプリングの危険性</h3>
+<p>例えば「午前中の生産分だけからサンプルを取る」と、午後の作業状態が反映されず、母集団全体を正しく推測できなくなります。<strong>ランダムサンプリング</strong>が重要な理由です。</p>
+</div>`
+    },
+    quiz: [
+      { q: '母集団の定義として正しいものはどれか？', opts: ['抽出したサンプルの集まり','考察の対象となる特性をもつ全てのものの集団','1回の測定で得られた値','品質検査の基準値'], ans: 1, exp: '母集団とは「考察の対象となる特性をもつ全てのものの集団」です。サンプルはその一部を抽出したものです。' },
+      { q: 'ランダムサンプリングの説明として正しいものはどれか？', opts: ['担当者が好きなものを選ぶ','母集団の要素がいずれも等しい確率でサンプルに含まれる','最初の100個だけを選ぶ','品質の良いものだけを選ぶ'], ans: 1, exp: 'ランダムサンプリングとは「母集団を構成する要素が、いずれも等しい確率でサンプルに含まれるようなサンプリング」方法です。偏りのない抽出が基本です。' },
+      { q: '計量値の例として正しいものはどれか？', opts: ['不適合品の数（個）','故障回数（回）','製品の長さ（mm）','欠席者数（人）'], ans: 2, exp: '計量値は「数値が続きうる（連続量として測られる）データ」です。長さ・重さ・温度・時間などが該当します。不適合品数・故障回数・欠席者数は計数値です。' },
+      { q: 'データ：5、8、3、10、4の平均値として正しいものはどれか？', opts: ['5','6','7','8'], ans: 1, exp: '平均 = (5+8+3+10+4)÷5 = 30÷5 = 6です。' },
+      { q: 'データ：3、5、7、9、11のメディアン（中央値）として正しいものはどれか？', opts: ['5','7','9','11'], ans: 1, exp: 'データを小→大に並べると3,5,7,9,11で、5個のうち真ん中（3番目）の値は7です。メディアン=7。' },
+      { q: 'データ：10、15、8、20、12の範囲（R）として正しいものはどれか？', opts: ['8','10','12','12（20-8）'], ans: 3, exp: '範囲R = 最大値 - 最小値 = 20 - 8 = 12です。' },
+      { q: '計数値の例として正しいものはどれか？', opts: ['水溶液の濃度（%）','通学時間（分）','合板1㎡あたりのキズの個数（個）','鋼板の厚さ（mm）'], ans: 2, exp: '計数値は「1個、2個と個数で数えられるデータ」です。キズの個数（個）は計数値。濃度・通学時間・厚さは計量値です。' },
+      { q: 'サンプルサイズ（n）とは何か？', opts: ['母集団の総数','一つのサンプルの中のサンプリング単位の数','サンプリングにかかる時間','サンプルの重量'], ans: 1, exp: 'サンプルサイズ（n）とは「一つのサンプルの中のサンプリング単位の数」です。例えばn=30は30個のサンプルを意味します。' },
+      { q: 'ばらつきの程度を示す尺度として使用されないものはどれか？', opts: ['範囲（R）','平均（x̄）','標準偏差（s）','分散（V）'], ans: 1, exp: '平均（x̄）はばらつきではなく「中心的傾向を示す尺度」です。ばらつきの尺度は範囲（R）・標準偏差（s）・分散（V）などです。' },
+      { q: '品質管理における事実に基づく判断の説明として正しいものはどれか？', opts: ['経験豊富な専門家の勘を最優先する','過去の慣例に従う','データとして正しく把握して客観的に判断する','上司の意見を最優先する'], ans: 2, exp: '品質管理では「過去の技術・経験・勘だけに頼らず、事実を観測値・測定値のデータとして正しく把握して客観的な判断を下すこと」が大切です。' }
+    ,
+
+      { q: 'データに現れた結果をそのままうのみにしてはいけない理由はどれか？', opts: ['データは常に正確だから','データにはばらつきが含まれ、たまたまそうなった可能性があるから','データは信頼できないから','データ収集にコストがかかるから'], ans: 1, exp: 'データはばらつきをもっているため「たまたまそうなったのか、本当にその結果通りと考えてよいのか」を検討することが重要です。少数データで判断を誤らないようにします。' },
+      { q: '偏ったサンプリングの問題点として正しいものはどれか？', opts: ['サンプル数が増える','母集団の姿を正しく反映できず、正確な推測・判断ができない','コストが下がる','作業が楽になる'], ans: 1, exp: '偏ったサンプリングでは「サンプルが母集団の姿を正しく反映できず、母集団について正しい推測・判断ができない」問題が生じます。ランダムサンプリングが重要な理由です。' },
+      { q: 'データ5個：2、4、6、8、10の平均値として正しいものはどれか？', opts: ['4','5','6','8'], ans: 2, exp: '平均 = (2+4+6+8+10)÷5 = 30÷5 = 6です。' },
+      { q: 'データ5個：1、3、5、7、9のメディアン（中央値）として正しいものはどれか？', opts: ['3','4','5','7'], ans: 2, exp: '昇順に並べると1,3,5,7,9で、5個のうち中央（3番目）の値は5です。メディアン=5。' },
+      { q: 'データ：12、15、18、20、25の範囲（R）として正しいものはどれか？', opts: ['8','10','13','15'], ans: 2, exp: '範囲R = 最大値 - 最小値 = 25 - 12 = 13です。' },
+      { q: '不適合品率（%）は計量値か計数値か？', opts: ['計量値（連続量）','計数値（個数で数えられるデータ）','どちらでもない','両方に該当する'], ans: 1, exp: '不適合品率は分子が計数値（不適合品数）であるため、計数値として扱われます。割った値が整数でなくても、離散量としての性質を持ちます。' },
+      { q: 'サンプリングで「偏りなくランダムに」取ることが重要な理由はどれか？', opts: ['コストを下げるため','母集団の姿をできる限り反映したサンプルを得るため','作業を速くするため','サンプル数を増やすため'], ans: 1, exp: 'サンプルは「母集団の姿をできる限り反映していなければなりません。そのためには偏りなくランダム（無作為）にサンプルを取る必要があります。」' },
+      { q: '「量的データ」と「質的データ」の正しい説明はどれか？', opts: ['量的データは計数値のみ、質的データは計量値のみ','量的データは数値的なデータ、質的データは数値にならない非数値的なデータ','両者は同じ意味','量的データは大きなデータ、質的データは小さなデータ'], ans: 1, exp: '「数値的なデータを量的データ、非数値的なデータ（言語データなど）を質的データ」といいます。計量値・計数値は量的データ、「きれい」「使いやすい」などの言語は質的データです。' },
+      { q: '通学時間のデータ：15分、13分、16分、20分、17分の範囲Rはいくつか？', opts: ['5','6','7','8'], ans: 2, exp: '範囲R = 最大値 - 最小値 = 20 - 13 = 7分です。これはテキストの例題と同じデータです。' },
+      { q: '母集団からサンプルを取り測定する目的として正しいものはどれか？', opts: ['サンプルだけの特性を知るため','サンプルのデータから母集団の状態や傾向をとらえるため','測定機器の精度を確認するため','コストを削減するため'], ans: 1, exp: 'サンプリングの目的は「サンプルについて得られたデータから母集団の姿をとらえること」です。全数測定（母集団全体）が困難な場合に使います。' }
+    ]
+  },
+
+  {
+    id: 'u2_3', chapter: '第2章 品質管理活動に関連する基本知識', num: '2.3',
+    name: 'QC七つ道具', time: '10〜15分',
+    content: {
+      knowledge: `
+<div class="content-body">
+<h3>QC七つ道具とは</h3>
+<p>品質管理で活用されて効果の高い<strong>7つの基本的な手法</strong>です。主に<span class="keyword">数値データ</span>を扱います。<br>（数値にならない言語データを扱う手法は<strong>新QC七つ道具</strong>）</p>
+
+<div class="illustration">
+<svg width="560" height="80" viewBox="0 0 560 80">
+  <defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a4f9e"/><stop offset="100%" stop-color="#1a7a6e"/></linearGradient></defs>
+  <rect width="560" height="80" rx="12" fill="url(#bg1)"/>
+  <text x="280" y="30" text-anchor="middle" fill="white" font-size="13" font-weight="bold">QC七つ道具</text>
+  <text x="40" y="58" text-anchor="middle" fill="#a8d8c0" font-size="11">①パレート図</text>
+  <text x="120" y="58" text-anchor="middle" fill="#a8d8c0" font-size="11">②特性要因図</text>
+  <text x="200" y="58" text-anchor="middle" fill="#a8d8c0" font-size="11">③ヒストグラム</text>
+  <text x="280" y="58" text-anchor="middle" fill="#a8d8c0" font-size="11">④グラフ</text>
+  <text x="360" y="58" text-anchor="middle" fill="#a8d8c0" font-size="11">⑤管理図</text>
+  <text x="440" y="58" text-anchor="middle" fill="#a8d8c0" font-size="11">⑥チェックシート</text>
+  <text x="520" y="58" text-anchor="middle" fill="#a8d8c0" font-size="11">⑦散布図＋層別</text>
+</svg>
+</div>
+
+<h3>①パレート図</h3>
+<div class="illustration">
+<svg width="300" height="190" viewBox="0 0 300 190">
+  <rect width="300" height="190" rx="8" fill="#f0f4f8"/>
+  <text x="148" y="18" text-anchor="middle" fill="#0d2b5e" font-size="12" font-weight="bold">パレート図</text>
+
+  <!-- 左軸（件数）-->
+  <line x1="30" y1="25" x2="30" y2="155" stroke="#aaa" stroke-width="1"/>
+  <!-- 右軸（累積%）-->
+  <line x1="272" y1="25" x2="272" y2="155" stroke="#e67e22" stroke-width="1" stroke-dasharray="3,2"/>
+  <!-- X軸 -->
+  <line x1="30" y1="155" x2="272" y2="155" stroke="#aaa" stroke-width="1"/>
+
+  <!-- 右軸ラベル 0〜100% -->
+  <text x="276" y="158" fill="#e67e22" font-size="8">0</text>
+  <text x="276" y="126" fill="#e67e22" font-size="8">25</text>
+  <text x="276" y="94" fill="#e67e22" font-size="8">50</text>
+  <text x="276" y="62" fill="#e67e22" font-size="8">75</text>
+  <text x="274" y="30" fill="#e67e22" font-size="8">100</text>
+  <text x="278" y="22" fill="#e67e22" font-size="7">%</text>
+
+  <!-- 棒グラフ（頻度の高い順）: 各棒の幅=44px, 間隔=4px, x開始=30 -->
+  <!-- キズ: 高さ90（最大） y=155-90=65 -->
+  <rect x="34"  y="65"  width="44" height="90" fill="#1a4f9e"/>
+  <!-- 寸法: 高さ65 y=90 -->
+  <rect x="82"  y="90"  width="44" height="65" fill="#2a70cc"/>
+  <!-- 汚れ: 高さ35 y=120 -->
+  <rect x="130" y="120" width="44" height="35" fill="#5fa3e0"/>
+  <!-- 変形: 高さ18 y=137 -->
+  <rect x="178" y="137" width="44" height="18" fill="#5fa3e0"/>
+  <!-- その他: 高さ10 y=145 -->
+  <rect x="226" y="145" width="44" height="10" fill="#5fa3e0"/>
+
+  <!--
+    累積% の計算（合計件数=218: 90+65+35+18+10）
+    キズ後:   90/218=41% → y=155-(41%×130)=155-53=102
+    寸法後:  155/218=71% → y=155-(71%×130)=155-92=63
+    汚れ後:  190/218=87% → y=155-(87%×130)=155-113=42
+    変形後:  208/218=95% → y=155-(95%×130)=155-124=31
+    その他後:218/218=100%→ y=155-(100%×130)=25
+    開始点 (0%): x=30, y=155
+  -->
+  <polyline
+    points="30,155 56,102 104,63 152,42 200,31 248,25"
+    fill="none" stroke="#e67e22" stroke-width="2.2"/>
+  <!-- ドット -->
+  <circle cx="30"  cy="155" r="3" fill="#e67e22"/>
+  <circle cx="56"  cy="102" r="3" fill="#e67e22"/>
+  <circle cx="104" cy="63"  r="3" fill="#e67e22"/>
+  <circle cx="152" cy="42"  r="3" fill="#e67e22"/>
+  <circle cx="200" cy="31"  r="3" fill="#e67e22"/>
+  <circle cx="248" cy="25"  r="3" fill="#e67e22"/>
+
+  <!-- 累積%ラベル -->
+  <text x="240" y="55" fill="#e67e22" font-size="9">累積%</text>
+
+  <!-- X軸ラベル -->
+  <text x="56"  y="170" text-anchor="middle" fill="#0d2b5e" font-size="9">キズ</text>
+  <text x="104" y="170" text-anchor="middle" fill="#0d2b5e" font-size="9">寸法</text>
+  <text x="152" y="170" text-anchor="middle" fill="#0d2b5e" font-size="9">汚れ</text>
+  <text x="200" y="170" text-anchor="middle" fill="#0d2b5e" font-size="9">変形</text>
+  <text x="248" y="170" text-anchor="middle" fill="#0d2b5e" font-size="9">その他</text>
+</svg>
+</div>
+<p>項目別に層別して、出現頻度の大きさの順に並べ、累積和を示した図。<span class="keyword">重点指向</span>に活用。</p>
+
+<h3>②特性要因図（魚の骨図）</h3>
+<div class="illustration">
+<svg width="300" height="160" viewBox="0 0 300 160">
+  <rect width="300" height="160" rx="8" fill="#f0f4f8"/>
+  <text x="150" y="18" text-anchor="middle" fill="#0d2b5e" font-size="11" font-weight="bold">特性要因図（魚の骨）</text>
+  <!-- spine -->
+  <line x1="40" y1="85" x2="260" y2="85" stroke="#1a4f9e" stroke-width="3"/>
+  <!-- head -->
+  <rect x="250" y="72" width="44" height="26" rx="4" fill="#1a4f9e"/>
+  <text x="272" y="89" text-anchor="middle" fill="white" font-size="10">特性</text>
+  <!-- big bones -->
+  <line x1="90" y1="85" x2="70" y2="45" stroke="#2a70cc" stroke-width="2"/>
+  <line x1="150" y1="85" x2="130" y2="45" stroke="#2a70cc" stroke-width="2"/>
+  <line x1="210" y1="85" x2="190" y2="45" stroke="#2a70cc" stroke-width="2"/>
+  <line x1="90" y1="85" x2="70" y2="125" stroke="#2a70cc" stroke-width="2"/>
+  <line x1="150" y1="85" x2="130" y2="125" stroke="#2a70cc" stroke-width="2"/>
+  <line x1="210" y1="85" x2="190" y2="125" stroke="#2a70cc" stroke-width="2"/>
+  <!-- labels -->
+  <text x="65" y="40" text-anchor="middle" fill="#1a4f9e" font-size="9">人</text>
+  <text x="125" y="40" text-anchor="middle" fill="#1a4f9e" font-size="9">機械</text>
+  <text x="185" y="40" text-anchor="middle" fill="#1a4f9e" font-size="9">材料</text>
+  <text x="65" y="138" text-anchor="middle" fill="#1a4f9e" font-size="9">方法</text>
+  <text x="125" y="138" text-anchor="middle" fill="#1a4f9e" font-size="9">環境</text>
+  <text x="185" y="138" text-anchor="middle" fill="#1a4f9e" font-size="9">測定</text>
+</svg>
+</div>
+<p>「特性（結果）と要因との関係を系統的に表した図」。原因追究に役立つ。大骨に4M（人・機械・材料・方法）を置くことが多い。</p>
+
+<h3>③ヒストグラム</h3>
+<div class="illustration">
+<svg width="280" height="160" viewBox="0 0 280 160">
+  <rect width="280" height="160" rx="8" fill="#f0f4f8"/>
+  <text x="140" y="18" text-anchor="middle" fill="#0d2b5e" font-size="11" font-weight="bold">ヒストグラム</text>
+  <rect x="30"  y="126" width="18" height="14"  fill="#8fb8e8"/>
+  <rect x="50"  y="112" width="18" height="28"  fill="#5c93d8"/>
+  <rect x="70"  y="91"  width="18" height="49"  fill="#3a78cd"/>
+  <rect x="90"  y="70"  width="18" height="70"  fill="#1a4f9e"/>
+  <rect x="110" y="49"  width="18" height="91"  fill="#0d3a80"/>
+  <rect x="130" y="35"  width="18" height="105" fill="#2a70cc"/>
+  <rect x="150" y="49"  width="18" height="91"  fill="#0d3a80"/>
+  <rect x="170" y="70"  width="18" height="70"  fill="#1a4f9e"/>
+  <rect x="190" y="91"  width="18" height="49"  fill="#3a78cd"/>
+  <rect x="210" y="112" width="18" height="28"  fill="#5c93d8"/>
+  <rect x="230" y="126" width="18" height="14"  fill="#8fb8e8"/>
+  <line x1="20" y1="140" x2="260" y2="140" stroke="#aaa" stroke-width="1"/>
+  <line x1="20" y1="140" x2="20" y2="30" stroke="#aaa" stroke-width="1"/>
+  <!-- spec lines -->
+  <line x1="28" y1="30" x2="28" y2="140" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <line x1="250" y1="30" x2="250" y2="140" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="28" y="25" text-anchor="middle" fill="#e74c3c" font-size="7">下限規格</text>
+  <text x="250" y="25" text-anchor="middle" fill="#e74c3c" font-size="7">上限規格</text>
+  <text x="140" y="155" text-anchor="middle" fill="#0d2b5e" font-size="9">測定値</text>
+</svg>
+</div>
+<p>測定値の分布を視覚化した棒グラフ。中心的傾向・ばらつきの程度・分布の形が把握できる。</p>
+
+<h3>④グラフ（棒・折れ線・円・帯）</h3>
+<p>データを図形で表し、視覚的に分かりやすくした図。目的に応じてグラフの種類を選ぶことが重要。</p>
+
+<h3>⑤管理図（X̄-R管理図など）</h3>
+<div class="illustration">
+<svg width="280" height="140" viewBox="0 0 280 140">
+  <rect width="280" height="140" rx="8" fill="#f0f4f8"/>
+  <text x="140" y="18" text-anchor="middle" fill="#0d2b5e" font-size="11" font-weight="bold">管理図</text>
+  <!-- UCL CL LCL -->
+  <line x1="20" y1="40" x2="270" y2="40" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="20" y1="80" x2="270" y2="80" stroke="#1a4f9e" stroke-width="2"/>
+  <line x1="20" y1="120" x2="270" y2="120" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="265" y="38" fill="#e74c3c" font-size="8">UCL</text>
+  <text x="270" y="78" fill="#1a4f9e" font-size="8">CL</text>
+  <text x="265" y="118" fill="#e74c3c" font-size="8">LCL</text>
+  <!-- data points -->
+  <polyline points="40,75 70,82 100,70 130,85 160,78 190,68 220,30 250,75" fill="none" stroke="#2e9e6a" stroke-width="1.5"/>
+  <circle cx="40" cy="75" r="3" fill="#2e9e6a"/>
+  <circle cx="70" cy="82" r="3" fill="#2e9e6a"/>
+  <circle cx="100" cy="70" r="3" fill="#2e9e6a"/>
+  <circle cx="130" cy="85" r="3" fill="#2e9e6a"/>
+  <circle cx="160" cy="78" r="3" fill="#2e9e6a"/>
+  <circle cx="190" cy="68" r="3" fill="#2e9e6a"/>
+  <circle cx="220" cy="30" r="4" fill="#e74c3c" stroke="#c0392b" stroke-width="1"/>
+  <circle cx="250" cy="75" r="3" fill="#2e9e6a"/>
+</svg>
+</div>
+<p>時間の経過とともにプロセスの変動を視覚化。UCL（上側管理限界線）・CL（中心線）・LCL（下側管理限界線）の3本線。管理限界外＝工程異常。</p>
+
+<h3>⑥チェックシート</h3>
+<p>計数データを収集する際に分類項目のどこに集中しているかを見やすくした表又は図。記録・調査用と点検・確認用がある。</p>
+
+<h3>⑦散布図</h3>
+<div class="illustration">
+<svg width="220" height="140" viewBox="0 0 220 140">
+  <rect width="220" height="140" rx="8" fill="#f0f4f8"/>
+  <text x="110" y="18" text-anchor="middle" fill="#0d2b5e" font-size="11" font-weight="bold">散布図（正の相関）</text>
+  <line x1="25" y1="125" x2="200" y2="125" stroke="#aaa" stroke-width="1"/>
+  <line x1="25" y1="125" x2="25" y2="25" stroke="#aaa" stroke-width="1"/>
+  <text x="110" y="138" text-anchor="middle" fill="#555" font-size="9">x（要因）</text>
+  <text x="13" y="75" text-anchor="middle" fill="#555" font-size="9" transform="rotate(-90,13,75)">y（特性）</text>
+  <!-- dots - positive correlation -->
+  <circle cx="45" cy="115" r="3" fill="#1a4f9e"/><circle cx="60" cy="105" r="3" fill="#1a4f9e"/>
+  <circle cx="75" cy="100" r="3" fill="#1a4f9e"/><circle cx="90" cy="90" r="3" fill="#1a4f9e"/>
+  <circle cx="105" cy="82" r="3" fill="#1a4f9e"/><circle cx="120" cy="75" r="3" fill="#1a4f9e"/>
+  <circle cx="135" cy="65" r="3" fill="#1a4f9e"/><circle cx="150" cy="60" r="3" fill="#1a4f9e"/>
+  <circle cx="165" cy="50" r="3" fill="#1a4f9e"/><circle cx="180" cy="42" r="3" fill="#1a4f9e"/>
+</svg>
+</div>
+<p>二つの特性の関係を表すグラフ。<span class="keyword">正の相関</span>（xが増えるとyも増える）、<span class="keyword">負の相関</span>（xが増えるとyが減る）、相関なし（影響が見られない）の3種類がある。</p>
+
+<h3>⑧層別</h3>
+<p>母集団をいくつかの層に分割すること。パレート図・ヒストグラム・散布図・管理図などと合わせて活用すると効果的。</p>
+</div>`,
+      example: `
+<div class="content-body">
+<h3>🏭 製造業の実例：QC七つ道具の使い分け</h3>
+
+<div class="table-box">
+<table class="tbl">
+  <tr><th>場面</th><th>使うツール</th><th>目的</th></tr>
+  <tr><td>どの不良が多いか調べたい</td><td>パレート図</td><td>重点課題の特定</td></tr>
+  <tr><td>不良の原因を整理したい</td><td>特性要因図</td><td>原因の洗い出し・整理</td></tr>
+  <tr><td>寸法のばらつきを見たい</td><td>ヒストグラム</td><td>分布の把握・規格との比較</td></tr>
+  <tr><td>月別の不良件数を見たい</td><td>グラフ（折れ線）</td><td>時系列の変化把握</td></tr>
+  <tr><td>工程が安定しているか確認したい</td><td>管理図</td><td>工程異常の早期発見</td></tr>
+  <tr><td>不良の種類・発生箇所を記録したい</td><td>チェックシート</td><td>データ収集・整理</td></tr>
+  <tr><td>温度と不良の関係を調べたい</td><td>散布図</td><td>2変数の相関分析</td></tr>
+  <tr><td>機械ごとの差を調べたい</td><td>層別＋ヒストグラム</td><td>ばらつきの原因探索</td></tr>
+</table>
+</div>
+
+<h3>管理図の読み方</h3>
+<div class="info-box">
+管理限界線（UCL・LCL）の外に点が出る → <strong>工程異常</strong>と判断<br>
+中心線の同じ側に9点連続して打点される → <strong>工程異常のくせ</strong>と判断
+</div>
+
+<h3>散布図の読み方</h3>
+<div class="info-box green">
+・添加量↑→粘度↑ → <strong>正の相関がある</strong><br>
+・温度↑→強度↓ → <strong>負の相関がある</strong><br>
+・材料ロット→寸法 → <strong>相関が見られない</strong>
+</div>
+</div>`
+    },
+    quiz: [
+      { q: 'QC七つ道具のうち「パレート図」の主な用途はどれか？', opts: ['2つの特性の相関を調べる','重点的に取り組む問題の項目を特定する','工程の異常を早期発見する','データの分布の形を把握する'], ans: 1, exp: 'パレート図は「項目別に出現頻度の大きさ順に並べた図」で、重点指向に基づき重点的に取り組む項目を特定するために使います。' },
+      { q: '特性要因図の別名として正しいものはどれか？', opts: ['パレート図','管理図','魚の骨図','ヒストグラム'], ans: 2, exp: '特性要因図は「魚の骨」ともいわれ、問題の因果関係を整理し原因を追究するときに役立ちます。' },
+      { q: 'ヒストグラムで把握できることとして適切でないものはどれか？', opts: ['データの分布の形','中心的傾向とばらつきの程度','製品が規格値に対して満足しているか','2つの特性の相関関係'], ans: 3, exp: '2つの特性の相関関係を調べるのは「散布図」です。ヒストグラムは分布の形・中心傾向・ばらつき・規格との比較に使います。' },
+      { q: '管理図においてプロセスが異常と判断されるのはどの場合か？', opts: ['全ての打点が中心線（CL）上にある','打点が管理限界線（UCL・LCL）の外に出た','全ての打点が管理限界内に収まっている','データが規格内に全て収まっている'], ans: 1, exp: '管理図では「打点が管理限界線の外に出る」か「点の並び方に特定のくせが現れる」場合に、プロセスは異常と判断します。' },
+      { q: 'チェックシートの説明として正しいものはどれか？', opts: ['2変数の相関を示すグラフ','計数データを収集し分類項目のどこに集中しているかを見やすくした表','データを大きさ順に並べた図','工程の異常を検出するための線図'], ans: 1, exp: 'チェックシートは「計数データを収集する際に、分類項目のどこに集中しているかを見やすくした表又は図」です。' },
+      { q: '散布図で「xが増加するとyも増加する」場合の関係を何というか？', opts: ['負の相関がある','相関は見られない','正の相関がある','無相関'], ans: 2, exp: '散布図でxが増えるとyも増える傾向があるとき、「正の相関がある」といいます。逆にxが増えるとyが減る場合は「負の相関がある」といいます。' },
+      { q: '管理図の3本の管理線として正しい組み合わせはどれか？', opts: ['UCL・目標値・LCL','UCL・CL（中心線）・LCL','最大値・平均値・最小値','上限規格・中心・下限規格'], ans: 1, exp: '管理図にはUCL（上側管理限界線）・CL（中心線）・LCL（下側管理限界線）の3本の管理線が引かれます。' },
+      { q: '層別の説明として正しいものはどれか？', opts: ['データを時間順に並べること','母集団をいくつかの層に分割すること','データの平均を計算すること','管理限界を設定すること'], ans: 1, exp: '層別とは「母集団をいくつかの層に分割すること」です。作業者別・機械別・材料ロット別などに分けてばらつきの原因を探ります。' },
+      { q: '特性要因図の大骨に置くことが多いものはどれか？', opts: ['5W1H（誰が・何を・いつ・どこで・なぜ・どのように）','4M（人・機械・材料・方法）','QCD（品質・コスト・納期）','PDCA（計画・実施・確認・処置）'], ans: 1, exp: '特性要因図の大骨には4M（Man・Machine・Material・Method）に相当するものを置くことがあります。' },
+      { q: 'QC七つ道具は主にどのようなデータを扱うか？', opts: ['言語データ（数値にならないデータ）','数値データ','画像データ','音声データ'], ans: 1, exp: 'QC七つ道具は「主に数値を扱うものが中心の手法」です。言語データを扱う手法として新QC七つ道具があります。' }
+    ,
+
+      { q: 'パレート図で「その他」はどこに置くか？', opts: ['データ数の多い順に他の項目と並べる','影響が小さい項目をまとめて最後（右端）に置く','最初（左端）に置く','中央に置く'], ans: 1, exp: 'パレート図では「データが少なく影響の小さい項目はまとめて「その他」として項目の最後（右端）に書きます」。重点項目を左から大きい順に並べるためです。' },
+      { q: '特性要因図を作成する際の「ブレーンストーミング」のルールとして正しいものはどれか？', opts: ['良いアイデアのみを選んで発言する','批判厳禁・自由奔放・多数歓迎・便乗結合の4つのルールで行う','上司のアイデアを優先する','一人ずつ順番に発言する'], ans: 1, exp: 'ブレーンストーミングは「批判厳禁・自由奔放・多数歓迎・便乗結合」の4つのルールのもとで行います。自由に多くのアイデアを出し合うことが目的です。' },
+      { q: 'ヒストグラムの「絶壁形」が現れる主な原因はどれか？', opts: ['データが正規分布しているから','規格外れのものを除いて作成したことが多い','測定のやり方にくせがあるから','平均の異なる2つの分布が混じり合っているから'], ans: 1, exp: 'ヒストグラムの「絶壁形（端の切れたもの）」は「規格はずれのものを除いて作成したときにできることが多い」とされています。' },
+      { q: '管理図で「くせ」と判断される例として正しいものはどれか？', opts: ['全ての点が中心線付近にある','9点が連続して中心線の同じ側にある','点が管理限界線の内側に収まっている','点がランダムに散らばっている'], ans: 1, exp: '管理図では「打点が連続して9点が中心線の同じ側にある」場合は「くせ」があるとして工程異常の存在を疑う必要があります。' },
+      { q: '散布図で「負の相関がある」とはどのような状態か？', opts: ['xが増加するとyも増加する傾向','xが増加するとyが減少する傾向','xとyに全く関係がない','xとyが同じ値を示す'], ans: 1, exp: '「負の相関がある」とはxが増加するとyが減少する（反比例的な）傾向があることです。例：温度が上がると製品の収縮率が下がる など。' },
+      { q: '層別ヒストグラムの活用例として正しいものはどれか？', opts: ['製品全体の平均を計算する','作業者別・機械別などに分けてばらつきの原因を探る','管理限界線を設定する','累積百分率を計算する'], ans: 1, exp: '層別ヒストグラムは「作業者ごと・機械ごとなどに分けてヒストグラムを作成することで、ばらつきの原因（例：作業者間の差）を探る」のに有効です。' },
+      { q: 'チェックシートの「点検・確認用」と「記録・調査用」の違いはどれか？', opts: ['使用する用紙の色が違う','記録・調査用はデータ収集目的、点検・確認用は事前定義された項目が満たされているか確認する目的','どちらも同じ目的','チェックシートには種類がない'], ans: 1, exp: 'チェックシートは「記録・調査用（ある目的のためにデータをとる）」と「点検・確認用（事前に定めた点検項目を満足しているか調査する）」の2種類に大別されます。' },
+      { q: 'QC七つ道具を活用する際の最も重要なこととして正しいものはどれか？', opts: ['できるだけ多くのグラフを作成する','図や表にまとめて終わりにする','図や表から「何が言えるか」を考え次のアクションにつなげる','ソフトウェアを使って自動的に分析する'], ans: 2, exp: 'QC七つ道具で最も重要なことは「得られたデータを図や表にまとめて終わりにするのではなく、そこから「何が言えるか」を考え「次に何をすべきか」を検討し行動につなげること」です。' },
+      { q: 'ヒストグラムの「二山形」が示す可能性として正しいものはどれか？', opts: ['データが全て規格内にある','平均の異なる2つの分布が混じり合っている可能性','測定誤差が大きい','データ数が少ない'], ans: 1, exp: 'ヒストグラムの「二山形（左右に山がある形）」は「平均の異なる2つの分布が混じり合っている可能性がある」とされます。この場合は層別してみると良いです。' },
+      { q: '管理図のCL・UCL・LCLはどのように求めるか？', opts: ['目標値から設定する','規格値から設定する','データから計算して得る','担当者が任意に設定する'], ans: 2, exp: '管理図のCL（中心線）・UCL（上側管理限界線）・LCL（下側管理限界線）の3本の管理線は「データから計算して得られる」ものです。規格値や目標値とは異なります。' }
+    ]
+  },
+
+  // ---- CHAPTER 3 ----
+  {
+    id: 'u3_1', chapter: '第3章 より良い製品づくりのための心構えと行動', num: '3.1',
+    name: '報告・連絡・相談（ほうれんそう）', time: '5〜7分',
+    content: {
+      knowledge: `
+<div class="content-body">
+<h3>ほうれんそう（報連相）とは</h3>
+<p>組織の業務の流れを円滑にするための<span class="keyword">報告・連絡・相談</span>の頭文字をまとめた言葉です。</p>
+
+<div class="table-box">
+<table class="tbl">
+  <tr><th>種類</th><th>説明</th><th>ポイント</th></tr>
+  <tr><td><strong>報告</strong></td><td>指示・命令に対し、上司などに経過・現況・結果を知らせること</td><td>業務終了後は直ちに。長期の場合は中間報告も。まず結論を述べる</td></tr>
+  <tr><td><strong>連絡</strong></td><td>共有すべき情報を関係者に知らせること（上司の指示がなくても自発的に）</td><td>自分の意見・憶測を入れない。相手・内容・重要度・緊急度を考慮</td></tr>
+  <tr><td><strong>相談</strong></td><td>自分で判断できない事項について、判断できる人のところに行って確認すること</td><td>相談内容を明確にする。自分の考えや対応策を用意しておく</td></tr>
+</table>
+</div>
+
+<h3>ほうれんそうの重要性</h3>
+<ul class="check-list">
+  <li>上司・先輩との<strong>意思疎通・良好なコミュニケーション</strong>の維持</li>
+  <li>仕事の<strong>効率向上</strong></li>
+  <li>問題・事故の<strong>未然防止</strong>や被害の最小化</li>
+</ul>
+
+<h3>ほうれんそうのポイント</h3>
+<div class="info-box">
+<strong>5W1H</strong>でポイントを押さえ、<br>
+<span class="keyword">正確・簡潔・明瞭かつ具体的</span>にすることが必要<br>
+「だいたい」「おおよそ」などの曖昧な表現を避け、<strong>できるだけ数値で表現</strong>する
+</div>
+
+<div class="info-box green">
+<strong>📌 報告を受ける側の心構え</strong><br>
+・報告しやすい雰囲気を作ることが最重要<br>
+・悪い報告に対してどなったり怒ったりしてはいけない<br>
+・報告の質を高めるキーポイントは「受け取る側の心構え」にある
+</div>
+</div>`,
+      example: `
+<div class="content-body">
+<h3>🏭 製造業の実例：品質トラブルでのほうれんそう</h3>
+
+<div class="info-box">
+<strong>報告の例</strong><br>
+【状況】組み立てライン2号機で不良品が多発<br>
+作業者：「（結論から）2号機で不良率が10%に達しました。午後2時より発生し、現在確認中です。原因は金型の摩耗と推定されます」<br>
+→ 5W1H（いつ・どこで・何が・どの程度）を含めた報告
+</div>
+
+<div class="info-box green">
+<strong>連絡の例</strong><br>
+品質部門→製造部門へ：「今週金曜日の出荷分について、顧客から寸法変更の要求が来ています。関係部署に連絡します」<br>
+→ 上司の指示なくても自発的に関係者へ情報共有
+</div>
+
+<div class="info-box">
+<strong>相談の例</strong><br>
+作業者：「不良品をどう処理すべきか自分では判断できません。廃棄しますか？それとも手直しを試みますか？私は手直し可能と思いますが、いかがでしょうか？」<br>
+→ 自分の考えを持ちながら上司に相談
+</div>
+</div>`
+    },
+    quiz: [
+      { q: '「ほうれんそう」が表すものとして正しいものはどれか？', opts: ['品質・コスト・納期','報告・連絡・相談','計画・実施・確認・処置','整理・整頓・清掃・清潔・躾'], ans: 1, exp: 'ほうれんそう（報連相）とは「報告・連絡・相談」の頭文字を組み合わせた言葉です。組織の業務を円滑にする重要な行動原理です。' },
+      { q: '報告のポイントとして最も適切なものはどれか？', opts: ['報告する前に全て解決しておく','まず背景を詳しく説明してから結論を述べる','まず結論を簡潔に述べる','報告は文書のみで行う'], ans: 2, exp: '報告では「まず結論を簡潔に述べる」ことが重要です。さらに必要に応じて現物・資料・図表などを活用すると効果的です。' },
+      { q: '連絡を行う際に注意すべきことはどれか？', opts: ['自分の意見・憶測を積極的に加える','自分の意見・憶測を入れないようにする','上司に確認してからのみ連絡する','連絡は書面のみで行う'], ans: 1, exp: '連絡は「共有すべき情報を関係者に知らせること」であり、「自分の意見や憶測を入れないようにする」ことが重要です。' },
+      { q: '連絡の特徴として正しいものはどれか？', opts: ['上司から指示があった場合のみ行う','上司から特に指示がなくても自発的に必要な情報を伝える','下位の部署にのみ行う','品質部門のみが行う'], ans: 1, exp: '連絡は「上司から特に指示がなくても自発的に必要なことを必要な人たちに伝えていく機能」です。報告と異なり自発性が重要です。' },
+      { q: 'ほうれんそうはどのような形式で行うと効果的か？', opts: ['5W1Hでポイントを押さえ、正確・簡潔・明瞭かつ具体的に','できるだけ詳細な説明書を作成して提出する','口頭だけで行う','書面だけで行う'], ans: 0, exp: 'ほうれんそうは「5W1Hでポイントを押さえ、正確・簡潔・明瞭かつ具体的にする」ことが必要です。「だいたい」「おおよそ」を避け数値で表現します。' },
+      { q: '報告の質を高めるキーポイントはどれか？', opts: ['報告する頻度を増やす','報告者の話し方のスキル','報告を受ける側の心構えや態度','報告内容の文字数'], ans: 2, exp: '「報告の質を高めていくキーポイントは、報告を受ける側の心構えや態度に全てかかっている」といわれています。報告しやすい雰囲気作りが最重要です。' },
+      { q: '相談する際に有効な準備として正しいものはどれか？', opts: ['相談前に全て自分で解決する','解決に向けての自分の考えや対応策を用意しておく','相談内容は曖昧なままにしておく','まず他の部署に相談する'], ans: 1, exp: '相談では「解決に向けての自分の考えや対応策を用意しておけば、より適切なアドバイスを受けることができる」とされています。' },
+      { q: 'ほうれんそうの効果として適切でないものはどれか？', opts: ['上司・先輩との意思疎通の促進','仕事の効率向上','問題・事故の未然防止','個人の給与自動的向上'], ans: 3, exp: 'ほうれんそうの効果は「意思疎通の促進・仕事の効率向上・問題事故の未然防止や被害最小化」です。給与の自動的向上は含まれません。' },
+      { q: '悪い報告に対して上司がとるべき行動として正しいものはどれか？', opts: ['すぐに叱責する','大声で怒鳴る','報告しやすい雰囲気を保ち、冷静に対応する','しばらく無視する'], ans: 2, exp: '「悪い報告に対してどなったり怒ったりするのは最低の行為」です。報告しやすい雰囲気を作ることが何よりも大切です。' },
+      { q: '長期にわたる業務の場合の報告として正しいものはどれか？', opts: ['業務完了まで一切報告しない','途中で中間報告をする','毎日詳細な報告書を提出する','上司に求められた時のみ報告する'], ans: 1, exp: '業務が長期にわたる場合は「業務の進捗状況（進み具合）や今後の取り組み方についての中間報告をする」必要があります。' }
+    ,
+
+      { q: 'ほうれんそうが組織活動にとって重要な理由として正しいものはどれか？', opts: ['個人の業績評価のため','組織全体を有機的に運営するための重要な行動原理だから','残業を減らすため','コストを削減するため'], ans: 1, exp: 'ほうれんそうは「組織活動においてその組織を構成する個々の人たちにとって、組織全体を有機的に運営するためにとても大切な行動原理」です。' },
+      { q: '連絡で「自分の意見や憶測を入れない」理由はどれか？', opts: ['意見を持ってはいけないから','情報の正確性を保ち受け取る側が事実に基づいて判断できるようにするため','連絡は短くする必要があるから','相手に考えさせるため'], ans: 1, exp: '連絡は「共有すべき情報を関係者に知らせること」であり、自分の意見・憶測を入れると情報が歪んでしまいます。受け取る側が事実に基づいて判断できるよう正確な情報を伝えます。' },
+      { q: '相談する際の効果的な準備として適切でないものはどれか？', opts: ['何を相談したいかを明確にする','必要があれば資料やデータを準備する','解決に向けての自分の考えを用意する','相談する前に全て自分で解決する'], ans: 3, exp: '相談前に「全て自分で解決する」のではなく、「何を相談したいか・資料・自分の考えや対応策を用意して相談する」ことが有効です。準備があると適切なアドバイスが受けられます。' },
+      { q: 'ほうれんそうで「数値で表現する」ことが望ましい理由はどれか？', opts: ['数値の方が覚えやすいから','「だいたい」「おおよそ」などの曖昧な表現を避け正確な情報を伝えるため','数値の方が短く書けるから','上司が数値を好むから'], ans: 1, exp: 'ほうれんそうでは「「だいたい」や「おおよそ」などの曖昧な表現ではなく、できるだけ数値で表現するのが望ましい」とされています。正確性が重要です。' },
+      { q: '問題が発生した際に「速やかに報告する」べき理由はどれか？', opts: ['問題が解決してから報告する方が効率的だから','早期に上司・責任者の指示を仰ぎ適切な対処ができるようにするため','報告の頻度を増やすため','記録として残すため'], ans: 1, exp: 'ミスや問題が発生した場合は「速やかに報告し、上司や責任者の指示を仰ぐことが重要」です。早期報告が被害の拡大防止につながります。' },
+      { q: '連絡の密度を高めることで得られる効果として正しいものはどれか？', opts: ['作業量が増える','問題や事故を未然に防いだり被害を最小限に抑えたりできる','残業が増える','コストが上がる'], ans: 1, exp: '「連絡を密にすることで、問題や事故を未然に防いだり、万が一問題や事故が発生しても被害を最小限に抑えたりすることができます」とされています。' },
+      { q: '中間報告が必要な場面として正しいものはどれか？', opts: ['1時間で終わる作業','業務が長期にわたる場合','単純な確認作業','定例業務の実施'], ans: 1, exp: '「業務が長期にわたる場合は、業務の進捗状況（進み具合）や今後の取り組み方などについての中間報告をします」とされています。' },
+      { q: '職場内で「緊急連絡網」を作っておく理由として正しいものはどれか？', opts: ['普段の業務連絡を減らすため','非常事態発生時に適切な関係者へ迅速に連絡できるようにするため','従業員の住所を管理するため','コストを削減するため'], ans: 1, exp: '連絡ルール（緊急連絡網）を作っておくことで「非常事態発生時にこういう部署・人に、どのくらいの時間内に連絡する」という体制が整い、被害の最小化につながります。' },
+      { q: '相談を受ける側の適切な姿勢として正しいものはどれか？', opts: ['忙しければ後で聞く','上の空で聞き流す','そういう立場にいるという自覚を持ち親身になって相談に乗る','自分と関係ないと判断したら聞かない'], ans: 2, exp: '「相談を受ける側は、そういう立場にいるという自覚を強くもち、親身になって相談に乗るという姿勢が大切」です。受ける側の姿勢がほうれんそうの機能を左右します。' },
+      { q: '報告の方法として「まず結論を述べる」理由はどれか？', opts: ['詳細は後で説明すればよいから','受け取る側が最も重要な情報（結論）を素早く理解でき効率的なコミュニケーションになるから','結論が最も短いから','形式的な習慣だから'], ans: 1, exp: '報告では「まず結論を簡潔に述べる」ことで、受け取る側が最も重要な情報を素早く理解できます。さらに必要に応じて詳細・資料で補足します。' }
+    ]
+  },
+
+  {
+    id: 'u3_2_3_4', chapter: '第3章 より良い製品づくりのための心構えと行動', num: '3.2〜3.4',
+    name: '5W1H・三現主義・5ゲン主義', time: '5〜7分',
+    content: {
+      knowledge: `
+<div class="content-body">
+<h3>5W1H</h3>
+<div class="table-box">
+<table class="tbl">
+  <tr><th>記号</th><th>意味</th></tr>
+  <tr><td><strong>What</strong></td><td>何を・何について（対象）</td></tr>
+  <tr><td><strong>When</strong></td><td>いつ・いつからいつまでに（日時・期間）</td></tr>
+  <tr><td><strong>Who</strong></td><td>誰が・誰と・誰に（人）</td></tr>
+  <tr><td><strong>Where</strong></td><td>どこで・どの職場で（場所・組織）</td></tr>
+  <tr><td><strong>Why</strong></td><td>なぜ・どうして・何のために（目的・理由・背景）</td></tr>
+  <tr><td><strong>How</strong></td><td>どのように・どのくらい（方法・程度）</td></tr>
+</table>
+</div>
+<p>時には<strong>How much（いくらかかるか）</strong>を加えて<span class="keyword">5W2H</span>ということもあります。</p>
+
+<h3>三現主義</h3>
+<p>何か問題が発生した場合、現場で現物を見ながら現実的に検討することが重要であるという行動のあり方を示した用語。</p>
+<div class="table-box">
+<table class="tbl">
+  <tr><th>「現」</th><th>意味</th></tr>
+  <tr><td><strong>現場</strong></td><td>それが起きているのは「どこで？（場）」→ その場所に行く</td></tr>
+  <tr><td><strong>現物</strong></td><td>それが「どんな製品（品物）？」に起きているか</td></tr>
+  <tr><td><strong>現実</strong></td><td>それが「どんな状況になっているか？（実際の状況）」</td></tr>
+</table>
+</div>
+
+<h3>5ゲン主義</h3>
+<p>三現主義（現場・現物・現実）に<span class="keyword">原理・原則</span>を加えた概念。</p>
+<div class="table-box">
+<table class="tbl">
+  <tr><th>「ゲン」</th><th>意味</th><th>特徴</th></tr>
+  <tr><td><strong>現場</strong></td><td>問題が起きている場所</td><td rowspan="3">三現主義と同じ3つ</td></tr>
+  <tr><td><strong>現物</strong></td><td>問題が起きている製品・品物</td></tr>
+  <tr><td><strong>現実</strong></td><td>実際の状況</td></tr>
+  <tr><td><strong>原理</strong></td><td>事象の根本となる仕組み（てこの原理など）。人知を超えたもの、変更不可</td><td>変更不可</td></tr>
+  <tr><td><strong>原則</strong></td><td>多くの場合にあてはまる基本的な規則や法則。過去の経験・論理に基づく</td><td>変更可能</td></tr>
+</table>
+</div>
+</div>`,
+      example: `
+<div class="content-body">
+<h3>🏭 製造業の実例：5W1Hの活用</h3>
+
+<div class="info-box">
+<strong>改善計画書への5W1H適用例</strong><br>
+What（何を）：半田付け不良の改善<br>
+When（いつ）：今月中に<br>
+Who（誰が）：製造2課 山田チーム<br>
+Where（どこで）：A-3ラインの半田付け工程<br>
+Why（なぜ）：不良率が目標の3倍あるため<br>
+How（どのように）：半田温度プロファイルの最適化
+</div>
+
+<h3>三現主義の実践例</h3>
+
+<div class="info-box green">
+<strong>問題発生時の対応</strong><br>
+現場：まず実際の製造ラインへ行く（机の上で考えない）<br>
+現物：不良品・正常品を実際に手に取って確認する<br>
+現実：「不良率が15%」「キズの位置が特定の箇所に集中」という実際の状況を確認
+</div>
+
+<h3>原理と原則の違い</h3>
+<div class="info-box">
+<strong>原理の例</strong>：「金属は熱を加えると膨張する」（変更不可）<br>
+→ 溶接時のひずみをゼロにはできない（原理に反するため）<br>
+<strong>原則の例</strong>：「溶接は○○アンペアで○○秒間行う」（変更可能）<br>
+→ 材質が変われば条件（原則）を変更する
+</div>
+</div>`
+    },
+    quiz: [
+      { q: '5W1Hの「Why」が表すものはどれか？', opts: ['何を（対象）','いつ（日時）','なぜ・目的・理由・背景','どのように（方法）'], ans: 2, exp: '5W1HのWhy（ワイ）は「なぜ・どうして・何のために（目的・理由・背景）」を意味します。' },
+      { q: '5W1HにHow much（いくらかかるか）を加えたものを何というか？', opts: ['5W2H','6W1H','5W1H+','QCD'], ans: 0, exp: '5W1HにHow much（いくらかかるか）を加えると「5W2H」と呼びます。コストも含めて計画する場合に使います。' },
+      { q: '三現主義の「三現」として正しいものはどれか？', opts: ['現状・現実・現象','現場・現物・現実','現在・現場・現物','現状・現場・現象'], ans: 1, exp: '三現主義は「現場・現物・現実」の三つの「現」から成ります。問題解決・改善活動の基本行動原理です。' },
+      { q: '三現主義において「現場」が意味することはどれか？', opts: ['製品の品質水準','現在の問題の報告書','問題が起きている場所へ実際に行くこと','過去のデータを分析すること'], ans: 2, exp: '現場とは「それが起きているのはどこで？（場）」を意味し、「その場所に行って（現地）」という行動も意味します。' },
+      { q: '5ゲン主義が三現主義と異なる点はどれか？', opts: ['現場・現物・現実を重視する','原理と原則の2つが加わっている','データに基づいて判断する','上司の指示に従う'], ans: 1, exp: '5ゲン主義は三現主義（現場・現物・現実）に「原理・原則」の2つを加えた概念です。' },
+      { q: '「原理」の説明として正しいものはどれか？', opts: ['過去の経験に基づいて人が作ったルール','事象の根本となる仕組みで人知を超えており変更不可','組織が独自に定めた基準','法律で定められた規制'], ans: 1, exp: '原理とは「事象やそれについての認識を成り立たせる、根本となる仕組み」で、「てこの原理」のように人知を超えており意図的に変更することはできません。' },
+      { q: '「原則」の説明として正しいものはどれか？', opts: ['人知を超えたもので変更不可','過去の経験や論理に基づく基本的な規則で変更可能','自然界の法則','数学的な定理'], ans: 1, exp: '原則とは「多くの場合にあてはまる基本的な規則や法則」で、過去の経験や論理に基づいて人が作ったルールであり、適用条件によって変更可能です。' },
+      { q: '三現主義の「現物」が意味することはどれか？', opts: ['現在の目標数値','問題が起きている製品（品物）','現場の図面','過去の品質記録'], ans: 1, exp: '現物とは「それがどんな製品（品物）に起きているか」を意味します。実際の製品・品物を手に取って確認することです。' },
+      { q: '5W1Hの「How」が表すものはどれか？', opts: ['誰が（人）','どこで（場所）','どのように・どのくらい（方法・程度）','いつ（日時）'], ans: 2, exp: '5W1HのHow（ハウ）は「どのように・どのくらい（方法・程度）」を意味します。具体的な実施方法や数量・程度を表します。' },
+      { q: '問題が発生した際、三現主義に基づく最初の行動として正しいものはどれか？', opts: ['会議室でデータを分析する','報告書を作成する','実際の現場に行き現物を確認する','上司に電話で報告する'], ans: 2, exp: '三現主義では「現場で現物を見ながら現実的に検討すること」が基本です。まず実際の現場に足を運ぶことが第一歩です。' }
+    ,
+
+      { q: '5W1HのWhereが表すものはどれか？', opts: ['何を（対象）','いつ（日時）','誰が（人）','どこで・どの職場（場所・組織）'], ans: 3, exp: '5W1HのWhere（ウェア）は「どこで・どの職場の（場所・組織）」を意味します。作業場所・部署・組織などを明確にします。' },
+      { q: '5W1HのWhoが表すものはどれか？', opts: ['何を（対象）','いつ（日時）','誰が・誰と・誰に（人）','どのように（方法）'], ans: 2, exp: '5W1HのWho（フー）は「誰が・誰と・誰に（人）」を意味します。担当者・関係者・対象者などを明確にします。' },
+      { q: '三現主義の「現実」が意味することはどれか？', opts: ['今後の計画','問題が起きている製品','実際になっている状況（どんな状況になっているか）','過去のデータ'], ans: 2, exp: '現実とは「それがどんな状況になっているか？（実際になっている状況）」を意味します。数値・状態・変化など実際の事実を確認します。' },
+      { q: '5W1Hが「ヌケ・オチ・モレがないように」心がけることに役立つ理由はどれか？', opts: ['5W1Hは6つの要素で行動の全体を網羅しているから','5W1Hは記憶しやすいから','5W1Hは短いから','5W1Hは英語だから'], ans: 0, exp: '5W1Hの「What・When・Who・Where・Why・How」の6つの要素が行動の全体を網羅しているため、これをチェックすることで計画や実施のヌケ・オチ・モレを防げます。' },
+      { q: '原理と原則の最大の違いはどれか？', opts: ['原理は法律で決まっているが原則は個人が決める','原理は人知を超えており変更不可、原則は人が作ったルールで変更可能','原理は品質管理用語、原則は経営用語','どちらも全く同じ意味である'], ans: 1, exp: '原理は「人知を超えたものごとの基本的な理（ことわり）で変更不可」、原則は「過去の経験や論理に基づいて人が作ったルールで条件によって変更可能」です。' },
+      { q: '5ゲン主義を実践する効果として正しいものはどれか？', opts: ['問題を書類上で解決できる','現場で原理・原則に照らし問題点が浮き彫りになり事実をよく見ることができる','コストが自動的に下がる','生産数量が増える'], ans: 1, exp: '5ゲン主義では「三現主義を実践する中で原理・原則に照らし合わせ、ある種の基準をもって物事を見ると問題点が浮き彫りになり、事実をよく見ることができる」とされています。' },
+      { q: '5W1Hを活用する主な場面として適切でないものはどれか？', opts: ['仕事の計画立案（Plan段階）','報告・連絡・相談','ヒヤリ・ハット報告','製品の価格設定'], ans: 3, exp: '5W1Hは「仕事の計画立案・報告連絡相談・ヒヤリハット報告・改善計画書など」に広く活用されます。製品の価格設定は5W1Hの主な活用場面ではありません。' },
+      { q: '三現主義に基づく問題解決で「机の上でデータだけ見て判断する」のが不十分な理由はどれか？', opts: ['データは常に正確だから','現場・現物・現実を実際に確認しないと見えてこない情報・真の原因が存在するから','現場に行くのはコストがかかるから','データの方が正確だから'], ans: 1, exp: '三現主義では「現場で現物を見ながら現実的に検討すること」が重要です。データだけでは見えない現場の実態・真の原因が現場確認で明らかになることが多いです。' },
+      { q: '「廃棄物が出た所からできるだけ近い場所で処理し、遠くまで運ばないようにすること」は原理か原則か？', opts: ['原理（変更不可）','原則（変更可能）','どちらでもない','法律の規定'], ans: 1, exp: 'これは過去の経験や環境保護の論理に基づいて人が作ったルールであるため「原則」です。原則は適用条件によって変化し意図的に変更することも可能です。' },
+      { q: '5W1HのWhatが表すものはどれか？', opts: ['なぜ・目的（Why）','何を・何について（対象）','誰が（人）','いつ（日時）'], ans: 1, exp: '5W1HのWhat（ホワット）は「何を・何について（対象）」を意味します。作業・課題・対象物などを明確にします。' }
+    ]
+  },
+
+  {
+    id: 'u3_5_6', chapter: '第3章 より良い製品づくりのための心構えと行動', num: '3.5〜3.6',
+    name: 'マナー・5S', time: '5〜7分',
+    content: {
+      knowledge: `
+<div class="content-body">
+<h3>社会人としてのマナー</h3>
+<p>明文化されていなくても社会人として守るべき暗黙の了解を<span class="keyword">マナー</span>といいます。</p>
+
+<div class="table-box">
+<table class="tbl">
+  <tr><th>マナー項目</th><th>内容</th></tr>
+  <tr><td>(1) 社会人としての自覚</td><td>プロとして責任をもって仕事を遂行。コンプライアンス（法令遵守）を守る</td></tr>
+  <tr><td>(2) 時間を厳守する</td><td>決められた時間の5分前には持ち場につく。一人の遅れが全体の損失に</td></tr>
+  <tr><td>(3) 挨拶をする</td><td>自ら積極的に。「おはようございます」「お先に失礼します」「お疲れさまです」</td></tr>
+  <tr><td>(4) 言葉遣い</td><td>相手を尊重した言葉遣い。上司・先輩には敬語で</td></tr>
+  <tr><td>(5) きちんとした服装</td><td>清潔で相手に不快感を与えない。危険作業時は安全な服装を</td></tr>
+  <tr><td>(6) 公私混同しない</td><td>職場の備品・時間を個人的理由に使わない</td></tr>
+  <tr><td>(7) 整理・整頓</td><td>机・ロッカーは会社の借り物。常に整理・整頓</td></tr>
+  <tr><td>(8) 環境に配慮する</td><td>ゴミの分別・ゴミの削減など地球環境への配慮</td></tr>
+</table>
+</div>
+
+<div class="info-box">
+<strong>コンプライアンス</strong>：「企業が法令や社会規範・企業倫理を守ること」＝<span class="keyword">法令遵守</span>
+</div>
+
+<h3>5S</h3>
+<p>職場において徹底されるべき内容。全ての仕事の基本。</p>
+<div class="table-box">
+<table class="tbl">
+  <tr><th>S</th><th>読み</th><th>内容</th></tr>
+  <tr><td><strong>整理</strong></td><td>Seiri</td><td>要るものと要らないものに分け、<strong>要らないものを捨てる</strong></td></tr>
+  <tr><td><strong>整頓</strong></td><td>Seiton</td><td>決められた物を決められた場所に置き、<strong>いつでも取り出せる</strong>状態にする</td></tr>
+  <tr><td><strong>清掃</strong></td><td>Seisou</td><td>常に掃除をして職場を<strong>きれいな状態に保つ</strong></td></tr>
+  <tr><td><strong>清潔</strong></td><td>Seiketsu</td><td>整理・整頓・清掃を<strong>維持する</strong></td></tr>
+  <tr><td><strong>しつけ（躾）</strong></td><td>Shitsuke</td><td>決められたことを正しく守る<strong>習慣を身に付ける</strong></td></tr>
+</table>
+</div>
+<ul class="check-list">
+  <li>4S（整理・整頓・清掃・清潔）に「しつけ」を加えた</li>
+  <li>「しつけ」の代わりに「習慣」を用いる場合もある</li>
+</ul>
+</div>`,
+      example: `
+<div class="content-body">
+<h3>🏭 製造業の実例：5Sの実践</h3>
+
+<div class="table-box">
+<table class="tbl">
+  <tr><th>5S</th><th>製造現場での具体例</th></tr>
+  <tr><td>整理</td><td>使わない古い工具・部品を工場から撤去。不要な書類を処分</td></tr>
+  <tr><td>整頓</td><td>工具を定位置に置き、使用後は必ず戻す。棚に「何をどこに置くか」を表示</td></tr>
+  <tr><td>清掃</td><td>毎日終業前に機械・床を清掃。切り粉・油脂を除去して故障予防</td></tr>
+  <tr><td>清潔</td><td>5Sチェックリストで週次点検。清掃用具も整理整頓</td></tr>
+  <tr><td>しつけ</td><td>5Sルールを全員が自然に守るまで繰り返し教育・習慣化</td></tr>
+</table>
+</div>
+
+<h3>5Sが品質につながる理由</h3>
+<div class="info-box green">
+整頓された職場 → 作業ミスが減る（工具・部品の取り違え防止）<br>
+清掃された機械 → 故障・精度低下が減る<br>
+しつけの徹底 → 作業標準が守られ品質が安定する
+</div>
+</div>`
+    },
+    quiz: [
+      { q: '5Sの「整理」の定義として正しいものはどれか？', opts: ['常に掃除をして職場をきれいに保つこと','要るものと要らないものを分け、要らないものを捨てること','決められた物を決められた場所に置くこと','整理・整頓・清掃を維持すること'], ans: 1, exp: '整理とは「要るものと要らないものに分け、要らないものを捨てること」です。5Sの最初のSです。' },
+      { q: '5Sの「整頓」の定義として正しいものはどれか？', opts: ['要らないものを捨てること','決められた物を決められた場所に置き、いつでも取り出せる状態にすること','掃除をすること','決められたことを守る習慣をつけること'], ans: 1, exp: '整頓とは「決められた物を決められた場所に置き、いつでも取り出せ、使える状態にしておくこと」です。' },
+      { q: '5Sの「清潔」の定義として正しいものはどれか？', opts: ['常に掃除をして職場をきれいにすること','整理・整頓・清掃を維持すること','要らないものを捨てること','決められたことを守る習慣をつけること'], ans: 1, exp: '清潔とは「整理・整頓・清掃を維持すること」です。清掃との違いは「掃除をする行為」ではなく「維持すること」です。' },
+      { q: '5Sは何Sに「しつけ」を加えたものか？', opts: ['2S（整理・整頓）','3S（整理・整頓・清掃）','4S（整理・整頓・清掃・清潔）','5S自体が基本形'], ans: 2, exp: '5Sは「整理・整頓・清掃・清潔」の4Sに「しつけ（躾）」を加えたものです。4Sを自然体で実施できるよう定着させるために「しつけ」が加えられました。' },
+      { q: 'コンプライアンスの意味として正しいものはどれか？', opts: ['品質第一主義','企業が法令や社会規範・企業倫理を守ること（法令遵守）','顧客満足の追求','コストダウン活動'], ans: 1, exp: 'コンプライアンスとは「要求や命令に従うこと。特に企業が法令や社会規範・企業倫理を守ること」で、「法令遵守」ともいいます。' },
+      { q: '「しつけ（躾）」の定義として正しいものはどれか？', opts: ['要らないものを捨てること','職場をきれいに保つこと','決められたことを正しく守る習慣を身に付けること','整理・整頓・清掃を維持すること'], ans: 2, exp: 'しつけ（躾）とは「決められたことを正しく守る習慣を身に付けること」です。ルールを意識しなくても自然に守れる状態を目指します。' },
+      { q: '時間厳守のマナーとして正しいものはどれか？', opts: ['ちょうど定刻に持ち場につく','間に合えばよい','決められた時間の5分前には持ち場につく','会議の開始後に到着する'], ans: 2, exp: '時間厳守として「決められた時間の5分前には持ち場について、すぐに業務が開始できるようにしておく」ことが求められます。' },
+      { q: '公私混同をしないための行動として正しいものはどれか？', opts: ['業務時間中に友人に電話をかける','職場の備品を個人的な用件に使う','業務時間中の私的な行動をしない','後輩に個人的な作業を頼む'], ans: 2, exp: '公私混同しないとは「職場の備品を私的に使ったり、業務時間中に私的な行動をとることをしない」ことです。' },
+      { q: '5Sのうち「Seisou（清掃）」の内容として正しいものはどれか？', opts: ['要らないものを捨てること','整理・整頓・清掃を維持すること','常に掃除をして職場をきれいな状態に保つこと','決められた物を決められた場所に置くこと'], ans: 2, exp: '清掃（Seisou）とは「常に掃除をして職場をきれいな状態に保つこと」です。清潔との違いは「保つ（維持する）」ではなく「きれいにする（掃除する）」ことです。' },
+      { q: '「服装の乱れは心の乱れ」という表現が示すこととして正しいものはどれか？', opts: ['ファッションが重要であること','服装の乱れは作業ミスや事故のもとになること','服装は個人の自由であること','高価な服装が必要であること'], ans: 1, exp: '「服装の乱れは心の乱れ」といわれ、服装の乱れは作業ミスや事故のもとになります。きちんとした服装は身も心も引き締め、災害から身を守ることにつながります。' }
+    ,
+
+      { q: '5Sの正しい順番として最も一般的なものはどれか？', opts: ['整頓・整理・清掃・清潔・しつけ','整理・整頓・清掃・清潔・しつけ','清掃・整理・整頓・清潔・しつけ','しつけ・整理・整頓・清掃・清潔'], ans: 1, exp: '5Sは「整理・整頓・清掃・清潔・しつけ（躾）」の順番です。それぞれの頭文字の「S」からとった言葉です。' },
+      { q: '「コンプライアンス」が組織の健全な事業活動に不可欠な理由はどれか？', opts: ['法令を守ることで社会からの信頼を得て持続可能な事業活動が実現するから','コンプライアンスは法律で義務付けられているから','コンプライアンスはコストを削減するから','コンプライアンスは売上を上げるから'], ans: 0, exp: 'コンプライアンス（法令遵守）は「組織が健全な事業活動を実現するうえで不可欠」です。法令・社会規範・企業倫理を守ることで社会からの信頼を得ることができます。' },
+      { q: '5Sの「清潔」と「清掃」の違いとして正しいものはどれか？', opts: ['清潔は掃除をすること、清掃は維持すること','清掃は掃除をすること、清潔は整理・整頓・清掃を維持すること','どちらも掃除をすること','どちらも同じ意味'], ans: 1, exp: '清掃（Seisou）は「常に掃除をして職場をきれいな状態に保つこと」、清潔（Seiketsu）は「整理・整頓・清掃を維持すること」です。清潔は清掃より広い概念です。' },
+      { q: '社会人として「公私混同をしない」ことが重要な理由はどれか？', opts: ['法律で禁止されているから','職場の雰囲気・規律を乱し組織全体に悪影響を与えるから','個人情報保護のため','コスト削減のため'], ans: 1, exp: '公私混同（私的な目的で職場の備品や時間を使うこと）は「職場の雰囲気や規律を乱すもとになります」。組織の一員としての自覚が大切です。' },
+      { q: '挨拶の意味として正しいものはどれか？', opts: ['形式的な礼儀','「心を開いて相手に近づいていく」という意味を持ち、良好なコミュニケーションの入り口となる','上下関係を示す行為','時間の無駄'], ans: 1, exp: '挨拶には「心を開いて相手に近づいていく」という意味があります。「挨拶は良好なコミュニケーションを形成するための入り口」です。' },
+      { q: '5Sに4Sから「しつけ（躾）」を加えた目的はどれか？', opts: ['単に5つにするため','4S（整理・整頓・清掃・清潔）を意識することなく自然体で実施できるまでに定着させるため','しつけが最も重要だから','コストを削減するため'], ans: 1, exp: '5Sに「しつけ（躾）」を加えたのは「4Sを特に意識することなく、自然体で実施・展開できるまでに定着させるため」です。ルールを守ることを習慣化します。' },
+      { q: '「きちんとした服装をする」マナーで危険作業時に特に重要なことはどれか？', opts: ['ファッション性の高い服装','危険を考慮した作業服・帽子・靴などを定め、決められた通りに着用する','高価な服装をする','自分の好みの服装をする'], ans: 1, exp: '危険が伴う作業では「その危険を考慮した服装（作業服・帽子・靴など）を定め、それを決められた通りに着用しなければなりません」。服装の乱れは事故の原因になります。' },
+      { q: '整理（Seiri）の実践として正しいものはどれか？', opts: ['全ての道具を使いやすい場所に置く','使わない古い工具・不要な書類を処分し職場から除去する','毎日掃除をする','ルールを守る習慣をつける'], ans: 1, exp: '整理とは「要るものと要らないものに分け、要らないものを捨てること」です。不要な物品を職場から除去することで、作業効率と安全性が向上します。' },
+      { q: '「時間を厳守する」マナーで「5分前行動」が推奨される理由はどれか？', opts: ['5分前が丁度良い時間だから','すぐに業務が開始できる準備を整え、一人の遅れが全体の損失につながらないようにするため','法律で定められているから','習慣だから'], ans: 1, exp: '「決められた時間の5分前には持ち場について、すぐに業務が開始できるようにしておく」ことで、一人の時間の遅れが全体の仕事の遅れ・損失につながることを防ぎます。' },
+      { q: '「言葉遣いに気をつける」マナーの根本として正しいものはどれか？', opts: ['敬語を完璧に覚えること','相手を尊重し大事にする気持ちを持つこと','マニュアル通りの言葉を使うこと','上司の指示通りに話すこと'], ans: 1, exp: '言葉遣いの根本は「相手を尊重し大事にする気持ち」です。「相手を尊敬し大事にする気持ちがあれば、言葉遣いは自然と望ましいものになってきます」とされています。' }
+    ]
+  },
+
+  {
+    id: 'u3_7', chapter: '第3章 より良い製品づくりのための心構えと行動', num: '3.7',
+    name: '安全衛生の活動', time: '5〜7分',
+    content: {
+      knowledge: `
+<div class="content-body">
+<h3>職場の安全衛生活動</h3>
+<ul class="check-list">
+  <li>工場内の安全の確保・作業環境の問題除去</li>
+  <li>通勤時の交通事故防止</li>
+  <li>定期的な健康診断・特殊作業従事者健康診断</li>
+  <li><strong>安全週間</strong>：一週間、日ごとに職場の安全点検項目を決めて全員参加で点検</li>
+</ul>
+
+<h3>具体的な安全活動</h3>
+<div class="table-box">
+<table class="tbl">
+  <tr><th>活動</th><th>内容</th></tr>
+  <tr><td><strong>ヒヤリ・ハット活動</strong></td><td>実際の災害にはならなかったが、危険な状態・行動だったことを5W1Hで記録・報告。職場で原因を共有し対策を考える</td></tr>
+  <tr><td><strong>KY活動（KYK）</strong></td><td>危険予知活動。作業開始前に危険な箇所・行動を予知・予測し、未然防止を図る</td></tr>
+  <tr><td><strong>KYT</strong></td><td>危険予知トレーニング。イラスト・写真を使い、危険箇所や行動を視覚的に見つけ出し対策を考える訓練</td></tr>
+  <tr><td><strong>指差呼称</strong></td><td>対象物を見て指差し「○○ヨシ！」と大きな声で確認。ヒューマンエラーによる事故防止に有効</td></tr>
+</table>
+</div>
+
+<h3>ハインリッヒの法則</h3>
+<div class="info-box">
+<strong>1：29：300の法則</strong><br>
+1件の重大な傷害（災害）の背後には、<br>
+29件の軽微な傷害があり、<br>
+その背景には<strong>300件の傷害のない事故（ヒヤリ・ハット）</strong>がある。
+</div>
+<p>→ ヒヤリ・ハットの段階で要因をなくしていくことが災害防止に有効。<span class="keyword">300運動</span>ともいう。</p>
+
+<div class="illustration">
+<svg width="220" height="160" viewBox="0 0 220 160">
+  <rect width="220" height="160" rx="8" fill="#f0f4f8"/>
+  <!-- pyramid -->
+  <polygon points="110,20 165,70 55,70" fill="#c0392b" opacity="0.85"/>
+  <polygon points="55,70 165,70 185,110 35,110" fill="#e67e22" opacity="0.85"/>
+  <polygon points="35,110 185,110 200,145 20,145" fill="#1a4f9e" opacity="0.85"/>
+  <!-- labels -->
+  <text x="110" y="52" text-anchor="middle" fill="white" font-size="11" font-weight="bold">重傷 1</text>
+  <text x="110" y="92" text-anchor="middle" fill="white" font-size="11" font-weight="bold">軽傷 29</text>
+  <text x="110" y="132" text-anchor="middle" fill="white" font-size="11" font-weight="bold">ヒヤリ・ハット 300</text>
+</svg>
+</div>
+
+<h3>KYKのサイクル（4ラウンド）</h3>
+<ol class="num-list">
+  <li>現状把握：どんな危険が潜んでいるか</li>
+  <li>本質追求：危険のポイントは何か</li>
+  <li>対策樹立：どう対処するか</li>
+  <li>目標設定：何をするか（行動目標の決定）</li>
+</ol>
+</div>`,
+      example: `
+<div class="content-body">
+<h3>🏭 製造業の実例：溶接工場の安全活動</h3>
+
+<div class="info-box">
+<strong>ヒヤリ・ハット報告の例</strong><br>
+「溶接面を外した際、飛んできたスパッタ（溶接の火花）が目に近づいた。保護メガネをかけていなかったため危なかった」<br>
+→ 5W1Hで記録：When（午後2時）、Where（B-2溶接台）、Who（田中）、What（スパッタが目に近づいた）、Why（保護メガネ未着用）、How（飛散してきた）<br>
+→ 対策：保護メガネの常時着用徹底、着用チェックリスト作成
+</div>
+
+<div class="info-box green">
+<strong>KY活動（朝礼時の例）</strong><br>
+「今日は天井クレーンを使用します。吊り荷の下に入らない。玉掛け作業者は合図を確認する。ヨシ！」<br>
+→ 作業開始前に危険を予知して対策を決める
+</div>
+
+<h3>ハインリッヒの法則の実践</h3>
+<p>月に300件のヒヤリ・ハットが発生している工場では、放置すれば29件の軽傷事故、そして1件の重大事故が起こりえます。ヒヤリ・ハットの段階で対策を打つことが最重要です。</p>
+</div>`
+    },
+    quiz: [
+      { q: 'ハインリッヒの法則（1：29：300）の「300」が表すものはどれか？', opts: ['重大な傷害件数','軽微な傷害件数','傷害のない事故（ヒヤリ・ハット）件数','安全点検の実施件数'], ans: 2, exp: 'ハインリッヒの法則では「1件の重大傷害の背後には29件の軽微な傷害があり、その背景に300件のヒヤリ・ハット（傷害のない事故）がある」とされています。' },
+      { q: 'ヒヤリ・ハットとはどのような経験か？', opts: ['実際に重大な傷害が発生した事故','実際の災害にはならなかったが危険な状態・行動であった経験','設備が故障した事態','品質不良が発生した場面'], ans: 1, exp: 'ヒヤリ・ハットとは「実際に災害にはならなかったとしても、危険な状態や行動などであった経験」のことです。' },
+      { q: 'KY活動（危険予知活動）のKYKが意味する語として正しいものはどれか？', opts: ['品質管理活動（Quality Control Katsudo）','危険予知活動（Kiken Yochi Katsudo）','改善活動（Kaizen Yochi Katsudo）','確認活動（Kakunin Yochi Katsudo）'], ans: 1, exp: 'KYKは「危険（Kiken）予知（Yochi）活動（Katsudo）」のローマ字表記の頭文字です。作業開始前に危険を予知・予測して未然防止を図ります。' },
+      { q: '指差呼称の目的として正しいものはどれか？', opts: ['作業スピードを上げる','ヒューマンエラーによる事故を防ぐ','生産数量を増やす','コストを下げる'], ans: 1, exp: '指差呼称は「対象物を見て指差し、大きな声で確認すること」で、ヒューマンエラーによる事故を防ぐのに役立ちます。' },
+      { q: 'ヒヤリ・ハットを報告する際に活用する記述形式として正しいものはどれか？', opts: ['PDCA','QCストーリー','5W1H','5S'], ans: 2, exp: 'ヒヤリ・ハットを経験したとき「その内容を5W1H（いつ・どこで・誰が・何を・なぜ・どのように）をもとに用紙に記入して報告する」とされています。' },
+      { q: 'KYT（危険予知トレーニング）の説明として正しいものはどれか？', opts: ['生産効率を向上させるための訓練','イラストや写真を使い危険箇所・行動を視覚的に見つけ対策を考える訓練','品質管理手法を学ぶ訓練','原価管理を学ぶ訓練'], ans: 1, exp: 'KYTは「イラストや写真にした作業現場の風景を用いて、危険な箇所や行動を視覚的に見つけ出し、その対策を考えるという訓練活動」です。' },
+      { q: 'ハインリッヒの法則を「300運動」ともいう理由として正しいものはどれか？', opts: ['300個の製品を作るから','300人のチームで活動するから','300件のヒヤリ・ハットをなくすことが重大事故防止に重要だから','月300時間の安全教育をするから'], ans: 2, exp: 'ハインリッヒの法則では1件の重大事故の背後に300件のヒヤリ・ハットがあるとされており、「300件のヒヤリ・ハット段階での対策が重要」として300運動とも呼ばれます。' },
+      { q: 'KY活動の4ラウンドの正しい順番はどれか？', opts: ['現状把握→本質追求→対策樹立→目標設定','目標設定→現状把握→本質追求→対策樹立','対策樹立→目標設定→現状把握→本質追求','本質追求→現状把握→対策樹立→目標設定'], ans: 0, exp: 'KY活動の4ラウンドは①現状把握→②本質追求→③対策樹立→④目標設定の順です。' },
+      { q: '安全衛生活動に含まれるものとして適切でないものはどれか？', opts: ['工場内の安全確保','定期的な健康診断','通勤時の交通事故防止','競合他社の製品分析'], ans: 3, exp: '労働安全衛生活動には「工場内の安全確保・作業環境改善・健康診断・交通事故防止」などが含まれます。競合他社の製品分析は安全衛生活動ではありません。' },
+      { q: '安全週間の説明として正しいものはどれか？', opts: ['品質改善を週次で実施する活動','一週間日ごとに職場の安全点検項目を決めて全員参加で点検する行事','一週間休業して安全設備を点検する期間','週に一度ヒヤリハット報告を義務付ける活動'], ans: 1, exp: '安全週間とは「一週間、日ごとに職場の安全点検の項目を決めて、全員参加で点検し、危険が予想される箇所に対策をしたり、安全に対する考えを教育したりする行事」です。' }
+    ,
+
+      { q: 'KY活動の「KY」が表すものはどれか？', opts: ['品質管理（Quality Control）','危険予知（Kiken Yochi）','改善活動（Kaizen Yochi）','確認作業（Kakunin Yochi）'], ans: 1, exp: 'KYは「危険（Kiken）予知（Yochi）」の頭文字です。KY活動（KYK）は作業開始前に危険な箇所・行動を予知して未然防止を図る安全活動です。' },
+      { q: 'ヒヤリ・ハット活動の主な効果として正しいものはどれか？', opts: ['生産数量を増やす','ヒヤリ・ハットの原因を職場で共有し対策を取ることで重大事故を未然防止する','コストを削減する','品質を向上させる'], ans: 1, exp: 'ヒヤリ・ハット活動では「経験を職場で共有し、その原因をなくす対策を考えること」で、重大事故につながる危険を未然に防ぐことができます（ハインリッヒの法則より）。' },
+      { q: '指差呼称で「大きな声で確認する」理由はどれか？', opts: ['周囲に知らせるため','声に出すことで意識が集中しヒューマンエラー（うっかりミス）を防ぐ効果があるから','規則で定められているから','時間の無駄にならないように'], ans: 1, exp: '指差呼称で「具体的に呼称することが重要でヒューマンエラーによる事故を防ぐのに役立ちます」とされています。視覚・聴覚・動作の複合確認がエラーを防ぎます。' },
+      { q: 'ハインリッヒの法則から学べる教訓として正しいものはどれか？', opts: ['重大事故が起きてから対策を取ればよい','ヒヤリ・ハットの段階で要因をなくすことが重大事故の防止に最も有効','軽傷事故を防げば重大事故はなくなる','事故件数が少なければ安全である'], ans: 1, exp: 'ハインリッヒの法則から「日頃現場で起きるヒヤリ・ハットの段階で、その要因をなくしていくことは災害防止に有効」という教訓が得られます。これが300運動の根拠です。' },
+      { q: '安全衛生活動は「行事のときだけやればよい」のかどうか？', opts: ['はい、安全週間など特定行事の時だけでよい','いいえ、安全は常日頃から確保することが重要','月1回の点検だけでよい','年1回の健康診断だけでよい'], ans: 1, exp: '「もちろん行事のときだけやればよいというものではなく、安全は常日頃から確保することが重要」とされています。日常的な安全活動が本質です。' },
+      { q: '「緑十字マーク」と「安全第一」の関係として正しいものはどれか？', opts: ['緑十字は環境保全の象徴','緑十字マークと安全第一はセットで用いられる安全運動のシンボルマーク','緑十字は品質管理の象徴','緑十字は緊急時のシンボル'], ans: 1, exp: '「工場や建設現場でよく見かける緑十字の旗やポスターは安全運動のシンボルマークで、緑十字マークと安全第一はセットで用いられています」。' },
+      { q: 'KYT（危険予知トレーニング）とKYK（危険予知活動）の関係として正しいものはどれか？', opts: ['全く別の活動','KYTはKYKを適切に実施するための教育訓練','KYKはKYTの一部','どちらも同じ活動'], ans: 1, exp: 'KYT（危険予知トレーニング）は「KYK（危険予知活動）を適切に実施するための安全管理上の教育訓練」です。イラスト・写真を使って危険感受性を高めます。' },
+      { q: '「ゼロ災害（無災害）」を達成しようという活動で活用される手法として適切でないものはどれか？', opts: ['ヒヤリ・ハット活動','KY活動','指差呼称','QCストーリー（問題解決型）'], ans: 3, exp: 'ゼロ災害達成のためには「ヒヤリ・ハット活動・KY活動・指差呼称」などが活用されます。QCストーリーは品質改善の手順で、安全活動の主要手法ではありません。' },
+      { q: 'KY活動の4ラウンドのうち「本質追求」で行うことはどれか？', opts: ['危険な箇所・行動を洗い出す','危険のポイント（最も重要な危険）を絞り込む','危険への対処方法を決める','行動目標を設定する'], ans: 1, exp: 'KY活動4ラウンドの②「本質追求」では「その作業での危険のポイント（最も重要な危険）は何かを絞り込む」ことを行います。' },
+      { q: '労働安全衛生活動として実施される「特殊作業従事者健康診断」の目的はどれか？', opts: ['一般的な健康状態の確認','有害業務に従事する作業者の職業性疾患を早期発見・予防するため','生産効率を上げるため','コストを削減するため'], ans: 1, exp: '特殊作業従事者健康診断は「有害な業務（粉じん・有機溶剤・放射線など）に従事する作業者の職業性疾患を早期発見し予防するため」に実施されます。一般健診とは目的が異なります。' }
+    ]
+  },
+
+  {
+    id: 'u4_terms', chapter: '第4章 用語の解説', num: '4章',
+    name: '重要用語まとめ・総復習', time: '10〜12分',
+    content: {
+      knowledge: `
+<div class="content-body">
+<h3>QC検定4級 重要用語一覧</h3>
+<div class="table-box">
+<table class="tbl">
+  <tr><th>用語</th><th>定義・説明</th></tr>
+  <tr><td><strong>品質</strong></td><td>明示された又は暗黙のニーズを満たす程度</td></tr>
+  <tr><td><strong>品質管理</strong></td><td>顧客・社会のニーズを満たす品質を効果的かつ効率的に達成する活動</td></tr>
+  <tr><td><strong>ばらつき</strong></td><td>観測値・測定結果の大きさがそろっていないこと、又は不ぞろいの程度</td></tr>
+  <tr><td><strong>不適合</strong></td><td>要求事項を満たしていないこと</td></tr>
+  <tr><td><strong>不適合品</strong></td><td>一つ以上の不適合があるアイテム</td></tr>
+  <tr><td><strong>標準化</strong></td><td>共通に繰り返して使用するための取決めを定めて活用する活動</td></tr>
+  <tr><td><strong>改善</strong></td><td>製品・サービス・プロセス・システムについて目標を現状より高い水準に設定して問題解決または課題達成を繰り返す活動</td></tr>
+  <tr><td><strong>プロセス</strong></td><td>インプットをアウトプットに変換する、相互に関連する一連の活動</td></tr>
+  <tr><td><strong>苦情</strong></td><td>顧客が製品・サービス又は組織の活動が自分のニーズに一致していないことに対してもつ不満を、供給者に表明したもの</td></tr>
+  <tr><td><strong>母集団</strong></td><td>考察の対象となる特性をもつ全てのものの集団</td></tr>
+  <tr><td><strong>サンプル</strong></td><td>母集団の情報を得るために母集団から取られた一つ以上のサンプリング単位</td></tr>
+  <tr><td><strong>計量値</strong></td><td>連続量として測られるデータ（長さ・重さ・温度など）</td></tr>
+  <tr><td><strong>計数値</strong></td><td>個数で数えられるデータ（不適合品数・故障回数など）</td></tr>
+  <tr><td><strong>代用特性</strong></td><td>品質特性を直接測定困難な場合に同等・近似の評価として用いる他の品質特性</td></tr>
+  <tr><td><strong>管理項目</strong></td><td>目標の達成を管理するために評価尺度として選定した項目</td></tr>
+  <tr><td><strong>点検項目</strong></td><td>管理項目のうち原因をチェックする項目</td></tr>
+  <tr><td><strong>VOC</strong></td><td>Voice of Customer（お客様の声）。品質・サービスに関するお客様の生の声</td></tr>
+  <tr><td><strong>QCサークル</strong></td><td>第一線の職場で働く人々が自分たちの業務の品質維持向上・改善を継続的に行う小グループ</td></tr>
+  <tr><td><strong>ロット</strong></td><td>等しい条件下で生産され又は生産されたと思われる品物の集まり</td></tr>
+  <tr><td><strong>検査</strong></td><td>製品・サービスの特性値に対して測定・試験を行い、規定要求事項に適合しているかどうかを判定する行為</td></tr>
+</table>
+</div>
+
+<div class="info-box green">
+<strong>📌 試験対策：よく問われる定義の区別</strong><br>
+・問題 vs 課題（既存目標との差 vs 新しい目標との差）<br>
+・計量値 vs 計数値（連続量 vs 個数）<br>
+・適合品 vs 合格（個品 vs ロット）<br>
+・管理項目 vs 点検項目（結果系 vs 要因系）<br>
+・PDCA vs SDCA（計画して実施 vs 標準に基づいて実施）
+</div>
+</div>`,
+      example: `
+<div class="content-body">
+<h3>🏭 総復習：QC検定4級 重要概念の関連図</h3>
+
+<div class="info-box">
+<strong>品質管理の全体像</strong><br>
+①お客様のニーズ把握（VOC収集）<br>
+↓<br>
+②ねらいの品質の設定（マーケットイン）<br>
+↓<br>
+③品質を工程で作り込む（4M管理・標準化）<br>
+↓<br>
+④PDCAで改善し続ける（QCストーリー）<br>
+↓<br>
+⑤検査で確認→お客様へ提供（CS向上）
+</div>
+
+<div class="info-box green">
+<strong>よく問われる数字</strong><br>
+・QCサークル活動実施国：80か国以上<br>
+・ハインリッヒの法則：1：29：300<br>
+・平均 = データの合計 ÷ データ数<br>
+・範囲R = 最大値 - 最小値<br>
+・5W1H = What・When・Who・Where・Why・How<br>
+・4M = Man・Machine・Material・Method
+</div>
+
+<h3>章別まとめ</h3>
+<div class="table-box">
+<table class="tbl">
+  <tr><th>章</th><th>主な内容</th></tr>
+  <tr><td>第1章</td><td>品質・品質管理の概念、PDCA/SDCA、マーケットイン、QCストーリー、標準化、検査</td></tr>
+  <tr><td>第2章</td><td>プロセス・4M、データの種類、母集団・サンプル、QC七つ道具</td></tr>
+  <tr><td>第3章</td><td>ほうれんそう、5W1H、三現主義・5ゲン主義、マナー、5S、安全衛生・ハインリッヒの法則</td></tr>
+</table>
+</div>
+</div>`
+    },
+    quiz: [
+      { q: 'ばらつきの定義として正しいものはどれか？', opts: ['製品の平均値','観測値・測定結果の大きさがそろっていないこと、又は不ぞろいの程度','品質目標と実績の差','サンプルサイズの大小'], ans: 1, exp: 'ばらつきとは「観測値・測定結果の大きさがそろっていないこと、又は不ぞろいの程度」です。' },
+      { q: '「代用特性」の説明として正しいものはどれか？', opts: ['品質特性の中で最も重要な特性','品質特性を直接測定困難な場合に同等・近似の評価として用いる他の品質特性','規格値を表す特性','管理限界を決めるための特性'], ans: 1, exp: '代用特性とは「要求される品質特性を直接測定することが困難な場合、同等又は近似の評価として用いる他の品質特性」です。' },
+      { q: 'ロットの説明として正しいものはどれか？', opts: ['一つの製品の単位','等しい条件下で生産され又は生産されたと思われる品物の集まり','1日の生産数量','検査で合格した製品の数'], ans: 1, exp: 'ロットとは「等しい条件下で生産され、又は生産されたと思われる品物の集まり」です。抜取検査の対象単位として使われます。' },
+      { q: 'QCストーリーのステップ「歯止め」に対応するものはどれか？', opts: ['テーマ選定','要因解析','標準化と管理の定着','効果の確認'], ans: 2, exp: '「歯止め」は「標準化と管理の定着」ステップのことで、改善効果を定着させるために標準に組み込むことです。元に戻らないようにする意味があります。' },
+      { q: '結果系管理項目と要因系管理項目の違いとして正しいものはどれか？', opts: ['結果系は原因をチェック、要因系は結果をチェック','結果系は結果をチェック、要因系は原因をチェック','両者に違いはない','どちらも品質特性の値を示す'], ans: 1, exp: '管理項目は「結果をチェックする（結果系・管理点）」と「原因をチェックする（要因系・点検項目）」に分かれます。' },
+      { q: 'マーケットインとプロダクトアウトの正しい組み合わせはどれか？', opts: ['マーケットイン＝作ったものを売る、プロダクトアウト＝ニーズに合わせた製品を作る','マーケットイン＝顧客ニーズに合わせた製品を提供、プロダクトアウト＝作ったものを売る','両者は同じ意味である','マーケットインは日本語、プロダクトアウトは英語の同義語'], ans: 1, exp: 'マーケットインは「顧客・社会のニーズを把握して満たす製品を提供」（お客様本位）、プロダクトアウトは「作ったものを売りさばく」（売り手本位）です。' },
+      { q: '計量値と計数値の区別として正しいものはどれか？', opts: ['計量値は個数で数えるデータ、計数値は連続量で測るデータ','計量値は連続量として測られるデータ、計数値は個数で数えられるデータ','計量値は計算で求めるデータ、計数値は測定器で測るデータ','両者は同じ種類のデータ'], ans: 1, exp: '計量値は「連続量として測られるデータ（長さ・重さ・温度など）」、計数値は「1個、2個と個数で数えられるデータ（不適合品数・故障回数など）」です。' },
+      { q: '検査の説明として正しいものはどれか？', opts: ['単にデータをとる行為','規定要求事項への適合性を測定・試験に加えて判定する行為','製品を出荷すること','原材料を購入すること'], ans: 1, exp: '検査とは「製品・サービスの特性値に対して測定・試験を行い、規定要求事項に適合しているかどうかを判定する行為」です。単なる測定・試験と異なり「判定」が含まれます。' },
+      { q: '苦情の定義として正しいものはどれか？', opts: ['製品の品質が目標を達成すること','顧客がニーズに一致していないことに対する不満を供給者に表明したもの','原材料の品質が低いこと','従業員の意見'],  ans: 1, exp: '苦情とは「顧客及びその他の利害関係者が、製品・サービス又は組織の活動が自分のニーズに一致していないことに対する不満を供給者に表明したもの」です。' },
+      { q: '5ゲン主義の「5つのゲン」として正しいものはどれか？', opts: ['品質・コスト・納期・安全・環境','現場・現物・現実・原理・原則','計画・実施・確認・処置・標準','整理・整頓・清掃・清潔・しつけ'], ans: 1, exp: '5ゲン主義の5つのゲンは「現場・現物・現実（三現主義）＋原理・原則」の5つです。' }
+    ,
+
+      { q: 'ブレーンストーミングの4つのルールとして正しいものはどれか？', opts: ['批判厳禁・自由奔放・多数歓迎・便乗結合','沈黙厳禁・自由発言・少数精鋭・批判歓迎','全員発言・順番通り・批判可・少数意見無視','発言制限・数値のみ・上司優先・否定可'], ans: 0, exp: 'ブレーンストーミングの4つのルールは「批判厳禁・自由奔放（奔放なアイデアを歓迎）・多数歓迎（量を求める）・便乗結合（他のアイデアに便乗）」です。' },
+      { q: '「代用特性」を使用する際の注意点として正しいものはどれか？', opts: ['代用特性は必ず正確に目的の特性を反映する','要求される品質特性と代用特性との関係を十分に確認する必要がある','代用特性は使わない方がよい','代用特性は計量値のみ'], ans: 1, exp: '代用特性は「要求される品質特性を直接測定しているわけではないため、要求される品質特性と代用特性との関係を十分に確認することが必要」です。' },
+      { q: '「突き止められる原因」の別名として正しいものはどれか？', opts: ['偶然原因・不可避原因','見逃せない原因・わけのある原因・可避原因','ランダム原因','共通原因'], ans: 1, exp: '突き止められる原因は「見逃せない原因」「わけのある原因」「可避原因」ともいいます。これが工程に存在すると管理図で点が管理限界外に出たりくせが現れます。' },
+      { q: '偶然原因と突き止められる原因の違いとして正しいものはどれか？', opts: ['全く同じもの','偶然原因は取り除くことが困難・意味がない原因、突き止められる原因は取り除けるまたは取り除かなければならない原因','偶然原因の方が影響が大きい','突き止められる原因は品質に影響しない'], ans: 1, exp: '偶然原因は「取り除くことが困難・意味のない原因」、突き止められる原因は「取り除くことができる・または取り除かなければならない原因」という根本的な違いがあります。' },
+      { q: '「異常値（外れ値）」の定義として正しいものはどれか？', opts: ['平均値より大きな値','観測値の集合のうち異なった母集団からのもの又は計測の過ちの結果である可能性を示す程度に他と著しくかけ離れた観測値','測定範囲を超えた値','規格外の値'], ans: 1, exp: '異常値（外れ値）とは「観測値の集合のうち、異なった母集団からのもの又は計測の過ちの結果である可能性を示す程度に、他と著しくかけ離れた観測値」です。' },
+      { q: 'マーケットインとプロダクトアウトを正しく組み合わせた説明はどれか？', opts: ['マーケットイン＝作ったものを売る','プロダクトアウト＝顧客ニーズに合わせる','マーケットイン＝お客様本位、プロダクトアウト＝作り手本位','両者は同義語'], ans: 2, exp: 'マーケットイン（顧客・社会のニーズを満たす製品を提供することを優先）とプロダクトアウト（作ったものを売りさばく）は対となる概念です。' },
+      { q: 'QCサークルの活動が「自己啓発・相互啓発」を重視する理由はどれか？', opts: ['コスト削減のため','メンバーが互いに学び合い能力を高め合うことで個人・組織双方が成長するため','上司に褒めてもらうため','規則で定められているから'], ans: 1, exp: 'QCサークルでは「QCの考え方・手法を活用し創造性を発揮し自己啓発・相互啓発を図る」ことが重要とされています。個人の成長と組織の発展を同時に目指します。' },
+      { q: '「有限母集団」と「無限母集団」の違いとして正しいものはどれか？', opts: ['全く同じもの','有限母集団は含まれるサンプル数が限定、無限母集団は製造を続ける限り無限にサンプルが得られる','有限母集団の方が大きい','無限母集団は存在しない'], ans: 1, exp: '有限母集団は「含まれるサンプル数が有限で限定される（例：検査ロット）」、無限母集団は「製造を中止しない限り無限のサンプルが得られる（例：製造工程）」です。' },
+      { q: 'JIS規格（日本産業規格）の制定根拠として正しいものはどれか？', opts: ['品質管理法','産業標準化法（旧：工業標準化法）','製造物責任法（PL法）','消費者保護法'], ans: 1, exp: 'JIS（日本産業規格）は「産業標準化法（旧：工業標準化法）に基づいて制定される日本の国家規格」です。2019年7月に工業標準化法から産業標準化法に改正されました。' },
+      { q: 'QC検定4級で求められる知識・能力のレベルとして正しいものはどれか？', opts: ['品質管理の高度な統計手法を使いこなせるレベル','社会人として最低限知っておいてほしい品質管理の基本用語・概念を理解しているレベル','品質管理システムを設計・運用できるレベル','QC七つ道具を全て高度に活用できるレベル'], ans: 1, exp: 'QC検定4級は「社会人として最低限知っておいてほしい仕事の進め方や品質管理に関する用語の知識は有している」レベルです。品質管理の基本的な知識・用語の理解が求められます。' }
+    ]
+  }
+];
+
+// ===================================================
+// PRACTICE DATA  (CBT過去問形式 各章10問)
+// ===================================================
+const PRACTICE_SETS = [
+  {
+    id: 'p1',
+    chapter: '第1章 品質管理とは',
+    label: '第1章',
+    color: '#1a4f9e',
+    sections: [
+      {
+        id: 'ps1_1',
+        sectionTitle: '【品質の定義と標準化】',
+        passage: `次の文章は「QC検定4級の手引き」を勉強中のＡさんとＢ先生との会話である．\n\nＡさん：品質とは何ですか？なんとなくわかりますが，正確に理解できていません．\n\nＢ先生：品質とは，「製品やサービスが使用目的を満たしている程度」つまり<span class="ul-part">（Ａ）使用目的への適合性</span>のことだよ．さらに広い意味では<span class="ul-part">（Ｂ）お客様に満足いただけた程度</span>ともいえるね．\n\nＡさん：では，品質を考えるとき，まず何を明確にすればよいですか？\n\nＢ先生：<span class="ul-part">（Ｃ）お客様は誰か</span>を出発点にするんだ．お客様の要求・期待が達成されたかどうかが品質の評価になるよ．\n\nＡさん：品質には「明示されたニーズ」と「暗黙のニーズ」があると読みました．\n\nＢ先生：そのとおり．カタログや仕様書に書かれた要求が明示されたニーズ，<span class="ul-part">（Ｄ）当然確保されると期待されること（安全性など）</span>が暗黙のニーズだよ．`,
+        questions: [
+          {
+            num: '問1',
+            text: '下線部（Ａ）の「使用目的への適合性」を英語で表した場合，最も適切なものをひとつ選べ．',
+            opts: ['Customer Satisfaction', 'Quality Control', 'fitness for use', 'Voice of Customer'],
+            ans: 2,
+            exp: '使用目的への適合性は英語で「fitness for use」といいます。品質の基本定義を表す重要な用語です。'
+          },
+          {
+            num: '問2',
+            text: '下線部（Ｂ）の「お客様に満足いただけた程度」をアルファベットの略語で何と呼ぶか，最も適切なものをひとつ選べ．',
+            opts: ['QC', 'CS', 'VOC', 'ISO'],
+            ans: 1,
+            exp: 'お客様に満足いただけた程度は「CS（Customer Satisfaction：お客様満足）」と呼びます。品質の広義の定義と結びついています。'
+          },
+          {
+            num: '問3',
+            text: '下線部（Ｃ）として「お客様は誰か」が出発点とされる理由として，最も適切なものをひとつ選べ．',
+            opts: ['製造コストを最小化するため', '競合他社に勝つため', 'お客様の要求・期待を正確に把握し，品質の評価基準を定めるため', '工場の生産効率を上げるため'],
+            ans: 2,
+            exp: '品質の評価はお客様が行うものです。まず「お客様は誰か」を明確にし，そのお客様の要求・期待を把握することが品質管理の出発点になります。'
+          },
+          {
+            num: '問4',
+            text: '下線部（Ｄ）「暗黙のニーズ」として最も適切な例はどれか，ひとつ選べ．',
+            opts: ['カタログに記載された製品の重量', '仕様書に書かれた製品の色', '食品に使用不可の添加物が入っていないこと（安全性）', 'お客様が明示的に要求した納期'],
+            ans: 2,
+            exp: '暗黙のニーズとは明示されていなくても当然確保されると期待されるものです。食品の安全性（有害物質が含まれないこと）は典型的な暗黙のニーズです。'
+          }
+        ]
+      },
+      {
+        id: 'ps1_2',
+        sectionTitle: '【品質管理活動とPDCA】',
+        passage: `次の文章を読み，設問に答えよ．\n\n品質管理は「<span class="ul-part">（Ａ）マーケットイン</span>」の考え方を基本とする．これは，<span class="ul-part">（Ｂ）お客様本位の発想</span>で製品・サービスを提供することを意味する．\n\n管理活動の基本サイクルとして，計画（Plan）→実施（Do）→確認（Check）→処置（Act）の<span class="ul-part">（Ｃ）PDCAサイクル</span>があり，これを継続的に回すことで改善が進む．\n\n特に現状の標準を維持しながら管理する場合には，標準設定（Standardize）→実施（Do）→確認（Check）→処置（Act）の<span class="ul-part">（Ｄ）SDCAサイクル</span>も用いられる．\n\nまた，品質（Q），コスト（C），量・納期（D）は管理の三要素として重要であり，これに安全（S），モラール（M），環境（E）を加えた<span class="ul-part">（Ｅ）QCD＋PSMEの考え方</span>で職場全体を管理することが求められる．`,
+        questions: [
+          {
+            num: '問5',
+            text: '下線部（Ａ）「マーケットイン」の説明として，最も適切なものをひとつ選べ．',
+            opts: ['作ったものを売りさばくこと（作り手本位）', 'お客様のニーズを満たす製品・サービスを提供することを優先すること（お客様本位）', '市場に新製品を投入すること', '競合他社に先駆けて販売すること'],
+            ans: 1,
+            exp: 'マーケットインとは「お客様・市場のニーズを満たす製品・サービスを提供することを優先する」考え方です。これに対し「プロダクトアウト」は作り手本位（作ったものを売りさばく）の考え方です。'
+          },
+          {
+            num: '問6',
+            text: '下線部（Ｃ）PDCAサイクルの「Ｃ（確認）」にあたる活動として，最も適切なものをひとつ選べ．',
+            opts: ['目標と計画を設定すること', '計画にしたがって実施すること', '結果が計画通りかどうかを確認・評価すること', '問題に対処し次の計画につなげること'],
+            ans: 2,
+            exp: 'PDCAの「C（Check：確認）」は，実施した結果が計画通りかどうかを確認・評価するステップです。Plan（計画）→Do（実施）→Check（確認）→Act（処置）の順に回します。'
+          },
+          {
+            num: '問7',
+            text: '下線部（Ｄ）「SDCAサイクル」のSにあたる語句として，最も適切なものをひとつ選べ．',
+            opts: ['Sales（販売）', 'Safety（安全）', 'Standardize（標準設定）', 'System（システム）'],
+            ans: 2,
+            exp: 'SDCAサイクルの「S」はStandardize（標準設定）です。現状の水準を維持・管理するために，まず標準を設定してから実施・確認・処置を行います。'
+          },
+          {
+            num: '問8',
+            text: '下線部（Ｅ）「QCD＋PSME」において，「P」が意味するものとして，最も適切なものをひとつ選べ．',
+            opts: ['Price（価格）', 'Process（工程）', 'Productivity（生産性）', 'People（人材）'],
+            ans: 2,
+            exp: 'QCD＋PSMEのPはProductivity（生産性）またはP（人，安全，士気など）をさす場合もありますが，4級テキストではP＝生産性（Productivity）が代表的な解釈です。品質（Q），コスト（C），量・納期（D）に加え，生産性（P），安全（S），モラール（M），環境（E）で職場を管理します。'
+          },
+          {
+            num: '問9',
+            text: '品質管理の考え方「後工程はお客様」が意味することとして，最も適切なものをひとつ選べ．',
+            opts: ['後工程の人は上司と同じ扱いをするべきだ', '後工程に不良品や不確かな情報を流さない', '後工程での検査を重視する', '最終顧客だけを意識すれば良い'],
+            ans: 1,
+            exp: '「後工程はお客様」とは，自分の仕事を受け取る次の工程・部門もお客様と考え，不良品や不確かな情報を渡さないという考え方です。社内の各部門間にも品質意識を徹底させるための重要な考え方です。'
+          },
+          {
+            num: '問10',
+            text: '品質管理で「重点指向」の考え方として最も適切なものをひとつ選べ．',
+            opts: ['すべての問題を同等に扱う', '問題の全てを一度に解決する', '重要度の高い少数の問題に絞って取り組む', '軽微な問題から順に解決する'],
+            ans: 2,
+            exp: '重点指向とは「重要度の高い少数の問題に絞って取り組む」考え方です。パレート図を使い全体の問題のうち影響の大きいものを特定して，限られた資源を集中させることが効果的です。'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'p2',
+    chapter: '第2章 品質管理活動に関連する基本知識',
+    label: '第2章',
+    color: '#1a7a6e',
+    sections: [
+      {
+        id: 'ps2_1',
+        sectionTitle: '【工程・データ・QC七つ道具】',
+        passage: `次の文章を読み，設問に答えよ．\n\nものづくりにおける一連の活動を<span class="ul-part">（Ａ）工程（プロセス）</span>という．良い製品を安定して製造するためには，<span class="ul-part">（Ｂ）工程の管理</span>が重要である．\n\n工程の状態を把握するためにはデータが必要である．データには，長さ・重さ・温度のように連続した量で測られる<span class="ul-part">（Ｃ）計量値</span>と，不適合品の数・傷の個数のように個数で数えられる<span class="ul-part">（Ｄ）計数値</span>がある．\n\nデータを分析する手法としてQC七つ道具がある．中でも，問題の原因を魚の骨のような図で整理する<span class="ul-part">（Ｅ）特性要因図</span>は，問題の根本原因を見つけるのに有効な手法である．`,
+        questions: [
+          {
+            num: '問1',
+            text: '下線部（Ｃ）「計量値」の例として，最も適切なものをひとつ選べ．',
+            opts: ['製品の不適合品数', '1時間あたりの故障回数', '製品の長さ（mm）', '検査で発見された傷の個数'],
+            ans: 2,
+            exp: '計量値とは「連続した量として測られるデータ」です。長さ（mm）・重さ（g）・温度（℃）などが代表例です。不適合品数・故障回数・傷の個数は個数で数えられる「計数値」です。'
+          },
+          {
+            num: '問2',
+            text: '下線部（Ｄ）「計数値」の例として，最も適切なものをひとつ選べ．',
+            opts: ['製品の重さ（g）', '材料の温度（℃）', 'ロット内の不適合品の数', '棒材の直径（mm）'],
+            ans: 2,
+            exp: '計数値とは「1個，2個と個数で数えられるデータ」です。ロット内の不適合品数・故障件数・苦情件数などが代表例です。重さ・温度・直径は「計量値」です。'
+          },
+          {
+            num: '問3',
+            text: '下線部（Ｅ）「特性要因図」の別称として，最も適切なものをひとつ選べ．',
+            opts: ['パレート図', '魚の骨図（フィッシュボーン図）', '管理図', 'ヒストグラム'],
+            ans: 1,
+            exp: '特性要因図は，問題の特性（結果）とその原因の関係を魚の骨のような形で整理する図です。見た目から「魚の骨図（フィッシュボーン図）」や考案者の名前から「石川図」とも呼ばれます。'
+          },
+          {
+            num: '問4',
+            text: '次のQC七つ道具のうち，「出現頻度の大きさ順に項目を並べ，累積和も示した図」はどれか，最も適切なものをひとつ選べ．',
+            opts: ['散布図', 'チェックシート', 'パレート図', '層別'],
+            ans: 2,
+            exp: 'パレート図は，項目別に層別して出現頻度（件数・金額など）の大きさ順に並べるとともに累積和を示したグラフです。重要問題を特定する「重点指向」に活用します。'
+          }
+        ]
+      },
+      {
+        id: 'ps2_2',
+        sectionTitle: '【データ分析と事実に基づく判断】',
+        passage: `次の文章を読み，設問に答えよ．\n\n品質管理では，<span class="ul-part">（Ａ）事実とデータに基づく判断</span>を重視する．勘や経験だけに頼らず，客観的なデータを収集・分析し，問題の原因を特定して対策を打つことが重要である．\n\nデータには必ずばらつきがあり，このばらつきの原因には<span class="ul-part">（Ｂ）偶然原因</span>と<span class="ul-part">（Ｃ）突き止められる原因（異常原因）</span>の2種類がある．偶然原因は取り除くことが困難であるのに対し，突き止められる原因は<span class="ul-part">（Ｄ）取り除くことができる（または取り除かなければならない）</span>ものである．\n\n工程の安定状態を監視するQC七つ道具のひとつが<span class="ul-part">（Ｅ）管理図</span>である．`,
+        questions: [
+          {
+            num: '問5',
+            text: '下線部（Ｂ）「偶然原因」の説明として，最も適切なものをひとつ選べ．',
+            opts: ['特定できる原因であり，取り除かなければならない', '原因が特定できず，取り除くことが困難または意味のない原因', '設備の故障によって起きる原因', '作業者のミスによって起きる原因'],
+            ans: 1,
+            exp: '偶然原因とは「原因を特定することが困難で，取り除くことが難しいまたは取り除いても意味のない原因」です。これによるばらつきは工程の中に自然に存在します。'
+          },
+          {
+            num: '問6',
+            text: '下線部（Ｃ）「突き止められる原因」の別称として，正しいものを全てあげているものはどれか，最も適切なものをひとつ選べ．',
+            opts: ['偶然原因・ランダム原因', '見逃せない原因・わけのある原因・可避原因', '共通原因・チャンス原因', 'ランダム原因・共通原因'],
+            ans: 1,
+            exp: '突き止められる原因は「見逃せない原因」「わけのある原因」「可避原因」とも呼ばれます。これが工程に存在すると管理図上で打点が管理限界外に出たり，くせが現れます。'
+          },
+          {
+            num: '問7',
+            text: '下線部（Ｅ）「管理図」の用途として，最も適切なものをひとつ選べ．',
+            opts: ['製品の重さの分布形状を確認するために用いる', '原因と結果の関係を整理するために用いる', '工程からデータを取り，打点が管理限界線から外れていないか工程の安定状態を監視するために用いる', '問題の重要度を順位付けするために用いる'],
+            ans: 2,
+            exp: '管理図は工程からデータを時系列で取り，打点が管理限界線（UCL・LCL）から外れていないか，かたよりがないかを見て工程の安定状態を監視するためのQC七つ道具の一つです。'
+          },
+          {
+            num: '問8',
+            text: '「層別」の説明として，最も適切なものをひとつ選べ．',
+            opts: ['データの分布をグラフで示す手法', 'データを機械・材料・作業者などいくつかのグループに分けて分析する手法', '2つのデータ間の関係を散布図で示す手法', '観測値を時間順に折れ線グラフで示す手法'],
+            ans: 1,
+            exp: '層別とは，データを機械の種類・材料のロット・作業者・時間帯など，何らかの要因でいくつかのグループに分けて比較・分析する手法です。問題の原因を絞り込む際に有効です。'
+          },
+          {
+            num: '問9',
+            text: 'QC七つ道具に含まれないものとして，最も適切なものをひとつ選べ．',
+            opts: ['ヒストグラム', 'パレート図', 'マトリックス図', '散布図'],
+            ans: 2,
+            exp: 'QC七つ道具は「パレート図・特性要因図・グラフ・ヒストグラム・散布図・管理図・チェックシート（層別）」の7つです。マトリックス図は「新QC七つ道具」に含まれます。'
+          },
+          {
+            num: '問10',
+            text: '「ヒストグラム」の説明として，最も適切なものをひとつ選べ．',
+            opts: ['2つのデータの相関関係を点で表したグラフ', '計量特性の度数分布を棒グラフ形式で表したもの', '工程の異常を検出するために管理限界線を設けたグラフ', '問題の原因を魚骨状に整理した図'],
+            ans: 1,
+            exp: 'ヒストグラムは計量値データの度数分布のグラフ表示です。測定値の存在する範囲をいくつかの区間に分け，各区間の度数（頻度）を長方形の面積で表します。データのばらつきの状態を把握するのに使います。'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'p3',
+    chapter: '第3章 より良い製品づくりのための心構えと行動',
+    label: '第3章',
+    color: '#0d2b5e',
+    sections: [
+      {
+        id: 'ps3_1',
+        sectionTitle: '【報告・連絡・相談とコミュニケーション】',
+        passage: `次の文章を読み，設問に答えよ．\n\n職場での円滑な活動のためには<span class="ul-part">（Ａ）報告・連絡・相談（ほうれんそう）</span>が重要である．指示を受けた仕事が完了したとき，長期にわたる仕事の途中経過，予期しない事態が生じたときなどに，<span class="ul-part">（Ｂ）上司への報告</span>を行う必要がある．\n\nまた，問題解決の際は<span class="ul-part">（Ｃ）5W1H</span>（Who・What・When・Where・Why・How）を明確にすることで，情報を正確に伝えることができる．\n\n現場の問題を正確につかむためには，<span class="ul-part">（Ｄ）三現主義（現場・現物・現実）</span>に基づき実際に現場に行き，現物を確認し，現実を直視することが大切である．`,
+        questions: [
+          {
+            num: '問1',
+            text: '下線部（Ａ）「ほうれんそう」の「そう」にあたる活動として，最も適切なものをひとつ選べ．',
+            opts: ['総まとめ', '相談', '操作', '創造'],
+            ans: 1,
+            exp: 'ほうれんそうは「報告・連絡・相談」のことです。「そう」は「相談」で，問題が起きたとき・判断に迷うとき・仕事が行き詰まったときに上司や先輩に相談することです。'
+          },
+          {
+            num: '問2',
+            text: '下線部（Ｂ）「上司への報告」が特に必要なタイミングとして，最も不適切なものをひとつ選べ．',
+            opts: ['指示を受けた仕事が完了したとき', '長期にわたる仕事の途中経過', '予期しない事態が生じたとき', '毎日決まった定型業務を予定通り実施したとき'],
+            ans: 3,
+            exp: '報告が特に必要なのは「仕事完了時・途中経過・予期しない事態が生じたとき」などです。毎日の定型業務を予定通りこなすだけの場合は，都度の報告より定期報告で足りる場合が多く，不適切な例にあたります。'
+          },
+          {
+            num: '問3',
+            text: '下線部（Ｃ）「5W1H」のうち「Why」を問題解決に活用した場合の説明として，最も適切なものをひとつ選べ．',
+            opts: ['問題が発生した場所を特定するために使う', '問題の原因・理由を深掘りするために使う', '問題を解決する担当者を決めるために使う', '問題の発生日時を特定するために使う'],
+            ans: 1,
+            exp: '5W1HのWhy（なぜ）は「なぜその問題が起きたのか，その原因・理由」を問う視点です。「なぜなぜ分析」のように繰り返し問いかけることで根本原因にたどり着けます。'
+          },
+          {
+            num: '問4',
+            text: '下線部（Ｄ）「三現主義」に「原理・原則」を加えたものを何というか，最も適切なものをひとつ選べ．',
+            opts: ['4M管理', '5ゲン主義', '5S活動', 'PDCAサイクル'],
+            ans: 1,
+            exp: '三現主義（現場・現物・現実）に「原理・原則」の2つのゲンを加えて5つにしたものが「5ゲン主義」です。問題解決においてより深く原因を究明するための考え方です。'
+          }
+        ]
+      },
+      {
+        id: 'ps3_2',
+        sectionTitle: '【マナー・5Sと安全衛生】',
+        passage: `次の文章を読み，設問に答えよ．\n\n職場環境を整えるための活動として<span class="ul-part">（Ａ）5S</span>がある．5Sとは整理・整頓・清掃・清潔・<span class="ul-part">（Ｂ）しつけ</span>の5つである．\n\n職場マナーとして，「お金をもらって働くプロとして，与えられた仕事は責任をもって行うことが大切である．また，組織の一員であることを常に意識し，自分勝手な行動はとらないこと」は<span class="ul-part">（Ｃ）社会人としての自覚</span>の説明である．\n\n安全衛生の観点から，<span class="ul-part">（Ｄ）ヒヤリハット</span>とは，重大な事故には至らなかったが，ひやりとしたりはっとしたりした出来事のことであり，これを記録・報告することで重大事故の防止につながる．\n\n「1件の重大事故の陰には29件の軽微な事故と300件のヒヤリハットがある」という法則を<span class="ul-part">（Ｅ）ハインリッヒの法則（1:29:300の法則）</span>という．`,
+        questions: [
+          {
+            num: '問5',
+            text: '下線部（Ａ）「5S」において「整頓」の意味として，最も適切なものをひとつ選べ．',
+            opts: ['不要なものを捨てること', '必要なものをすぐ取り出せるよう決められた場所に置くこと', '職場をきれいに掃除すること', '清潔な状態を維持すること'],
+            ans: 1,
+            exp: '5Sの「整頓」とは「必要なものを必要なときにすぐ取り出せるよう，決められた場所に置くこと」です。整理（不要なものを捨てる）の後に行います。'
+          },
+          {
+            num: '問6',
+            text: '下線部（Ｂ）5Sの「しつけ」の説明として，最も適切なものをひとつ選べ．',
+            opts: ['床の汚れをきれいにすること', '職場の清潔な状態を保つこと', '決められたことを正しく守る習慣を身につけること', '不要なものを職場から除去すること'],
+            ans: 2,
+            exp: '5Sの「しつけ」とは「決められたことを正しく守る習慣を身につけること」です。5Sのなかで最も重要で，他の4Sを継続させるための基盤になります。'
+          },
+          {
+            num: '問7',
+            text: '下線部（Ｃ）の「職場マナー：社会人としての自覚」と同様に，職場での言葉遣いに関するマナーの説明として，最も適切なものをひとつ選べ．',
+            opts: ['間に合えばよいという考えではなく，会議開始時間には既に出席していること', '相手を尊重し，上司・先輩だけでなく年下にも呼び捨てにしない等の配慮をすること', '出社・退社時に相手の目を見て積極的に行うこと', '会社の資源を個人的な理由で使用しないこと'],
+            ans: 1,
+            exp: '言葉遣いのマナーとは「相手を尊重し，上司・先輩に敬語で接することはもちろん，たとえ年下の人に対しても呼び捨てにしないなどの心がけをすること」です。'
+          },
+          {
+            num: '問8',
+            text: '下線部（Ｄ）「ヒヤリハット」を職場で積極的に収集・報告することの目的として，最も適切なものをひとつ選べ．',
+            opts: ['報告件数を増やして評価を高めるため', '軽微な出来事の記録から潜在的な危険を発見し，重大事故を未然に防ぐため', '法律で報告が義務付けられているため', '作業者の能力評価に使用するため'],
+            ans: 1,
+            exp: 'ヒヤリハットを収集・報告することで，重大事故に至る前の潜在的な危険を発見し対策を打つことができます。ハインリッヒの法則が示すように，軽微な出来事の段階で対処することが重大事故の防止につながります。'
+          },
+          {
+            num: '問9',
+            text: '下線部（Ｅ）「ハインリッヒの法則」における1：29：300の比率が意味することとして，最も適切なものをひとつ選べ．',
+            opts: ['1件の軽微事故に対し29件のヒヤリハットと300件の重大事故がある', '1件の重大事故の陰に29件の軽微な事故と300件のヒヤリハットがある', '300件の重大事故に対し29件の軽微事故と1件のヒヤリハットがある', '29件のヒヤリハットを防ぐと1件の重大事故が防げる'],
+            ans: 1,
+            exp: 'ハインリッヒの法則（1:29:300）は「1件の重大事故の陰には，29件の軽微な事故と300件のヒヤリハット（事故寸前の出来事）がある」ことを示します。ヒヤリハット段階での対策が重大事故防止に直結します。'
+          },
+          {
+            num: '問10',
+            text: '職場マナー「公私混同」の説明として，最も適切なものをひとつ選べ．',
+            opts: ['会議の開始時刻より早く到着すること', '勤務時間中に私的な用件で携帯電話を使う，会社の備品を私的に使うなど，公と私を混同した行動', '職場をきれいに保つこと', '上司に積極的に挨拶すること'],
+            ans: 1,
+            exp: '公私混同とは「勤務時間中の私的な行動や，会社の資源（人・モノ・金・情報）を個人的な理由に使用すること」です。社会人として公（仕事）と私（プライベート）をしっかり区別することが求められます。'
+          }
+        ]
+      }
+    ]
+  }
+];
+
+// ===================================================
+// PRACTICE STATE
+// ===================================================
+let practiceChapterIdx = 0;  // 0,1,2 → 第1〜3章
+let practiceSectionIdx = 0;
+let practiceQIdx = 0;
+let practiceAnswers = [];    // [{selected, correct, q}]
+let practiceMode = 'select'; // 'select'|'quiz'|'result'
+let allPracticeQ = [];       // flat list for current chapter
+
+function buildPracticeQ(chapIdx) {
+  allPracticeQ = [];
+  PRACTICE_SETS[chapIdx].sections.forEach(sec => {
+    sec.questions.forEach(q => {
+      allPracticeQ.push({ ...q, sectionTitle: sec.sectionTitle, sectionPassage: sec.passage });
+    });
+  });
+}
+
+function startPractice(chapIdx) {
+  practiceChapterIdx = chapIdx;
+  practiceQIdx = 0;
+  practiceAnswers = [];
+  practiceMode = 'quiz';
+  buildPracticeQ(chapIdx);
+  document.getElementById('cover').style.display = 'none';
+  document.getElementById('practiceScreen').style.display = 'block';
+  document.getElementById('practiceTitle').textContent = PRACTICE_SETS[chapIdx].label + ' CBT実践問題';
+  renderPractice();
+}
+
+function goHome() {
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('practiceScreen').style.display = 'none';
+  document.getElementById('cover').style.display = 'flex';
+  renderCover();
+}
+
+function renderPractice() {
+  if (practiceMode === 'result') { renderPracticeResult(); return; }
+  const q = allPracticeQ[practiceQIdx];
+  const total = allPracticeQ.length;
+  const pct = Math.round((practiceQIdx / total) * 100);
+  const labels = ['ア', 'イ', 'ウ', 'エ'];
+
+  // どのセクションか（パッセージ表示用）
+  const prevQ = practiceQIdx > 0 ? allPracticeQ[practiceQIdx - 1] : null;
+  const showPassage = !prevQ || prevQ.sectionTitle !== q.sectionTitle;
+
+  const r = practiceAnswers[practiceQIdx];
+  const answered = r !== undefined;
+  const mySelected = answered ? r.selected : null;
+
+  const passageHTML = showPassage ? `
+    <div class="practice-passage-card">
+      <div class="passage-section-badge">📄 ${q.sectionTitle}</div>
+      <div class="passage-text">${q.sectionPassage}</div>
+    </div>` : '';
+
+  const feedbackHTML = answered ? `
+    <div class="p-feedback show ${mySelected === q.ans ? 'ok' : 'ng'}">
+      ${mySelected === q.ans ? '✅ <strong>正解！</strong>' : '❌ <strong>不正解</strong>　正解：<strong>' + labels[q.ans] + '．' + q.opts[q.ans] + '</strong>'}<br>
+      <span style="display:block;margin-top:4px">💡 ${q.exp}</span>
+    </div>
+    <button class="p-next-btn" style="display:block" onclick="practiceNext()">
+      ${practiceQIdx < total - 1 ? '次の問題へ →' : '結果を見る →'}
+    </button>` : `<div class="p-feedback"></div><button class="p-next-btn"></button>`;
+
+  document.getElementById('practiceContent').innerHTML = `
+    <div class="p-progress-row">
+      <span>Q${practiceQIdx + 1}/${total}</span>
+      <div class="p-bar-wrap"><div class="p-bar" style="width:${pct}%"></div></div>
+      <span>${pct}%</span>
+    </div>
+    ${passageHTML}
+    <div class="p-question-card">
+      <div class="p-q-num">${q.sectionTitle} ｜ ${q.num}</div>
+      <div class="p-q-text">${q.text}</div>
+      <div class="p-opts" id="pOpts">
+        ${q.opts.map((o, i) => {
+          let cls = '';
+          if (answered) {
+            if (i === q.ans) cls = 'correct';
+            else if (i === mySelected) cls = 'wrong';
+            else cls = 'dim';
+          }
+          return `<button class="p-opt-btn ${cls}" onclick="practiceSelect(${i})" ${answered ? 'disabled' : ''}>
+            <span class="p-opt-label">${labels[i]}</span>
+            <span>${o}</span>
+          </button>`;
+        }).join('')}
+      </div>
+      ${feedbackHTML}
+    </div>
+  `;
+  window.scrollTo(0, 0);
+}
+
+function practiceSelect(idx) {
+  if (practiceAnswers[practiceQIdx] !== undefined) return;
+  const q = allPracticeQ[practiceQIdx];
+  practiceAnswers[practiceQIdx] = { selected: idx, correct: q.ans, q };
+  renderPractice();
+}
+
+function practiceNext() {
+  practiceQIdx++;
+  if (practiceQIdx >= allPracticeQ.length) {
+    practiceMode = 'result';
+  }
+  renderPractice();
+}
+
+function renderPracticeResult() {
+  const total = allPracticeQ.length;
+  const score = practiceAnswers.filter(a => a.selected === a.correct).length;
+  const pct = Math.round((score / total) * 100);
+  let msg = pct >= 80 ? '🎉 優秀！CBT合格レベルです' : pct >= 60 ? '👍 もう少し！苦手な問題を復習しましょう' : '📚 もう一度取り組んでみましょう';
+  const labels = ['ア', 'イ', 'ウ', 'エ'];
+
+  const wrongItems = practiceAnswers
+    .filter(a => a.selected !== a.correct)
+    .map(a => `
+      <div class="p-wrong-item">
+        <div class="pq">${a.q.sectionTitle} ${a.q.num}：${a.q.text}</div>
+        <div class="pya">あなたの答え：${labels[a.selected]}．${a.q.opts[a.selected]}</div>
+        <div class="pca">正解：${labels[a.correct]}．${a.q.opts[a.correct]}</div>
+        <div class="pex">💡 ${a.q.exp}</div>
+      </div>`).join('');
+
+  document.getElementById('practiceContent').innerHTML = `
+    <div class="p-result-card">
+      <div class="passage-section-badge">📊 実践問題 結果</div>
+      <div class="p-score-big">${score}<span class="p-score-denom">/${total}</span></div>
+      <div style="font-size:20px;color:var(--text-light)">(${pct}%)</div>
+      <div class="p-result-msg">${msg}</div>
+    </div>
+    ${wrongItems ? `<div class="p-question-card"><div style="font-size:14px;font-weight:bold;color:var(--navy);margin-bottom:12px">📋 間違えた問題の解説</div><div class="p-wrong-list">${wrongItems}</div></div>` : '<div class="p-question-card"><div class="info-box green" style="text-align:center"><strong>全問正解！素晴らしい！</strong></div></div>'}
+    <div class="p-action-btns">
+      <button class="p-btn-retry" onclick="retryPractice()">もう一度挑戦</button>
+      <button class="p-btn-home" onclick="goHome()">一覧へ戻る</button>
+    </div>
+  `;
+  window.scrollTo(0, 0);
+}
+
+function retryPractice() {
+  practiceQIdx = 0;
+  practiceAnswers = [];
+  practiceMode = 'quiz';
+  renderPractice();
+}
+
+// ===================================================
+// STATE
+// ===================================================
+let currentUnit = null;
+let currentStep = 0; // 0=knowledge, 1=example, 2=quiz, 3=result
+let quizIndex = 0;
+let quizAnswers = []; // {selected, correct}
+let completedUnits = JSON.parse(localStorage.getItem('qc4_completed') || '[]');
+let activeQuiz = [];      // 実際に出題する問題の配列（問題数選択後にセット）
+let selectedCount = 10;   // ユーザーが選択した問題数
+
+// ===================================================
+// COVER
+// ===================================================
+
+// ===================================================
+// COVER (renderCoverを拡張版で定義)
+// ===================================================
+function renderCover() {
+  const list = document.getElementById('unitList');
+  list.innerHTML = '';
+  let lastChapter = '';
+  UNITS.forEach((u, idx) => {
+    if (u.chapter !== lastChapter) {
+      lastChapter = u.chapter;
+      const label = document.createElement('div');
+      label.className = 'chapter-label';
+      label.textContent = u.chapter;
+      list.appendChild(label);
+    }
+    const done = completedUnits.includes(u.id);
+    const btn = document.createElement('div');
+    btn.className = 'unit-btn' + (done ? ' completed' : '');
+    btn.innerHTML = `
+      <div class="unit-icon ${done ? 'done' : ''}">${done ? '✓' : u.num}</div>
+      <div class="unit-info">
+        <div class="unit-name">${u.name}</div>
+        <div class="unit-meta">⏱ ${u.time} ｜ 演習${u.quiz.length}問</div>
+      </div>
+      <div class="unit-arrow">›</div>
+    `;
+    btn.onclick = () => startUnit(u);
+    list.appendChild(btn);
+  });
+
+  // 第4章の後に「実践問題」セクションを追加
+  const practiceLabel = document.createElement('div');
+  practiceLabel.className = 'chapter-label';
+  practiceLabel.textContent = '実践問題（CBT過去問形式）';
+  practiceLabel.style.borderBottomColor = '#e0a800';
+  practiceLabel.style.color = '#7d4e00';
+  list.appendChild(practiceLabel);
+
+  PRACTICE_SETS.forEach((ps, i) => {
+    const btn = document.createElement('div');
+    btn.className = 'practice-section-btn';
+    btn.innerHTML = `
+      <div class="practice-section-icon">CBT<br>${ps.label}</div>
+      <div class="unit-info">
+        <div class="practice-section-name">${ps.chapter}</div>
+        <div class="practice-section-meta">📝 CBT過去問形式 ｜ 全10問 ｜ 長文読解＋4択</div>
+      </div>
+      <div class="unit-arrow" style="color:#e67e22">›</div>
+    `;
+    btn.onclick = () => startPractice(i);
+    list.appendChild(btn);
+  });
+}
+
+function startUnit(unit) {
+  currentUnit = unit;
+  currentStep = 0;
+  quizIndex = 0;
+  quizAnswers = [];
+  document.getElementById('cover').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  document.getElementById('headerTitle').textContent = unit.name;
+  updateStepIndicator();
+  renderStep();
+}
+
+// ===================================================
+// STEP INDICATOR
+// ===================================================
+function updateStepIndicator() {
+  document.querySelectorAll('.step-dot').forEach((dot, i) => {
+    dot.className = 'step-dot';
+    if (i < currentStep) dot.classList.add('done');
+    else if (i === currentStep) dot.classList.add('active');
+  });
+}
+
+// ===================================================
+// RENDER STEP
+// ===================================================
+function renderStep() {
+  const content = document.getElementById('stepContent');
+  if (currentStep === 0) renderKnowledge(content);
+  else if (currentStep === 1) renderExample(content);
+  else if (currentStep === 2) renderQuiz(content);
+  else if (currentStep === 3) renderResult(content);
+}
+
+function renderKnowledge(el) {
+  el.innerHTML = `
+    <div class="card">
+      <div class="step-label">📖 Step 1　知識インプット</div>
+      <div class="card-title">${currentUnit.name}</div>
+      <div class="info-box" style="margin-bottom:12px">⏱ 標準学習時間：${currentUnit.time}</div>
+      ${currentUnit.content.knowledge}
+    </div>
+    <div class="step-nav">
+      <button class="btn-next-step" onclick="goStep(1)">実例へ進む →</button>
+    </div>
+  `;
+}
+
+function renderExample(el) {
+  el.innerHTML = `
+    <div class="card">
+      <div class="step-label">🏭 Step 2　製造業の実例</div>
+      <div class="card-title">${currentUnit.name}</div>
+      ${currentUnit.content.example}
+    </div>
+    <div class="step-nav">
+      <button class="btn-prev" onclick="goStep(0)">← 知識に戻る</button>
+      <button class="btn-next-step" onclick="showQuizCountModal()">演習問題へ →</button>
+    </div>
+  `;
+}
+
+function renderQuiz(el) {
+  const q = activeQuiz[quizIndex];
+  const pct = Math.round((quizIndex / activeQuiz.length) * 100);
+  el.innerHTML = `
+    <div class="quiz-progress">
+      <span>Q${quizIndex + 1}/${activeQuiz.length}</span>
+      <div class="quiz-bar-wrap"><div class="quiz-bar" style="width:${pct}%"></div></div>
+      <span>${pct}%</span>
+    </div>
+    <div class="card">
+      <div class="step-label">✏️ Step 3　演習問題</div>
+      <div class="question-text">Q${quizIndex + 1}. ${q.q}</div>
+      <div class="options" id="options">
+        ${q.opts.map((o, i) => `<button class="opt-btn" onclick="selectOpt(${i})">${String.fromCharCode(65 + i)}. ${o}</button>`).join('')}
+      </div>
+      <div class="feedback-box" id="feedback"></div>
+      <button class="next-btn" id="nextQBtn" style="display:none" onclick="nextQuestion()">
+        ${quizIndex < activeQuiz.length - 1 ? '次の問題へ →' : '結果を見る →'}
+      </button>
+    </div>
+  `;
+}
+
+function selectOpt(idx) {
+  const q = activeQuiz[quizIndex];
+  let correct = q.ans;
+  // handle array answer (legacy)
+  if (Array.isArray(q.ans)) correct = q.ans[0];
+  const isCorrect = idx === correct;
+  quizAnswers.push({ selected: idx, correct: correct, q: q });
+  const opts = document.querySelectorAll('.opt-btn');
+  opts.forEach((b, i) => {
+    b.disabled = true;
+    if (i === correct) b.classList.add('correct');
+    else if (i === idx && !isCorrect) b.classList.add('wrong');
+  });
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback-box show ' + (isCorrect ? 'ok' : 'ng');
+  fb.innerHTML = (isCorrect ? '✅ <strong>正解！</strong>' : '❌ <strong>不正解</strong>') + ' ' + q.exp;
+  document.getElementById('nextQBtn').style.display = 'block';
+}
+
+function nextQuestion() {
+  quizIndex++;
+  if (quizIndex >= activeQuiz.length) {
+    currentStep = 3;
+    updateStepIndicator();
+    renderStep();
+  } else {
+    renderQuiz(document.getElementById('stepContent'));
+  }
+}
+
+function renderResult(el) {
+  const score = quizAnswers.filter(a => a.selected === a.correct).length;
+  const total = activeQuiz.length;
+  const pct = Math.round((score / total) * 100);
+  let msg = '';
+  if (pct >= 80) { msg = '🎉 優秀！QC検定4級レベルに達しています'; }
+  else if (pct >= 60) { msg = '👍 もう少し！もう一度確認しましょう'; }
+  else { msg = '📚 再学習をおすすめします'; }
+
+  const passMark = Math.ceil(total * 0.7);
+  if (score >= passMark && !completedUnits.includes(currentUnit.id)) {
+    completedUnits.push(currentUnit.id);
+    localStorage.setItem('qc4_completed', JSON.stringify(completedUnits));
+  }
+
+  const wrongItems = quizAnswers
+    .filter(a => a.selected !== a.correct)
+    .map(a => `
+      <div class="wrong-item">
+        <div class="q">Q: ${a.q.q}</div>
+        <div class="your-ans">あなたの答え：${String.fromCharCode(65 + a.selected)}. ${a.q.opts[a.selected]}</div>
+        <div class="correct-ans">正解：${String.fromCharCode(65 + a.correct)}. ${a.q.opts[a.correct]}</div>
+        <div class="expl">💡 解説：${a.q.exp}</div>
+      </div>
+    `).join('');
+
+  el.innerHTML = `
+    <div class="card">
+      <div class="step-label">${score >= 7 ? '🏆' : '📊'} Step 4　結果・解説</div>
+      <div class="result-score">
+        <div class="score-num">${score}<span class="score-denom">/${total}</span></div>
+        <div style="font-size:20px;color:var(--text-light)">(${pct}%)</div>
+        <div class="result-msg">${msg}</div>
+      </div>
+      ${wrongItems ? `<div class="wrong-list"><div style="font-size:14px;font-weight:bold;color:var(--navy);margin-bottom:10px">📋 間違えた問題の解説</div>${wrongItems}</div>` : '<div class="info-box green" style="text-align:center"><strong>全問正解！素晴らしい！</strong></div>'}
+    </div>
+    <div class="action-btns">
+      <button class="btn-retry" onclick="retryQuiz()">もう一度挑戦</button>
+      <button class="btn-home" onclick="goHome()">単元一覧へ</button>
+    </div>
+  `;
+}
+
+function retryQuiz() {
+  quizIndex = 0;
+  quizAnswers = [];
+  // 同じ問題数で再度ランダム抽出
+  activeQuiz = shuffleArray(currentUnit.quiz).slice(0, selectedCount);
+  currentStep = 2;
+  updateStepIndicator();
+  renderStep();
+}
+
+function goStep(step) {
+  currentStep = step;
+  updateStepIndicator();
+  renderStep();
+  window.scrollTo(0, 0);
+}
+
+// ===================================================
+// QUIZ COUNT MODAL
+// ===================================================
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function showQuizCountModal() {
+  const maxQ = currentUnit.quiz.length;
+  const options = [5, 10, 15, 20].filter(n => n <= maxQ);
+  // maxQが選択肢にない場合は追加
+  if (!options.includes(maxQ)) options.push(maxQ);
+
+  const overlay = document.createElement('div');
+  overlay.className = 'quiz-count-overlay';
+  overlay.id = 'quizCountOverlay';
+
+  const btns = options.map(n => `
+    <button class="quiz-count-btn ${n === selectedCount ? 'selected' : ''}" onclick="selectQuizCount(${n})">
+      <span class="count-num">${n}</span>
+      <span class="count-label">問</span>
+    </button>
+  `).join('');
+
+  overlay.innerHTML = `
+    <div class="quiz-count-modal">
+      <div class="quiz-count-title">✏️ 演習問題</div>
+      <div class="quiz-count-sub">出題数を選んでください（全${maxQ}問からランダム出題）</div>
+      <div class="quiz-count-grid">${btns}</div>
+      <button class="quiz-count-start" onclick="startQuizWithCount()">この問題数で始める</button>
+      <button class="quiz-count-cancel" onclick="closeQuizCountModal()">← キャンセル</button>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+}
+
+function selectQuizCount(n) {
+  selectedCount = n;
+  document.querySelectorAll('.quiz-count-btn').forEach(b => b.classList.remove('selected'));
+  event.currentTarget.classList.add('selected');
+}
+
+function closeQuizCountModal() {
+  const overlay = document.getElementById('quizCountOverlay');
+  if (overlay) overlay.remove();
+}
+
+function startQuizWithCount() {
+  closeQuizCountModal();
+  activeQuiz = shuffleArray(currentUnit.quiz).slice(0, selectedCount);
+  quizIndex = 0;
+  quizAnswers = [];
+  goStep(2);
+}
+
+// ===================================================
+// INIT
+// ===================================================
+renderCover();
+</script>
+</body>
+</html>
